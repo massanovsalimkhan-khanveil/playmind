@@ -69,8 +69,11 @@ type QuizGameProps = {
 };
 
 export default function QuizGame({ category }: QuizGameProps) {
-  const [questions, setQuestions] = useState<QuizQuestion[]>(
-    () => createRound(category),
+  const [questions, setQuestions] = useState<QuizQuestion[]>(() =>
+    category.questions.slice(
+      0,
+      Math.min(QUESTIONS_PER_ROUND, category.questions.length),
+    ),
   );
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
@@ -81,6 +84,10 @@ export default function QuizGame({ category }: QuizGameProps) {
   const [personalityPicks, setPersonalityPicks] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
   const isPersonality = category.mode === "personality";
+
+  useEffect(() => {
+    setQuestions(createRound(category));
+  }, [category.id]);
 
   useEffect(() => {
     if (!finished) return;

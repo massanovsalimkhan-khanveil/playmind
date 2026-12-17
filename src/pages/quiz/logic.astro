@@ -1,0 +1,20 @@
+---
+import QuizGame from "../../components/QuizGame";
+import QuizLayout from "../../layouts/QuizLayout.astro";
+import logicQuizData from "../../data/quizzes/logic.json";
+import type { QuizCategory } from "../../types/quiz";
+
+const logicQuiz = logicQuizData as QuizCategory;
+---
+
+<QuizLayout
+  title="Logic Bench — quick reasoning puzzles"
+  description="Try patterns, small deductions, and original logic puzzles in a short, friendly quiz."
+  eyebrow="PLAYMIND / LOGIC"
+  heading="Logic"
+  accent="bench."
+  subheading="A pocketful of patterns and little deductions. Take your time, follow the clues, and learn why each answer works."
+  note="Small puzzles. Satisfying clicks."
+>
+  <QuizGame client:load category={logicQuiz} />
+</QuizLayout>

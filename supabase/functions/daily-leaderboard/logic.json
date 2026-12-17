@@ -1,0 +1,120 @@
+{
+  "id": "logic",
+  "title": "Logic Bench",
+  "description": "Patterns, small deductions, and satisfying little puzzles.",
+  "mode": "trivia",
+  "questions": [
+    {
+      "id": "logic-001",
+      "clue": "What number comes next: 3, 6, 11, 18, 27, …?",
+      "options": ["36", "38", "39", "42"],
+      "answer": "38",
+      "fact": "The gaps grow by two each time: +3, +5, +7, +9. The next gap is +11."
+    },
+    {
+      "id": "logic-002",
+      "clue": "Each number is the sum of the previous two. What follows 2, 3, 5, 8, 13?",
+      "options": ["18", "20", "21", "26"],
+      "answer": "21",
+      "fact": "This Fibonacci-style sequence adds the last two terms: 8 + 13 = 21."
+    },
+    {
+      "id": "logic-003",
+      "clue": "A sequence doubles each time: 1, 2, 4, 8, 16. What comes next?",
+      "options": ["24", "30", "32", "36"],
+      "answer": "32",
+      "fact": "Every term is multiplied by two, so 16 becomes 32."
+    },
+    {
+      "id": "logic-004",
+      "clue": "A bell takes 5 seconds to ring 6 times. At the same pace, how long for 12 rings?",
+      "options": ["10 seconds", "11 seconds", "12 seconds", "15 seconds"],
+      "answer": "11 seconds",
+      "fact": "Six strikes have five gaps between them. Twelve strikes have eleven gaps, each one second long."
+    },
+    {
+      "id": "logic-005",
+      "clue": "Five identical machines make five badges in five minutes. How long would 100 machines take to make 100 badges?",
+      "options": ["5 minutes", "20 minutes", "100 minutes", "500 minutes"],
+      "answer": "5 minutes",
+      "fact": "Each machine makes one badge in five minutes. A hundred machines can make a hundred badges in parallel."
+    },
+    {
+      "id": "logic-006",
+      "clue": "Four cats catch four mice in four minutes. At the same pace, how long do 100 cats need to catch 100 mice?",
+      "options": ["1 minute", "4 minutes", "25 minutes", "100 minutes"],
+      "answer": "4 minutes",
+      "fact": "Each cat catches one mouse in four minutes, so 100 cats can catch 100 mice at the same time."
+    },
+    {
+      "id": "logic-007",
+      "clue": "Three switches are outside a closed room. One controls a lamp inside. You may enter once. How can you identify the right switch?",
+      "options": ["Turn each switch on once, then guess", "Turn one on for a while, switch it off, turn a second on, then check light and warmth", "Leave all switches off and listen", "It cannot be done"],
+      "answer": "Turn one on for a while, switch it off, turn a second on, then check light and warmth",
+      "fact": "A lit lamp belongs to the second switch. A warm, unlit lamp belongs to the first. A cold, unlit lamp belongs to the third."
+    },
+    {
+      "id": "logic-008",
+      "clue": "Two fathers and two sons share three apples. Each person gets one whole apple. How many people are there?",
+      "options": ["3", "4", "5", "6"],
+      "answer": "3",
+      "fact": "They are a grandfather, his son, and his grandson. The middle person is both a son and a father."
+    },
+    {
+      "id": "logic-009",
+      "clue": "A farmer has 17 sheep. All but 9 wander away. How many remain?",
+      "options": ["8", "9", "17", "0"],
+      "answer": "9",
+      "fact": "“All but 9” means that 9 sheep did not wander away."
+    },
+    {
+      "id": "logic-010",
+      "clue": "In a race, you pass the runner in second place. What place are you in now?",
+      "options": ["First", "Second", "Third", "It depends on the finish line"],
+      "answer": "Second",
+      "fact": "You take the position of the runner you passed. The leader is still ahead of you."
+    },
+    {
+      "id": "logic-011",
+      "clue": "You pick up three apples from a basket. How many apples are you holding?",
+      "options": ["3", "6", "9", "It cannot be known"],
+      "answer": "3",
+      "fact": "The question asks how many you picked up, so you are holding three."
+    },
+    {
+      "id": "logic-012",
+      "clue": "The day after tomorrow is Friday. What day was yesterday?",
+      "options": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+      "answer": "Tuesday",
+      "fact": "If the day after tomorrow is Friday, today is Wednesday and yesterday was Tuesday."
+    },
+    {
+      "id": "logic-013",
+      "clue": "What is the smaller angle between clock hands at 3:15?",
+      "options": ["0°", "7.5°", "15°", "22.5°"],
+      "answer": "7.5°",
+      "fact": "The minute hand is at 90°. By 3:15, the hour hand has moved 7.5° past 3, so the gap is 7.5°."
+    },
+    {
+      "id": "logic-014",
+      "clue": "Eight identical-looking coins include one heavier coin. What is the fewest balance-scale weighings needed to find it?",
+      "options": ["1", "2", "3", "4"],
+      "answer": "2",
+      "fact": "Weigh three against three. Then compare two coins from the heavier group, or compare the two unweighed coins if the first weighing balances."
+    },
+    {
+      "id": "logic-015",
+      "clue": "Three boxes are labelled Apples, Oranges, and Mixed. Every label is wrong. What is the fewest fruit picks needed to relabel them correctly?",
+      "options": ["1", "2", "3", "4"],
+      "answer": "1",
+      "fact": "Pick from the box labelled Mixed. Since that label is wrong, the fruit tells you which single-fruit box it really is; the other two follow by elimination."
+    },
+    {
+      "id": "logic-016",
+      "clue": "A notebook and a pen cost $3.30 together. The notebook costs $3 more than the pen. How much does the pen cost?",
+      "options": ["$0.15", "$0.30", "$1.50", "$3.00"],
+      "answer": "$0.15",
+      "fact": "If the pen costs $0.15, the notebook costs $3.15. Together they cost $3.30, and the notebook is exactly $3 more."
+    }
+  ]
+}

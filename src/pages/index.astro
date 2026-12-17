@@ -3,6 +3,7 @@ import footballQuiz from "../data/quizzes/football.json";
 import worldCupQuiz from "../data/quizzes/world-cup.json";
 import animeQuiz from "../data/quizzes/anime.json";
 import personalityQuiz from "../data/quizzes/personality.json";
+import logicQuiz from "../data/quizzes/logic.json";
 import TranslateControl from "../components/TranslateControl.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import Icon from "../components/Icon";
@@ -53,6 +54,17 @@ const quizzes = [
     href: "/quiz/personality/",
     questions: personalityQuiz.questions.length,
   },
+  {
+    id: "logic",
+    group: "Logic",
+    title: "Logic Bench",
+    description: "Patterns, small deductions, and satisfying little puzzles.",
+    icon: "target",
+    tint: "logic",
+    minutes: 4,
+    href: "/quiz/logic/",
+    questions: logicQuiz.questions.length,
+  },
 ] as const;
 
 const categories = [
@@ -79,6 +91,14 @@ const categories = [
     count: 1,
     questions: personalityQuiz.questions.length,
     tone: "category-personality",
+  },
+  {
+    name: "Logic",
+    icon: "target",
+    description: "Patterns, lateral thinking, and small satisfying deductions.",
+    count: 1,
+    questions: logicQuiz.questions.length,
+    tone: "category-logic",
   },
 ] as const;
 
@@ -107,6 +127,7 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, quest
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#topics">Topics</a>
+        <a href="/daily/">Daily challenge</a>
         <a href="#quizzes">All quizzes</a>
         <a href="#activity">Your activity</a>
       </nav>
@@ -137,6 +158,7 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, quest
             <span class="cover-symbol" data-cover-icon="world-cup" hidden><Icon name="trophy" size={48} strokeWidth={1.35} /></span>
             <span class="cover-symbol" data-cover-icon="anime" hidden><Icon name="sparkles" size={48} strokeWidth={1.35} /></span>
             <span class="cover-symbol" data-cover-icon="personality" hidden><Icon name="heart" size={48} strokeWidth={1.35} /></span>
+            <span class="cover-symbol" data-cover-icon="logic" hidden><Icon name="target" size={48} strokeWidth={1.35} /></span>
             <span class="cover-bottom"><Icon name="calendar" size={15} /> A quiz for your break</span>
           </a>
           <div class="daily-info">
@@ -146,6 +168,16 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, quest
             <div class="daily-bottom"><span><Icon name="clock" size={15} /><span data-daily-minutes>5</span> min</span><a data-daily-action href="/quiz/football/">Take the quiz <Icon name="arrow-right" size={16} /></a></div>
           </div>
         </aside>
+      </section>
+
+      <section class="daily-promo wrap" aria-labelledby="daily-promo-title">
+        <div class="daily-promo-copy">
+          <p class="eyebrow">A NEW ROUND EVERY DAY</p>
+          <h2 id="daily-promo-title">Ten questions.<br />One shared scorecard.</h2>
+          <p>Same daily set for everyone, with a rotating mix of football, anime, and logic. Play without an account and see where you land.</p>
+          <a class="button button-primary" href="/daily/">Play today's challenge <Icon name="arrow-right" size={17} /></a>
+        </div>
+        <div class="daily-promo-art" role="img" aria-label="An illustrated stack of quiz cards and a small timer"></div>
       </section>
 
       <section class="topics-section wrap" id="topics">
@@ -177,6 +209,7 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, quest
               <button type="button" class="filter-chip" data-filter="Football" aria-pressed="false"><Icon name="football" size={15} /> Football</button>
               <button type="button" class="filter-chip" data-filter="Anime" aria-pressed="false"><Icon name="sparkles" size={15} /> Anime</button>
               <button type="button" class="filter-chip" data-filter="Personality" aria-pressed="false"><Icon name="heart" size={15} /> Personality</button>
+              <button type="button" class="filter-chip" data-filter="Logic" aria-pressed="false"><Icon name="target" size={15} /> Logic</button>
             </div>
           </div>
           <p class="filter-status" aria-live="polite"><span data-visible-count>{quizzes.length}</span> quizzes</p>
@@ -386,7 +419,7 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, quest
   .brand-name { font: 600 23px/1 var(--font-display); letter-spacing: 0; }
   .brand-name > span { color: var(--accent); }
   .main-nav, .header-tools { display: flex; align-items: center; }
-  .main-nav { gap: 25px; color: var(--muted); font-size: 13px; }
+  .main-nav { gap: 19px; color: var(--muted); font-size: 12px; }
   .main-nav a, .quiet-link, .about-strip a { transition: color .15s ease; }
   .main-nav a:hover, .quiet-link:hover, .about-strip a:hover { color: var(--accent-strong); }
   .header-tools { gap: 9px; }
@@ -408,15 +441,17 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, quest
   .library-note strong { color: var(--text); font-weight: 650; }
 
   .daily-card { overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
-  .daily-cover { position: relative; display: flex; height: 211px; flex-direction: column; align-items: flex-start; justify-content: space-between; overflow: hidden; padding: 16px 18px; border-bottom: 1px solid var(--line); background: #26332d; color: #a8c6b2; transition: background .15s ease; }
-  .daily-cover:hover { background: #2d3c35; }
-  .daily-card[data-category="world-cup"] .daily-cover { background: #362f22; color: #e3c98b; }
-  .daily-card[data-category="anime"] .daily-cover { background: #302a3d; color: #c4b2e8; }
-  .daily-card[data-category="personality"] .daily-cover { background: #3a2c24; color: #e7a77f; }
-  html[data-theme="light"] .daily-cover { background: #e4eee5; color: #427254; }
-  html[data-theme="light"] .daily-card[data-category="world-cup"] .daily-cover { background: #f3ecd9; color: #775e27; }
-  html[data-theme="light"] .daily-card[data-category="anime"] .daily-cover { background: #eee9f6; color: #68558c; }
-  html[data-theme="light"] .daily-card[data-category="personality"] .daily-cover { background: #f5e8df; color: #8e4a26; }
+  .daily-cover { position: relative; display: flex; height: 211px; flex-direction: column; align-items: flex-start; justify-content: space-between; overflow: hidden; padding: 16px 18px; border-bottom: 1px solid var(--line); background-color: #26332d; background-image: linear-gradient(180deg, #11121722, #11121744), var(--daily-art, url('/art/football-cover.svg')); background-position: center; background-size: cover; color: #a8c6b2; transition: background-color .15s ease; }
+  .daily-cover > * { position: relative; z-index: 1; }
+  .daily-card[data-category="world-cup"] .daily-cover { --daily-art: url('/art/world-cup-cover.svg'); background-color: #362f22; color: #e3c98b; }
+  .daily-card[data-category="anime"] .daily-cover { --daily-art: url('/art/anime-cover.svg'); background-color: #302a3d; color: #c4b2e8; }
+  .daily-card[data-category="personality"] .daily-cover { --daily-art: url('/art/personality-cover.svg'); background-color: #3a2c24; color: #e7a77f; }
+  .daily-card[data-category="logic"] .daily-cover { --daily-art: url('/art/general-cover.svg'); background-color: #29343d; color: #b9c7d5; }
+  html[data-theme="light"] .daily-cover { background-image: linear-gradient(180deg, #ffffff11, #ffffff36), var(--daily-art, url('/art/football-cover.svg')); background-color: #e4eee5; color: #427254; }
+  html[data-theme="light"] .daily-card[data-category="world-cup"] .daily-cover { background-color: #f3ecd9; color: #775e27; }
+  html[data-theme="light"] .daily-card[data-category="anime"] .daily-cover { background-color: #eee9f6; color: #68558c; }
+  html[data-theme="light"] .daily-card[data-category="personality"] .daily-cover { background-color: #f5e8df; color: #8e4a26; }
+  html[data-theme="light"] .daily-card[data-category="logic"] .daily-cover { background-color: #e8edf1; color: #425564; }
   .cover-kicker, .cover-bottom { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: .75px; }
   .cover-kicker span { opacity: .65; }
   .cover-symbol { display: grid; width: 68px; height: 68px; place-items: center; border: 1px solid currentColor; border-radius: 50%; opacity: .9; }
@@ -434,17 +469,24 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, quest
   .daily-bottom a { color: var(--text); font-weight: 700; }
   .daily-bottom a:hover { color: var(--accent-strong); }
 
+  .daily-promo { display: grid; min-height: 245px; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 24px; overflow: hidden; margin-block: 0 58px; padding: 23px 30px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  .daily-promo-copy { max-width: 520px; }
+  .daily-promo h2 { margin: 9px 0 8px; font: 600 29px/1.25 var(--font-display); }
+  .daily-promo-copy > p:not(.eyebrow) { max-width: 450px; margin: 0 0 17px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+  .daily-promo-art { min-height: 195px; background: url('/art/daily-hero.svg') center/contain no-repeat; }
+
   .topics-section { padding-block: 46px 70px; border-top: 1px solid var(--line); }
   .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 19px; }
   .section-heading h2, .activity-heading h2 { margin: 7px 0 0; font: 600 28px/1.22 var(--font-display); letter-spacing: 0; }
   .section-heading > p { margin: 0 0 3px; color: var(--muted); font-size: 12px; }
-  .topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  .topic-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
   .topic-card { display: grid; min-height: 125px; grid-template-columns: 43px 1fr 18px; align-items: start; gap: 13px; padding: 17px; }
   .topic-card + .topic-card { border-left: 1px solid var(--line); }
   .topic-icon { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid color-mix(in srgb, var(--topic-tone) 45%, var(--line)); border-radius: 6px; background: color-mix(in srgb, var(--topic-tone) 13%, var(--surface)); color: var(--topic-tone); }
   .category-football { --topic-tone: #75bd91; }
   .category-anime { --topic-tone: #a894dd; }
   .category-personality { --topic-tone: var(--accent-strong); }
+  .category-logic { --topic-tone: #b9c7d5; }
   .topic-text { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
   .topic-text > strong { font: 600 16px/1.3 var(--font-display); }
   .topic-text > small { min-height: 34px; color: var(--muted); font-size: 10px; line-height: 1.6; }
@@ -467,16 +509,18 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, quest
   .quiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
   .quiz-card { display: grid; min-height: 187px; grid-template-columns: 145px minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
   .quiz-card[hidden] { display: none; }
-  .quiz-cover { display: flex; min-height: 100%; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 13px; border-right: 1px solid var(--line); background: var(--quiz-tint); color: var(--quiz-tone); }
+  .quiz-cover { display: flex; min-height: 100%; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 13px; border-right: 1px solid var(--line); background-color: var(--quiz-tint); background-image: linear-gradient(180deg, #11121718, #11121755), var(--quiz-art); background-position: center; background-size: cover; color: var(--quiz-tone); }
   .quiz-cover > svg { align-self: center; }
-  .quiz-football, .cover-football { --quiz-tone: #8fbe9c; --quiz-tint: #1b3025; }
-  .quiz-gold, .cover-gold { --quiz-tone: #e3c274; --quiz-tint: #332a1b; }
-  .quiz-anime, .cover-anime { --quiz-tone: #b5a2dc; --quiz-tint: #28233b; }
-  .quiz-personality, .cover-personality { --quiz-tone: #e8a77d; --quiz-tint: #33241d; }
+  .quiz-football, .cover-football { --quiz-tone: #8fbe9c; --quiz-tint: #1b3025; --quiz-art: url('/art/football-cover.svg'); }
+  .quiz-gold, .cover-gold { --quiz-tone: #e3c274; --quiz-tint: #332a1b; --quiz-art: url('/art/world-cup-cover.svg'); }
+  .quiz-anime, .cover-anime { --quiz-tone: #b5a2dc; --quiz-tint: #28233b; --quiz-art: url('/art/anime-cover.svg'); }
+  .quiz-personality, .cover-personality { --quiz-tone: #e8a77d; --quiz-tint: #33241d; --quiz-art: url('/art/personality-cover.svg'); }
+  .quiz-logic, .cover-logic { --quiz-tone: #b9c7d5; --quiz-tint: #26323a; --quiz-art: url('/art/general-cover.svg'); }
   html[data-theme="light"] .quiz-football, html[data-theme="light"] .cover-football { --quiz-tone: #356847; --quiz-tint: #e2efe4; }
   html[data-theme="light"] .quiz-gold, html[data-theme="light"] .cover-gold { --quiz-tone: #73591e; --quiz-tint: #f4ecd9; }
   html[data-theme="light"] .quiz-anime, html[data-theme="light"] .cover-anime { --quiz-tone: #604d83; --quiz-tint: #eee9f6; }
   html[data-theme="light"] .quiz-personality, html[data-theme="light"] .cover-personality { --quiz-tone: #8e4a26; --quiz-tint: #f5e8df; }
+  html[data-theme="light"] .quiz-logic, html[data-theme="light"] .cover-logic { --quiz-tone: #425564; --quiz-tint: #e8edf1; }
   .quiz-cover-label, .quiz-cover-count { font-size: 8px; font-weight: 700; letter-spacing: .55px; text-transform: uppercase; }
   .quiz-cover-count { letter-spacing: 0; text-transform: none; opacity: .8; }
   .quiz-card-content { display: flex; min-width: 0; flex-direction: column; padding: 15px 15px 12px; }
@@ -527,7 +571,7 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, quest
 
   @media (max-width: 970px) {
     .site-header { padding-inline: 22px; }
-    .main-nav { gap: 16px; }
+    .main-nav { gap: 12px; }
     .hero { grid-template-columns: 1fr .9fr; gap: 36px; }
     .quiz-card { grid-template-columns: 122px minmax(0, 1fr); }
     .quiz-card-content { padding: 12px; }
@@ -543,6 +587,9 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, quest
     .wrap { width: min(100% - 36px, 560px); }
     .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 43px 42px; }
     .hero h1 { font-size: clamp(42px, 10vw, 58px); }
+    .daily-promo { grid-template-columns: 1fr .75fr; gap: 12px; margin-bottom: 43px; padding: 20px; }
+    .daily-promo h2 { font-size: 26px; }
+    .daily-promo-art { min-height: 160px; }
     .daily-card { max-width: 500px; }
     .daily-cover { height: 190px; }
     .topics-section { padding-block: 36px 49px; }
@@ -570,6 +617,8 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, quest
     .header-link { display: none; }
     .wrap { width: calc(100% - 30px); }
     .hero h1 { font-size: 42px; }
+    .daily-promo { grid-template-columns: 1fr; }
+    .daily-promo-art { min-height: 140px; grid-row: 1; }
     .library-note { gap: 7px; font-size: 9px; }
     .quiz-card { grid-template-columns: 97px minmax(0, 1fr); min-height: 180px; }
     .quiz-cover { min-height: 180px; }

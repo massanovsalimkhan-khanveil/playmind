@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <circle cx="321" cy="207" r="140" stroke="#e7a77f" stroke-opacity=".23" stroke-width="1.5"/>
+  <circle cx="321" cy="207" r="104" stroke="#f4f2ed" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="5 9"/>
+  <path d="M321 207c-57-67-116-51-101 7 9 34 68 37 101-7Zm0 0c57-67 116-51 101 7-9 34-68 37-101-7Zm0 0c-57 67-116 51-101-7 9-34 68-37 101 7Zm0 0c57 67 116 51 101-7-9-34-68-37-101 7Z" fill="#e7a77f" fill-opacity=".18" stroke="#f0b38d" stroke-width="2"/>
+  <circle cx="321" cy="207" r="13" fill="#ff9655" fill-opacity=".8"/>
+  <path d="M206 91 145 56m289 35 61-35M206 324l-61 35m289-35 61 35" stroke="#f4f2ed" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="145" cy="56" r="6" fill="#e7a77f"/><circle cx="495" cy="56" r="6" fill="#e7a77f"/>
+  <circle cx="145" cy="359" r="6" fill="#e7a77f"/><circle cx="495" cy="359" r="6" fill="#e7a77f"/>
+  <path d="M81 207h58m362 0h58M321 50v45m0 224v45" stroke="#f4f2ed" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
+  <path d="M82 374h476" stroke="#f0b38d" stroke-opacity=".32" stroke-width="2"/>
+</svg>
