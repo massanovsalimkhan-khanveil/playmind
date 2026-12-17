@@ -1,6 +1,10 @@
 
 import { useState } from "react";
-import type { QuizCategory, QuizQuestion } from "../types/quiz";
+import type {
+  PersonalityResult,
+  QuizCategory,
+  QuizQuestion,
+} from "../types/quiz";
 
 const QUESTIONS_PER_ROUND = 10;
 
@@ -18,10 +22,45 @@ function shuffle<T>(items: T[]): T[] {
 function createRound(category: QuizCategory): QuizQuestion[] {
   return shuffle(category.questions)
     .slice(0, Math.min(QUESTIONS_PER_ROUND, category.questions.length))
-    .map((question) => ({
-      ...question,
-      options: shuffle(question.options),
-    }));
+    .map((question) => {
+      if (category.mode === "personality" && question.outcomes) {
+        const pairedOptions = shuffle(
+          question.options.map((option, index) => ({
+            option,
+            outcome: question.outcomes?.[index] ?? "",
+          })),
+        );
+
+        return {
+          ...question,
+          options: pairedOptions.map(({ option }) => option),
+          outcomes: pairedOptions.map(({ outcome }) => outcome),
+        };
+      }
+
+      return { ...question, options: shuffle(question.options) };
+    });
+}
+
+function getPersonalityResult(
+  category: QuizCategory,
+  scores: Record<string, number>,
+  picks: string[],
+): PersonalityResult | null {
+  const results = category.results ?? [];
+  if (results.length === 0) return null;
+
+  const highestScore = Math.max(
+    ...results.map((result) => scores[result.id] ?? 0),
+  );
+  const tiedResultIds = new Set(
+    results
+      .filter((result) => (scores[result.id] ?? 0) === highestScore)
+      .map((result) => result.id),
+  );
+  const winnerId = picks.find((resultId) => tiedResultIds.has(resultId));
+
+  return results.find((result) => result.id === winnerId) ?? results[0];
 }
 
 type QuizGameProps = {
@@ -35,17 +74,36 @@ export default function QuizGame({ category }: QuizGameProps) {
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState(0);
+  const [personalityScores, setPersonalityScores] = useState<
+    Record<string, number>
+  >({});
+  const [personalityPicks, setPersonalityPicks] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
 
   const question = questions[current];
-  const isCorrect = selected === question.answer;
+  const isPersonality = category.mode === "personality";
+  const isCorrect = !isPersonality && selected === question.answer;
+  const personalityResult = getPersonalityResult(
+    category,
+    personalityScores,
+    personalityPicks,
+  );
 
-  function chooseAnswer(option: string) {
+  function chooseAnswer(option: string, optionIndex: number) {
     if (selected !== null) return;
 
     setSelected(option);
 
-    if (option === question.answer) {
+    if (isPersonality) {
+      const outcome = question.outcomes?.[optionIndex];
+      if (outcome) {
+        setPersonalityScores((previous) => ({
+          ...previous,
+          [outcome]: (previous[outcome] ?? 0) + 1,
+        }));
+        setPersonalityPicks((previous) => [...previous, outcome]);
+      }
+    } else if (option === question.answer) {
       setScore((previous) => previous + 1);
     }
   }
@@ -65,6 +123,8 @@ export default function QuizGame({ category }: QuizGameProps) {
     setCurrent(0);
     setSelected(null);
     setScore(0);
+    setPersonalityScores({});
+    setPersonalityPicks([]);
     setFinished(false);
   }
 
@@ -72,24 +132,54 @@ export default function QuizGame({ category }: QuizGameProps) {
     <section className="quiz">
       {finished ? (
         <div className="result">
-          <p className="eyebrow">QUIZ COMPLETED</p>
-          <h2>
-            {score === questions.length
-              ? "Perfect score!"
-              : score >= 7
-                ? "Excellent work!"
-                : score >= 5
-                  ? "Good game!"
-                  : "Keep practising!"}
-          </h2>
+          {isPersonality ? (
+            <>
+              <span className="result-mark" aria-hidden="true">
+                {personalityResult?.icon ?? "✦"}
+              </span>
+              <p className="eyebrow">YOUR PLAYMIND PROFILE</p>
+              <h2>{personalityResult?.title ?? "A one-of-a-kind mix"}</h2>
+              <p className="result-text">
+                {personalityResult?.description ??
+                  "Your answers show a mix of strengths."}
+              </p>
+              {personalityResult && (
+                <>
+                  <p className="strengths-label">YOUR NATURAL STRENGTHS</p>
+                  <ul className="strengths-list">
+                    {personalityResult.strengths.map((strength) => (
+                      <li key={strength}>{strength}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              <span className="result-mark" aria-hidden="true">
+                {score === questions.length ? "✦" : "✓"}
+              </span>
+              <p className="eyebrow">ROUND COMPLETE</p>
+              <h2>
+                {score === questions.length
+                  ? "Perfect score!"
+                  : score / questions.length >= 0.8
+                    ? "Excellent work!"
+                    : score / questions.length >= 0.6
+                      ? "Good game!"
+                      : "Keep practising!"}
+              </h2>
 
-          <p className="score">
-            {score} <span>/ {questions.length}</span>
-          </p>
+              <p className="score">
+                {score} <span>/ {questions.length}</span>
+              </p>
 
-          <p className="result-text">
-            You got {score} out of {questions.length} questions correct.
-          </p>
+              <p className="result-text">
+                You got {score} out of {questions.length} questions correct
+                ({Math.round((score / questions.length) * 100)}%).
+              </p>
+            </>
+          )}
 
           <button
             type="button"
@@ -128,14 +218,24 @@ export default function QuizGame({ category }: QuizGameProps) {
 
           <p className="question-label">QUESTION {current + 1}</p>
           <h2 className="question">{question.clue}</h2>
-          <p className="instruction">Choose the correct answer.</p>
+          <p className="instruction">
+            {isPersonality
+              ? "Choose the answer that feels most like you."
+              : "Choose the correct answer."}
+          </p>
 
           <div className="options">
             {question.options.map((option, index) => {
               let stateClass = "";
 
-              if (selected !== null && option === question.answer) {
+              if (
+                !isPersonality &&
+                selected !== null &&
+                option === question.answer
+              ) {
                 stateClass = "correct";
+              } else if (isPersonality && selected === option) {
+                stateClass = "selected";
               } else if (selected === option) {
                 stateClass = "incorrect";
               }
@@ -145,7 +245,7 @@ export default function QuizGame({ category }: QuizGameProps) {
                   key={option}
                   type="button"
                   className={`option ${stateClass}`}
-                  onClick={() => chooseAnswer(option)}
+                  onClick={() => chooseAnswer(option, index)}
                   disabled={selected !== null}
                   aria-pressed={selected === option}
                 >
@@ -154,13 +254,17 @@ export default function QuizGame({ category }: QuizGameProps) {
                   </span>
                   <span className="option-text">{option}</span>
 
-                  {selected !== null && option === question.answer && (
+                  {!isPersonality &&
+                    selected !== null &&
+                    option === question.answer && (
                     <span className="answer-mark" aria-label="Correct answer">
                       ✓
                     </span>
                   )}
 
-                  {selected === option && !isCorrect && (
+                  {!isPersonality &&
+                    selected === option &&
+                    !isCorrect && (
                     <span className="answer-mark" aria-label="Incorrect answer">
                       ×
                     </span>
@@ -173,18 +277,48 @@ export default function QuizGame({ category }: QuizGameProps) {
           {selected !== null && (
             <div
               className={`feedback ${
-                isCorrect ? "feedback-correct" : "feedback-incorrect"
+                isPersonality
+                  ? "feedback-personality"
+                  : isCorrect
+                    ? "feedback-correct"
+                    : "feedback-incorrect"
               }`}
               role="status"
             >
-              <strong>{isCorrect ? "Correct answer!" : "Not quite!"}</strong>
-              <p>{question.fact}</p>
+              {isPersonality ? (
+                <>
+                  <strong>Choice saved</strong>
+                  <p>
+                    There are no wrong answers here. Keep going with your first
+                    instinct.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <strong>{isCorrect ? "Correct answer!" : "Not quite!"}</strong>
+                  <p>{question.fact}</p>
+                  {question.sourceUrl && (
+                    <a
+                      className="source-link"
+                      href={question.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Official source ↗
+                    </a>
+                  )}
+                </>
+              )}
             </div>
           )}
 
           <div className="quiz-bottom">
             <span className="score-label">
-              Score <strong>{score}</strong>
+              {isPersonality ? (
+                "GO WITH YOUR GUT"
+              ) : (
+                <>Score <strong>{score}</strong></>
+              )}
             </span>
 
             <button
@@ -208,8 +342,9 @@ export default function QuizGame({ category }: QuizGameProps) {
           margin: 0 auto;
           padding: 30px;
           border: 1px solid #35353d;
-          border-radius: 16px;
-          background: #19191f;
+          border-radius: 20px;
+          background: linear-gradient(145deg, #1c1c23, #16161c 76%);
+          box-shadow: 0 24px 70px #0004;
           color: #f5f5f7;
           font-family: Inter, "Segoe UI", Arial, sans-serif;
           font-size: 15px;
@@ -246,7 +381,7 @@ export default function QuizGame({ category }: QuizGameProps) {
         .question-count, .score-label { color: #b6b6c0; }
 
         .progress-track {
-          height: 6px;
+          height: 8px;
           margin-top: 18px;
           overflow: hidden;
           border-radius: 6px;
@@ -256,7 +391,7 @@ export default function QuizGame({ category }: QuizGameProps) {
         .progress-fill {
           height: 100%;
           border-radius: 6px;
-          background: #ff8a35;
+          background: linear-gradient(90deg, #ff8a35, #ffc078);
           transition: width 180ms ease;
         }
 
@@ -294,12 +429,13 @@ export default function QuizGame({ category }: QuizGameProps) {
           font-size: 15px !important;
           line-height: 1.5;
           cursor: pointer;
-          transition: border-color 150ms ease, background 150ms ease;
+          transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
         }
 
         .option:hover:not(:disabled) {
           border-color: #ff8a35;
           background: #29241f;
+          transform: translateY(-1px);
         }
 
         .option:disabled { cursor: default; }
@@ -339,6 +475,16 @@ export default function QuizGame({ category }: QuizGameProps) {
           color: #ffaaaa;
         }
 
+        .selected {
+          border-color: #ff8a35;
+          background: #30251c;
+        }
+
+        .selected .option-letter {
+          border-color: #ff8a35;
+          color: #ffc078;
+        }
+
         .answer-mark {
           margin-left: auto;
           font-size: 18px;
@@ -355,11 +501,24 @@ export default function QuizGame({ category }: QuizGameProps) {
 
         .feedback-correct { background: #1c3024; color: #a8efbb; }
         .feedback-incorrect { background: #351f22; color: #ffaaaa; }
+        .feedback-personality { background: #28231f; color: #ffc078; }
 
         .feedback p {
           margin: 6px 0 0;
           color: #e3e3e8;
         }
+
+        .source-link {
+          display: inline-flex;
+          margin-top: 10px;
+          color: #ffc078;
+          font-size: 12px;
+          font-weight: 700;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+
+        .source-link:hover { color: #fff; }
 
         .quiz-bottom {
           margin-top: 26px;
@@ -406,6 +565,20 @@ export default function QuizGame({ category }: QuizGameProps) {
           text-align: center;
         }
 
+        .result-mark {
+          display: grid;
+          width: 62px;
+          height: 62px;
+          margin-bottom: 18px;
+          place-items: center;
+          border: 1px solid #ff8a3560;
+          border-radius: 20px;
+          background: #ff8a3518;
+          color: #ff9a50;
+          font-size: 30px;
+          box-shadow: 0 10px 30px #ff8a3510;
+        }
+
         .eyebrow {
           margin: 0;
           color: #ff9a50;
@@ -437,6 +610,33 @@ export default function QuizGame({ category }: QuizGameProps) {
           line-height: 1.6;
         }
 
+        .strengths-label {
+          margin: 0 0 10px;
+          color: #ff9a50;
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: 1px;
+        }
+
+        .strengths-list {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 8px;
+          margin: 0 0 24px;
+          padding: 0;
+          list-style: none;
+        }
+
+        .strengths-list li {
+          padding: 8px 11px;
+          border: 1px solid #44414a;
+          border-radius: 999px;
+          background: #222128;
+          color: #e8e5eb;
+          font-size: 12px;
+        }
+
         @media (max-width: 500px) {
           .quiz { padding: 20px; }
           .quiz-label, .question-count { font-size: 11px; }
@@ -447,6 +647,7 @@ export default function QuizGame({ category }: QuizGameProps) {
         @media (prefers-reduced-motion: reduce) {
           .quiz *, .quiz *::before, .quiz *::after {
             transition-duration: 0.01ms !important;
+            transform: none !important;
           }
         }
       `}</style>

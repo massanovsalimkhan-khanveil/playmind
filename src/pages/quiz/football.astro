@@ -1,6 +1,7 @@
 
 ---
 import FootballQuiz from "../../components/FootballQuiz";
+import TranslateControl from "../../components/TranslateControl.astro";
 ---
 
 <!doctype html>
@@ -10,10 +11,10 @@ import FootballQuiz from "../../components/FootballQuiz";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Test your football knowledge with this quick PlayMind quiz."
+      content="Put your football knowledge to the test with ten questions about players, clubs, and legendary moments."
     />
     <meta name="theme-color" content="#101014" />
-    <title>Guess the Football Player — PlayMind</title>
+    <title>Football Trivia Challenge — PlayMind</title>
   </head>
 
   <body>
@@ -23,14 +24,17 @@ import FootballQuiz from "../../components/FootballQuiz";
         <span>Play<span class="logo-light">Mind</span></span>
       </a>
 
-      <a class="back-link" href="/">Back to Home</a>
+      <div class="header-actions">
+        <TranslateControl />
+        <a class="back-link" href="/">Back to Home</a>
+      </div>
     </header>
 
     <main>
       <div class="page-heading">
         <p class="eyebrow">PLAYMIND / FOOTBALL</p>
-        <h1>Guess the <span>player.</span></h1>
-        <p>Five questions. Four options. How much do you really know?</p>
+        <h1>Football <span>trivia.</span></h1>
+        <p>Ten questions. Four options. How much do you really know?</p>
       </div>
 
       <FootballQuiz client:load />
@@ -119,6 +123,12 @@ import FootballQuiz from "../../components/FootballQuiz";
       color 150ms ease;
   }
 
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
   .back-link:hover {
     border-color: #ff8a35;
     background: #242127;
@@ -182,6 +192,7 @@ import FootballQuiz from "../../components/FootballQuiz";
 
   @media (max-width: 500px) {
     header {
+      flex-wrap: wrap;
       min-height: 68px;
       padding: 10px 5%;
     }
@@ -195,6 +206,11 @@ import FootballQuiz from "../../components/FootballQuiz";
       min-height: 40px;
       padding: 0 12px;
       font-size: 13px;
+    }
+
+    .header-actions {
+      width: 100%;
+      justify-content: space-between;
     }
 
     main {

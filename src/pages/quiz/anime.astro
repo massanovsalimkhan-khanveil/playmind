@@ -1,0 +1,20 @@
+---
+import QuizGame from "../../components/QuizGame";
+import QuizLayout from "../../layouts/QuizLayout.astro";
+import animeQuizData from "../../data/quizzes/anime.json";
+import type { QuizCategory } from "../../types/quiz";
+
+const animeQuiz = animeQuizData as QuizCategory;
+---
+
+<QuizLayout
+  title="Anime Trivia Challenge"
+  description="Ten anime questions from Naruto, One Piece, and Demon Slayer."
+  eyebrow="PLAYMIND / ANIME"
+  heading="Anime"
+  accent="trivia."
+  subheading="Ten questions across three iconic series. Pick your answer and see how deep your anime knowledge goes."
+  note="From the Hidden Leaf to the Grand Line."
+>
+  <QuizGame client:load category={animeQuiz} />
+</QuizLayout>

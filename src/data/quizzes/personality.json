@@ -1,0 +1,86 @@
+{
+  "id": "personality",
+  "title": "What's Your True Strength?",
+  "description": "Eight quick choices reveal the strength you bring to a team.",
+  "mode": "personality",
+  "results": [
+    {
+      "id": "pathfinder",
+      "icon": "🧭",
+      "title": "The Pathfinder",
+      "description": "You are energized by possibilities. When things change, you find a new route and help others move forward with you.",
+      "strengths": ["Curiosity", "Adaptability", "Taking initiative"]
+    },
+    {
+      "id": "strategist",
+      "icon": "♟️",
+      "title": "The Strategist",
+      "description": "You bring clarity to complicated situations. You notice patterns, weigh options, and turn big goals into useful next steps.",
+      "strengths": ["Seeing patterns", "Planning ahead", "Calm decisions"]
+    },
+    {
+      "id": "connector",
+      "icon": "💛",
+      "title": "The Connector",
+      "description": "You make people feel included and understood. Your empathy helps a group build trust and do its best work together.",
+      "strengths": ["Empathy", "Building trust", "Bringing people together"]
+    },
+    {
+      "id": "creator",
+      "icon": "✨",
+      "title": "The Creator",
+      "description": "You spot possibilities others might miss. You like making, reimagining, and finding an original way through a challenge.",
+      "strengths": ["Original thinking", "Creative expression", "Imagining what could be"]
+    }
+  ],
+  "questions": [
+    {
+      "id": "personality-001",
+      "clue": "Your group gets an open-ended challenge. What do you do first?",
+      "options": ["Suggest an unexpected direction", "Ask what success should look like", "Check what everyone is excited to do", "Start exploring and see what turns up"],
+      "outcomes": ["creator", "strategist", "connector", "pathfinder"]
+    },
+    {
+      "id": "personality-002",
+      "clue": "A plan suddenly changes. What feels most natural?",
+      "options": ["Look for the new opportunity", "Make sure everyone is okay with the change", "Sketch a different approach", "Pause and map the practical next steps"],
+      "outcomes": ["pathfinder", "connector", "creator", "strategist"]
+    },
+    {
+      "id": "personality-003",
+      "clue": "What kind of compliment means the most to you?",
+      "options": ["You always make people feel welcome", "You think of things no one else would", "You help us stay focused", "You make every day an adventure"],
+      "outcomes": ["connector", "creator", "strategist", "pathfinder"]
+    },
+    {
+      "id": "personality-004",
+      "clue": "You have a free afternoon. Which plan sounds best?",
+      "options": ["Wander somewhere you have never been", "Make something just for fun", "Catch up with someone you care about", "Dive into a puzzle or project"],
+      "outcomes": ["pathfinder", "creator", "connector", "strategist"]
+    },
+    {
+      "id": "personality-005",
+      "clue": "A friend asks for help with a tough decision. You tend to…",
+      "options": ["Help them sort the choices and trade-offs", "Listen carefully and help them feel understood", "Brainstorm a fresh possibility", "Encourage them to try a small first step"],
+      "outcomes": ["strategist", "connector", "creator", "pathfinder"]
+    },
+    {
+      "id": "personality-006",
+      "clue": "When you join a new team, what do you notice first?",
+      "options": ["Who has not found their place yet", "How the pieces fit together", "What could be improved or reimagined", "Where there is room to explore"],
+      "outcomes": ["connector", "strategist", "creator", "pathfinder"]
+    },
+    {
+      "id": "personality-007",
+      "clue": "Which moment gives you the biggest sense of progress?",
+      "options": ["A new idea becomes real", "The team finds a clear way forward", "Someone feels supported because of you", "You discover a route no one expected"],
+      "outcomes": ["creator", "strategist", "connector", "pathfinder"]
+    },
+    {
+      "id": "personality-008",
+      "clue": "Pick the motto that feels most like you.",
+      "options": ["Make room for a new idea", "People make the journey matter", "Find the next horizon", "A clear plan makes progress possible"],
+      "outcomes": ["creator", "connector", "pathfinder", "strategist"]
+    }
+  ]
+}

@@ -1,21 +1,35 @@
 
 ---
+import footballQuiz from "../data/quizzes/football.json";
+import worldCupQuiz from "../data/quizzes/world-cup.json";
+import animeQuiz from "../data/quizzes/anime.json";
+import personalityQuiz from "../data/quizzes/personality.json";
+import TranslateControl from "../components/TranslateControl.astro";
+
+const footballQuizzes = [footballQuiz, worldCupQuiz];
+const footballQuestionCount = footballQuizzes.reduce(
+  (total, quiz) => total + quiz.questions.length,
+  0,
+);
+
 const categories = [
   {
     number: "01",
     title: "Football",
-    description: "Test your football knowledge.",
-    icon: "F",
+    description: "Players, clubs, and unforgettable moments from the game.",
+    image: "/football.jpg",
     color: "football",
-    quizzes: "12 QUIZZES",
+    quizzes: `${footballQuizzes.length} QUIZZES · ${footballQuestionCount} QUESTIONS`,
+    href: "/quiz/football/",
   },
   {
     number: "02",
     title: "Anime",
-    description: "How well do you know your favorite anime?",
-    icon: "A",
+    description: "Put your anime knowledge to the test across iconic series.",
+    image: "/anime.png",
     color: "anime",
-    quizzes: "10 QUIZZES",
+    quizzes: `1 QUIZ · ${animeQuiz.questions.length} QUESTIONS`,
+    href: "/quiz/anime/",
   },
   {
     number: "03",
@@ -23,17 +37,19 @@ const categories = [
     description: "Discover something new about yourself.",
     icon: "P",
     color: "personality",
-    quizzes: "8 QUIZZES",
+    quizzes: `1 QUIZ · ${personalityQuiz.questions.length} QUESTIONS`,
+    href: "/quiz/personality/",
   },
 ];
+
 
 
 const featured = [
   {
     category: "FOOTBALL",
-    title: "Guess the Football Player",
-    description: "Can you recognize the stars from their careers?",
-    icon: "01",
+    title: "Football Trivia Challenge",
+    description: "Put your knowledge of players, clubs, and legendary moments to the test.",
+    icon: "⚽",
     color: "featured-football",
     time: "5 MIN",
     href: "/quiz/football/",
@@ -42,28 +58,28 @@ const featured = [
     category: "FOOTBALL HISTORY",
     title: "World Cup Legends",
     description: "Test your knowledge of legendary players, historic finals, and World Cup records.",
-    icon: "WC",
+    icon: "🏆",
     color: "featured-football",
     time: "5 MIN",
     href: "/quiz/world-cup/",
   },
   {
     category: "ANIME",
-    title: "Which Anime Character Are You?",
-    description: "Find the character that matches your personality.",
-    icon: "02",
+    title: "Anime Trivia Challenge",
+    description: "Ten questions from Naruto, One Piece, and Demon Slayer.",
+    icon: "🌀",
     color: "featured-anime",
     time: "3 MIN",
-    href: null,
+    href: "/quiz/anime/",
   },
   {
     category: "PERSONALITY",
     title: "What's Your True Strength?",
     description: "Discover what makes you stand out.",
-    icon: "03",
+    icon: "✨",
     color: "featured-personality",
     time: "2 MIN",
-    href: null,
+    href: "/quiz/personality/",
   },
 ];
 
@@ -101,6 +117,7 @@ const featured = [
         <a href="#about">About</a>
       </nav>
 
+      <TranslateControl />
       <a class="header-button" href="#popular">Start playing</a>
     </header>
 
@@ -176,20 +193,33 @@ const featured = [
           <p>Three worlds. Endless things to discover.</p>
         </div>
 
-        <div class="category-grid">
-          {categories.map((category) => (
-            <a class={`category-card ${category.color}`} href="#popular">
-              <div class="category-number">{category.number} / 03</div>
-              <div class="category-icon">{category.icon}</div>
-              <h3>{category.title}</h3>
-              <p>{category.description}</p>
-              <div class="category-bottom">
-                <span>{category.quizzes}</span>
-                <span class="category-go">Explore</span>
-              </div>
-            </a>
-          ))}
-        </div>
+
+<div class="category-grid">
+  {categories.map((category) => (
+    <a class={`category-card ${category.color}`} href={category.href}>
+      <div class="category-number">{category.number} / 03</div>
+
+      {category.image ? (
+        <img
+          class="category-image"
+          src={category.image}
+          alt={`${category.title} quiz category cover`}
+          loading="lazy"
+        />
+      ) : (
+        <div class="category-icon">{category.icon}</div>
+      )}
+
+      <h3>{category.title}</h3>
+      <p>{category.description}</p>
+      <div class="category-bottom">
+        <span>{category.quizzes}</span>
+        <span class="category-go">Explore</span>
+      </div>
+    </a>
+  ))}
+</div>
+
       </section>
 
       <section class="section popular" id="popular">
@@ -198,14 +228,14 @@ const featured = [
             <div class="section-label">FIND YOUR NEXT OBSESSION</div>
             <h2>Popular <span>quizzes.</span></h2>
           </div>
-          <span class="coming-soon">MORE QUIZZES COMING SOON</span>
+          <span class="coming-soon">{featured.filter((quiz) => quiz.href).length} QUIZZES READY TO PLAY</span>
         </div>
 
         <div class="quiz-grid">
           {featured.map((quiz) => (
             <article class="quiz-card">
               <div class={`quiz-art ${quiz.color}`}>
-                <span class="quiz-art-icon">{quiz.icon}</span>
+                <span class="quiz-art-icon" aria-hidden="true">{quiz.icon}</span>
                 <span class="quiz-time">{quiz.time}</span>
               </div>
 
@@ -672,6 +702,10 @@ const featured = [
     gap: 16px;
   }
 
+  .quiz-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .category-card {
     display: flex;
     min-height: 235px;
@@ -686,6 +720,11 @@ const featured = [
   .category-card:hover {
     border-color: #777780;
     background: #1d1d24;
+    transform: translateY(-4px);
+  }
+
+  .category-card {
+    transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
   }
 
   .category-number {
@@ -705,6 +744,34 @@ const featured = [
     background: #ff8a3518;
     font-size: 26px;
   }
+
+
+.category-image {
+  display: block;
+  width: 100%;
+  height: 150px;
+  margin-top: 20px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 300ms ease;
+}
+
+.category-card:hover .category-image {
+  transform: scale(1.035);
+}
+
+
+.category-card {
+  overflow: hidden;
+}
+
+@media (max-width: 650px) {
+  .category-image {
+    height: 180px;
+  }
+}
+
 
   .anime .category-icon {
     background: #ffffff12;
@@ -771,6 +838,13 @@ const featured = [
     border: 1px solid #35353e;
     border-radius: 14px;
     background: #19191f;
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .quiz-card:hover {
+    transform: translateY(-4px);
+    border-color: #55555f;
+    box-shadow: 0 18px 40px #0003;
   }
 
   .quiz-art {
@@ -778,6 +852,7 @@ const featured = [
     display: grid;
     min-height: 155px;
     place-items: center;
+    overflow: hidden;
   }
 
   .featured-football {
@@ -794,6 +869,7 @@ const featured = [
 
   .quiz-art-icon {
     font-size: 61px;
+    filter: drop-shadow(0 8px 14px #0005);
   }
 
   .quiz-time {
@@ -973,6 +1049,10 @@ const featured = [
       gap: 12px;
     }
 
+    .quiz-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .category-card,
     .quiz-info {
       padding: 16px;
@@ -986,7 +1066,9 @@ const featured = [
 
   @media (max-width: 650px) {
     .header {
+      display: grid;
       min-height: 68px;
+      grid-template-columns: 1fr auto;
     }
 
     .logo {
@@ -997,7 +1079,15 @@ const featured = [
       display: none;
     }
 
+    :global(.header .translate-control) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-self: start;
+    }
+
     .header-button {
+      grid-column: 2;
+      grid-row: 1;
       min-height: 44px;
       padding: 0 13px;
       font-size: 13px;
@@ -1115,6 +1205,7 @@ const featured = [
     *::before,
     *::after {
       transition-duration: 0.01ms !important;
+      transform: none !important;
     }
   }
 </style>

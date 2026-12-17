@@ -1,0 +1,88 @@
+{
+  "id": "anime",
+  "title": "Anime Trivia Challenge",
+  "description": "Ten questions from Naruto, One Piece, and Demon Slayer.",
+  "mode": "trivia",
+  "questions": [
+    {
+      "id": "anime-001",
+      "clue": "What does Naruto Uzumaki dream of becoming?",
+      "options": ["The Hokage", "A wandering samurai", "The leader of the Anbu", "A famous ramen chef"],
+      "answer": "The Hokage",
+      "fact": "Naruto sets his sights on becoming Hokage, the leader of the Hidden Leaf Village.",
+      "sourceUrl": "https://naruto-official.com/en/anime/naruto1?nolangsuggestion=1"
+    },
+    {
+      "id": "anime-002",
+      "clue": "Who leads Team 7 as its jonin instructor in the original Naruto series?",
+      "options": ["Kakashi Hatake", "Might Guy", "Iruka Umino", "Jiraiya"],
+      "answer": "Kakashi Hatake",
+      "fact": "Kakashi is the jonin leader of the team formed by Naruto, Sasuke, and Sakura.",
+      "sourceUrl": "https://naruto-official.com/en/anime/naruto1?nolangsuggestion=1"
+    },
+    {
+      "id": "anime-003",
+      "clue": "Which powerful beast was sealed inside Naruto when he was a baby?",
+      "options": ["The Nine-Tailed Fox", "The Ten-Tailed Beast", "The Three-Tailed Turtle", "The White Snake"],
+      "answer": "The Nine-Tailed Fox",
+      "fact": "The Nine-Tailed Fox attacked the Hidden Leaf Village and was sealed inside Naruto.",
+      "sourceUrl": "https://naruto-official.com/en/about"
+    },
+    {
+      "id": "anime-004",
+      "clue": "Which food is listed among Naruto's favourites on the official site?",
+      "options": ["Ichiraku ramen", "Grilled eel", "Curry rice", "Sweet red-bean soup"],
+      "answer": "Ichiraku ramen",
+      "fact": "Ichiraku ramen is one of Naruto's favourite foods.",
+      "sourceUrl": "https://naruto-official.com/en/news/01_1610"
+    },
+    {
+      "id": "anime-005",
+      "clue": "What is Monkey D. Luffy's lifelong dream?",
+      "options": ["To become King of the Pirates", "To become a Marine admiral", "To find the All Blue", "To map every island"],
+      "answer": "To become King of the Pirates",
+      "fact": "Luffy sets out to conquer the Grand Line and become King of the Pirates.",
+      "sourceUrl": "https://one-piece.com/character/luffy/index.html"
+    },
+    {
+      "id": "anime-006",
+      "clue": "What is the name commonly used for the pirate crew captained by Luffy?",
+      "options": ["The Straw Hat Pirates", "The Red Hair Pirates", "The Heart Pirates", "The Sun Pirates"],
+      "answer": "The Straw Hat Pirates",
+      "fact": "Luffy gathers trusted companions and forms the Straw Hat crew.",
+      "sourceUrl": "https://one-piece.com/character/luffy/index.html"
+    },
+    {
+      "id": "anime-007",
+      "clue": "According to his official character profile, what ability did Luffy gain from his Devil Fruit?",
+      "options": ["A rubber-like body that can stretch", "The power to control shadows", "The ability to turn invisible", "The power to speak with sea kings"],
+      "answer": "A rubber-like body that can stretch",
+      "fact": "Luffy's body behaves like rubber, letting him stretch and use that ability in battle.",
+      "sourceUrl": "https://one-piece.com/character/luffy/index.html"
+    },
+    {
+      "id": "anime-008",
+      "clue": "What is the name of Tanjiro Kamado's younger sister?",
+      "options": ["Nezuko", "Kanao", "Mitsuri", "Aoi"],
+      "answer": "Nezuko",
+      "fact": "Tanjiro's younger sister Nezuko is turned into a demon, setting his journey in motion.",
+      "sourceUrl": "https://demonslayer-anime.com/risshihen/character/?chara=neduko"
+    },
+    {
+      "id": "anime-009",
+      "clue": "Why does Tanjiro join the Demon Slayer Corps?",
+      "options": ["To turn Nezuko back into a human and avenge his family", "To become the Corps' leader", "To find a cure for his own illness", "To retrieve a stolen sword"],
+      "answer": "To turn Nezuko back into a human and avenge his family",
+      "fact": "Tanjiro joins to find a way to restore Nezuko and to hunt the demon who killed his family.",
+      "sourceUrl": "https://demonslayer-anime.com/risshihen/character/?chara=tanjiro"
+    },
+    {
+      "id": "anime-010",
+      "clue": "How does Tanjiro protect Nezuko from sunlight while travelling?",
+      "options": ["He carries her in a wooden box", "She hides inside his sword", "She rides in a covered wagon", "He wraps her in a cape"],
+      "answer": "He carries her in a wooden box",
+      "fact": "Because sunlight is dangerous for Nezuko, she rests in the wooden box Tanjiro carries on his back.",
+      "sourceUrl": "https://demonslayer-anime.com/eda/character/?id=02"
+    }
+  ]
+}

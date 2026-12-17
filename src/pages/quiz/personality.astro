@@ -1,0 +1,20 @@
+---
+import QuizGame from "../../components/QuizGame";
+import QuizLayout from "../../layouts/QuizLayout.astro";
+import personalityQuizData from "../../data/quizzes/personality.json";
+import type { QuizCategory } from "../../types/quiz";
+
+const personalityQuiz = personalityQuizData as QuizCategory;
+---
+
+<QuizLayout
+  title="What's Your True Strength?"
+  description="Eight fun choices reveal the strength you bring to a team."
+  eyebrow="PLAYMIND / PERSONALITY"
+  heading="Find your"
+  accent="strength."
+  subheading="Eight quick choices. No right answers. Go with your first instinct."
+  note="Just for fun — your result is a playful snapshot, not a formal assessment."
+>
+  <QuizGame client:load category={personalityQuiz} />
+</QuizLayout>

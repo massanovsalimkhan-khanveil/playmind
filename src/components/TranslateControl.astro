@@ -1,0 +1,378 @@
+<div class="translate-control" data-translate-skip>
+  <span class="translate-icon" aria-hidden="true">◎</span>
+  <label class="visually-hidden" for="playmind-language">Translate this page</label>
+  <select id="playmind-language" aria-label="Translate this page">
+    <option value="en">English</option>
+    <option value="ru">Русский</option>
+    <option value="kk">Қазақша</option>
+    <option value="es">Español</option>
+    <option value="pt">Português</option>
+    <option value="fr">Français</option>
+    <option value="de">Deutsch</option>
+    <option value="it">Italiano</option>
+    <option value="tr">Türkçe</option>
+    <option value="ar">العربية</option>
+    <option value="zh-CN">简体中文</option>
+    <option value="ja">日本語</option>
+    <option value="ko">한국어</option>
+    <option value="hi">हिन्दी</option>
+    <option value="id">Bahasa Indonesia</option>
+    <option value="pl">Polski</option>
+    <option value="uk">Українська</option>
+    <option value="uz">Oʻzbekcha</option>
+    <option value="vi">Tiếng Việt</option>
+  </select>
+  <span class="translate-status" aria-live="polite"></span>
+</div>
+
+<script>
+  type TextBatch = { nodes: Text[]; originals: string[] };
+
+  const control = document.querySelector<HTMLElement>(".translate-control");
+  const selector = control?.querySelector<HTMLSelectElement>("select");
+  const status = control?.querySelector<HTMLElement>(".translate-status");
+  const originalText = new WeakMap<Text, string>();
+  const lastTranslation = new WeakMap<Text, string>();
+  const knownNodes = new Set<Text>();
+  const ownMutations = new WeakSet<Text>();
+  const pendingNodes = new Set<Text>();
+  let activeLanguage = "en";
+  let translationVersion = 0;
+  let flushScheduled = false;
+
+  function setStatus(message: string) {
+    if (status) status.textContent = message;
+  }
+
+  function shouldSkip(node: Text): boolean {
+    const parent = node.parentElement;
+    return (
+      !parent ||
+      !node.nodeValue?.trim() ||
+      Boolean(
+        parent.closest(
+          "script,style,noscript,svg,textarea,input,select,[contenteditable='true'],[data-translate-skip]",
+        ),
+      )
+    );
+  }
+
+  function collectTextNodes(root: Node): Text[] {
+    const found: Text[] = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node = walker.nextNode();
+
+    while (node) {
+      const textNode = node as Text;
+      if (!shouldSkip(textNode)) {
+        if (!originalText.has(textNode)) {
+          originalText.set(textNode, textNode.nodeValue ?? "");
+        }
+        knownNodes.add(textNode);
+        found.push(textNode);
+      }
+      node = walker.nextNode();
+    }
+
+    return found;
+  }
+
+  function getCacheKey(language: string, text: string): string {
+    const value = `${language}\u0000${text}`;
+    let hash = 2166136261;
+    for (let index = 0; index < value.length; index += 1) {
+      hash ^= value.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return `playmind-translation-${language}-${(hash >>> 0).toString(36)}`;
+  }
+
+  function decodeTranslatedText(value: string): string {
+    const decoder = document.createElement("textarea");
+    decoder.innerHTML = value;
+    return decoder.value;
+  }
+
+  function restoreOriginalText() {
+    for (const node of knownNodes) {
+      const original = originalText.get(node);
+      if (node.isConnected && original !== undefined && node.nodeValue !== original) {
+        ownMutations.add(node);
+        node.nodeValue = original;
+      }
+    }
+  }
+
+  function scheduleTranslation(nodes: Text[]) {
+    for (const node of nodes) pendingNodes.add(node);
+    if (flushScheduled || activeLanguage === "en") return;
+
+    flushScheduled = true;
+    window.setTimeout(() => {
+      flushScheduled = false;
+      void flushTranslations();
+    }, 80);
+  }
+
+  async function translateBatch(
+    batch: TextBatch,
+    language: string,
+    version: number,
+  ) {
+    const translatedByText = new Map<string, string>();
+    const missingTexts = new Set<string>();
+
+    for (const text of batch.originals) {
+      const cacheKey = getCacheKey(language, text);
+      try {
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+          translatedByText.set(text, cached);
+          continue;
+        }
+      } catch {
+        // Ignore stale or full browser storage and use the translation endpoint.
+      }
+      missingTexts.add(text);
+    }
+
+    if (missingTexts.size > 0) {
+      const textsToTranslate = Array.from(missingTexts);
+      const response = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target: language, texts: textsToTranslate }),
+      });
+
+      if (!response.ok) {
+        if (response.status === 503 || response.status === 404) {
+          throw new Error("Translator is not configured yet.");
+        }
+        throw new Error("Translation is temporarily unavailable.");
+      }
+
+      const data = (await response.json()) as { translations?: string[] };
+      if (
+        !Array.isArray(data.translations) ||
+        data.translations.length !== textsToTranslate.length
+      ) {
+        throw new Error("The translator returned an incomplete result.");
+      }
+
+      for (let index = 0; index < textsToTranslate.length; index += 1) {
+        const text = textsToTranslate[index];
+        const translation = data.translations[index];
+        if (text === undefined || translation === undefined) continue;
+        translatedByText.set(text, translation);
+        try {
+          localStorage.setItem(getCacheKey(language, text), translation);
+        } catch {
+          // Local caching is optional; the server cache still avoids repeat billing.
+        }
+      }
+    }
+
+    if (version !== translationVersion || language !== activeLanguage) return;
+
+    batch.nodes.forEach((node, index) => {
+      if (!node.isConnected) return;
+      const source = batch.originals[index] ?? "";
+      const leadingSpace = source.match(/^\s*/)?.[0] ?? "";
+      const trailingSpace = source.match(/\s*$/)?.[0] ?? "";
+      const translatedText = decodeTranslatedText(
+        translatedByText.get(source) ?? source,
+      );
+      const value = `${leadingSpace}${translatedText}${trailingSpace}`;
+      lastTranslation.set(node, value);
+      ownMutations.add(node);
+      node.nodeValue = value;
+    });
+  }
+
+  async function flushTranslations() {
+    if (activeLanguage === "en" || pendingNodes.size === 0) return;
+    const language = activeLanguage;
+    const version = translationVersion;
+    const nodes = Array.from(pendingNodes);
+    pendingNodes.clear();
+
+    for (let index = 0; index < nodes.length; index += 40) {
+      const batchNodes = nodes.slice(index, index + 40).filter((node) => node.isConnected);
+      const batch: TextBatch = {
+        nodes: batchNodes,
+        originals: batchNodes.map((node) => originalText.get(node) ?? node.nodeValue ?? ""),
+      };
+      if (batch.nodes.length === 0) continue;
+
+      try {
+        await translateBatch(batch, language, version);
+      } catch (error) {
+        if (version === translationVersion) {
+          setStatus(error instanceof Error ? error.message : "Translation failed.");
+        }
+        return;
+      }
+    }
+
+    if (version === translationVersion) {
+      const languageName = selector?.selectedOptions[0]?.textContent ?? language;
+      setStatus(`Translated to ${languageName}`);
+    }
+
+    if (pendingNodes.size > 0) scheduleTranslation([]);
+  }
+
+  function chooseLanguage(language: string) {
+    activeLanguage = language;
+    translationVersion += 1;
+    pendingNodes.clear();
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+    try {
+      localStorage.setItem("playmind-language", language);
+    } catch {
+      // The selected language still works for this page if storage is unavailable.
+    }
+
+    restoreOriginalText();
+    if (language === "en") {
+      setStatus("");
+      return;
+    }
+
+    setStatus("Translating page…");
+    scheduleTranslation(collectTextNodes(document.body));
+  }
+
+  if (selector) {
+    const supportedLanguages = new Set(
+      Array.from(selector.options, (option) => option.value),
+    );
+    let preferredLanguage = "en";
+    try {
+      const savedLanguage = localStorage.getItem("playmind-language");
+      const browserLanguage = navigator.language.toLowerCase();
+      const browserBaseLanguage = browserLanguage.split("-")[0] ?? "en";
+      if (savedLanguage && supportedLanguages.has(savedLanguage)) {
+        preferredLanguage = savedLanguage;
+      } else if (supportedLanguages.has(browserLanguage)) {
+        preferredLanguage = browserLanguage;
+      } else if (supportedLanguages.has(browserBaseLanguage)) {
+        preferredLanguage = browserBaseLanguage;
+      } else if (browserBaseLanguage === "zh" && supportedLanguages.has("zh-CN")) {
+        preferredLanguage = "zh-CN";
+      }
+    } catch {
+      // Fall back to English if browser storage is blocked.
+    }
+
+    selector.value = preferredLanguage;
+    selector.addEventListener("change", () => chooseLanguage(selector.value));
+
+    const observer = new MutationObserver((records) => {
+      if (activeLanguage === "en") return;
+      const changed: Text[] = [];
+
+      for (const record of records) {
+        if (record.type === "characterData" && record.target instanceof Text) {
+          const node = record.target;
+          if (ownMutations.has(node)) {
+            ownMutations.delete(node);
+            continue;
+          }
+          const current = node.nodeValue ?? "";
+          if (current === lastTranslation.get(node) || shouldSkip(node)) continue;
+          originalText.set(node, current);
+          knownNodes.add(node);
+          changed.push(node);
+        }
+
+        for (const addedNode of Array.from(record.addedNodes)) {
+          if (addedNode instanceof Text) {
+            if (!shouldSkip(addedNode)) changed.push(addedNode);
+          } else {
+            changed.push(...collectTextNodes(addedNode));
+          }
+        }
+      }
+
+      if (changed.length > 0) scheduleTranslation(changed);
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+
+    if (preferredLanguage !== "en") chooseLanguage(preferredLanguage);
+  }
+</script>
+
+<style>
+  .translate-control {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 7px;
+    padding: 0 9px;
+    border: 1px solid #3b3b44;
+    border-radius: 9px;
+    background: #19191f;
+    color: #d8d8df;
+    font-family: inherit;
+  }
+
+  .translate-icon {
+    color: #ff9a50;
+    font-size: 18px;
+  }
+
+  select {
+    max-width: 130px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  select option {
+    background: #19191f;
+    color: #f5f5f7;
+  }
+
+  .translate-status {
+    max-width: 190px;
+    color: #b6b6c0;
+    font-size: 11px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  @media (max-width: 600px) {
+    .translate-control {
+      min-height: 40px;
+      padding: 0 7px;
+    }
+
+    select {
+      max-width: 100px;
+      font-size: 11px;
+    }
+
+    .translate-status {
+      display: none;
+    }
+  }
+</style>
