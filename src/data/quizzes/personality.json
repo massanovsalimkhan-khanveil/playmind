@@ -1,7 +1,7 @@
 {
   "id": "personality",
   "title": "What's Your True Strength?",
-  "description": "Eight quick choices reveal the strength you bring to a team.",
+  "description": "Twelve quick choices reveal the strength you bring to a team. Each round draws a fresh ten.",
   "mode": "personality",
   "results": [
     {
@@ -81,6 +81,30 @@
       "clue": "Pick the motto that feels most like you.",
       "options": ["Make room for a new idea", "People make the journey matter", "Find the next horizon", "A clear plan makes progress possible"],
       "outcomes": ["creator", "connector", "pathfinder", "strategist"]
+    },
+    {
+      "id": "personality-009",
+      "clue": "You have one hour to make a confusing project clearer. What do you reach for?",
+      "options": ["A simple map of the moving parts", "A sketch of a surprising solution", "A quick check-in with the people involved", "A small experiment to find a way forward"],
+      "outcomes": ["strategist", "creator", "connector", "pathfinder"]
+    },
+    {
+      "id": "personality-010",
+      "clue": "Which kind of challenge makes you forget to check the time?",
+      "options": ["Finding the pattern in a puzzle", "Helping a group click together", "Making something from a blank page", "Exploring a place or idea you don't know"],
+      "outcomes": ["strategist", "connector", "creator", "pathfinder"]
+    },
+    {
+      "id": "personality-011",
+      "clue": "Your team hits a wall. What's your most natural first move?",
+      "options": ["Suggest a different route to try", "Ask what everyone's seeing and feeling", "Break the problem into smaller steps", "Reframe the problem in a new way"],
+      "outcomes": ["pathfinder", "connector", "strategist", "creator"]
+    },
+    {
+      "id": "personality-012",
+      "clue": "Pick the superpower you'd most enjoy bringing to a group.",
+      "options": ["Spot the next step before anyone asks", "Help every voice feel heard", "Turn an odd idea into something real", "Stay calm when the map changes"],
+      "outcomes": ["strategist", "connector", "creator", "pathfinder"]
     }
   ]
 }

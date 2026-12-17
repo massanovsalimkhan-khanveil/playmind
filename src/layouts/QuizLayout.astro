@@ -1,5 +1,7 @@
 ---
 import TranslateControl from "../components/TranslateControl.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import "../styles/theme.css";
 
 interface Props {
   title: string;
@@ -31,6 +33,7 @@ const { title, description, eyebrow, heading, accent, subheading, note } = Astro
         <span>Play<span class="logo-light">Mind</span></span>
       </a>
       <div class="header-actions">
+        <ThemeToggle />
         <TranslateControl />
         <a class="back-link" href="/">Back to Home</a>
       </div>

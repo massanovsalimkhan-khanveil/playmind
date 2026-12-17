@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type {
   PersonalityResult,
   QuizCategory,
@@ -79,9 +79,54 @@ export default function QuizGame({ category }: QuizGameProps) {
   >({});
   const [personalityPicks, setPersonalityPicks] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
+  const isPersonality = category.mode === "personality";
+
+  useEffect(() => {
+    if (!finished) return;
+
+    try {
+      const today = new Date().toLocaleDateString("sv-SE");
+      const previous = JSON.parse(
+        localStorage.getItem("playmind-progress") ?? "{}",
+      ) as {
+        gamesPlayed?: number;
+        streak?: number;
+        lastPlayed?: string;
+        bestScore?: number;
+      };
+      const yesterdayDate = new Date();
+      yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+      const yesterday = yesterdayDate.toLocaleDateString("sv-SE");
+      const percentage = isPersonality
+        ? undefined
+        : Math.round((score / questions.length) * 100);
+
+      localStorage.setItem(
+        "playmind-progress",
+        JSON.stringify({
+          gamesPlayed: (previous.gamesPlayed ?? 0) + 1,
+          streak:
+            previous.lastPlayed === today
+              ? (previous.streak ?? 1)
+              : previous.lastPlayed === yesterday
+                ? (previous.streak ?? 0) + 1
+                : 1,
+          lastPlayed: today,
+          lastQuiz: category.title,
+          lastQuizHref: `/quiz/${category.id}/`,
+          bestScore:
+            percentage === undefined
+              ? (previous.bestScore ?? 0)
+              : Math.max(previous.bestScore ?? 0, percentage),
+        }),
+      );
+      window.dispatchEvent(new Event("playmind:progress"));
+    } catch {
+      // Finishing the quiz does not depend on browser storage being available.
+    }
+  }, [finished]);
 
   const question = questions[current];
-  const isPersonality = category.mode === "personality";
   const isCorrect = !isPersonality && selected === question.answer;
   const personalityResult = getPersonalityResult(
     category,
@@ -649,6 +694,60 @@ export default function QuizGame({ category }: QuizGameProps) {
             transition-duration: 0.01ms !important;
             transform: none !important;
           }
+        }
+
+        html[data-theme="light"] .quiz {
+          border-color: #e2ddd4;
+          background: linear-gradient(145deg, #fffdf8, #f3f0e9 85%);
+          box-shadow: 0 24px 70px #766a541c;
+          color: #222229;
+        }
+
+        html[data-theme="light"] .question-count,
+        html[data-theme="light"] .score-label,
+        html[data-theme="light"] .instruction,
+        html[data-theme="light"] .result-text {
+          color: #686872;
+        }
+
+        html[data-theme="light"] .progress-track {
+          background: #e3dfd7;
+        }
+
+        html[data-theme="light"] .option {
+          border-color: #dfdbd3;
+          background: #fffdf9;
+          color: #24242a;
+        }
+
+        html[data-theme="light"] .option:hover:not(:disabled) {
+          border-color: #d9682b;
+          background: #fff4e8;
+        }
+
+        html[data-theme="light"] .option-letter {
+          border-color: #d9d4cb;
+          color: #5f5d5c;
+        }
+
+        html[data-theme="light"] .correct { background: #e7f5e9; }
+        html[data-theme="light"] .incorrect { background: #fff0ef; }
+        html[data-theme="light"] .selected { background: #fff1e5; }
+
+        html[data-theme="light"] .feedback-correct { background: #e8f4e9; color: #21623a; }
+        html[data-theme="light"] .feedback-incorrect { background: #fff0ef; color: #a33e3a; }
+        html[data-theme="light"] .feedback-personality { background: #fff0e4; color: #984819; }
+        html[data-theme="light"] .feedback p { color: #34343a; }
+        html[data-theme="light"] .source-link { color: #984819; }
+        html[data-theme="light"] .source-link:hover { color: #48200c; }
+
+        html[data-theme="light"] .quiz-bottom { border-color: #e2ddd4; }
+        html[data-theme="light"] .score-label strong { color: #222229; }
+        html[data-theme="light"] .score span { color: #777681; }
+        html[data-theme="light"] .strengths-list li {
+          border-color: #e0d9d1;
+          background: #fffdf9;
+          color: #343239;
         }
       `}</style>
     </section>

@@ -1,0 +1,104 @@
+<button
+  class="theme-toggle"
+  type="button"
+  data-theme-toggle
+  aria-label="Switch to light theme"
+  title="Switch to light theme"
+>
+  <span class="theme-icon" aria-hidden="true">☼</span>
+  <span class="theme-toggle-label">Light mode</span>
+</button>
+
+<script>
+  const toggles = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
+  const themeKey = "playmind-theme";
+
+  function setTheme(theme: "light" | "dark") {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem(themeKey, theme);
+    } catch {
+      // The theme still works for this visit when storage is unavailable.
+    }
+
+    toggles.forEach((toggle) => {
+      const nextTheme = theme === "dark" ? "light" : "dark";
+      const label = nextTheme === "light" ? "Light mode" : "Dark mode";
+      toggle.setAttribute("aria-label", `Switch to ${label.toLowerCase()}`);
+      toggle.title = `Switch to ${label.toLowerCase()}`;
+      const labelElement = toggle.querySelector<HTMLElement>(".theme-toggle-label");
+      if (labelElement) labelElement.textContent = label;
+      const icon = toggle.querySelector<HTMLElement>(".theme-icon");
+      if (icon) icon.textContent = nextTheme === "light" ? "☼" : "☾";
+    });
+  }
+
+  let savedTheme: string | null = null;
+  try {
+    savedTheme = localStorage.getItem(themeKey);
+  } catch {
+    // Fall back to the operating-system preference.
+  }
+
+  const initialTheme =
+    savedTheme === "light" || savedTheme === "dark"
+      ? savedTheme
+      : window.matchMedia("(prefers-color-scheme: light)").matches
+        ? "light"
+        : "dark";
+  setTheme(initialTheme);
+
+  toggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-strong);
+    transform: translateY(-1px);
+  }
+
+  .theme-icon {
+    color: var(--accent);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  @media (max-width: 540px) {
+    .theme-toggle {
+      width: 42px;
+      padding: 0;
+    }
+
+    .theme-toggle-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  }
+</style>

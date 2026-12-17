@@ -350,6 +350,21 @@
     font-size: 11px;
   }
 
+  :global(html[data-theme="light"]) .translate-control {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  :global(html[data-theme="light"]) select option {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  :global(html[data-theme="light"]) .translate-status {
+    color: var(--muted);
+  }
+
   .visually-hidden {
     position: absolute;
     width: 1px;

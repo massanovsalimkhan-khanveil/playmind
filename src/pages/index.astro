@@ -1,88 +1,97 @@
-
 ---
 import footballQuiz from "../data/quizzes/football.json";
 import worldCupQuiz from "../data/quizzes/world-cup.json";
 import animeQuiz from "../data/quizzes/anime.json";
 import personalityQuiz from "../data/quizzes/personality.json";
 import TranslateControl from "../components/TranslateControl.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import "../styles/theme.css";
 
-const footballQuizzes = [footballQuiz, worldCupQuiz];
-const footballQuestionCount = footballQuizzes.reduce(
-  (total, quiz) => total + quiz.questions.length,
-  0,
-);
+const quizzes = [
+  {
+    id: "football",
+    group: "Football",
+    title: "The Football Brain Check",
+    description: "Players, clubs, and the little details behind the big moments.",
+    icon: "⚽",
+    tint: "football",
+    minutes: 5,
+    href: "/quiz/football/",
+    questions: footballQuiz.questions.length,
+    stamp: "FAN FAVOURITE",
+  },
+  {
+    id: "world-cup",
+    group: "Football",
+    title: "World Cup: Final Whistle",
+    description: "Historic finals, legendary names, and tournament lore.",
+    icon: "🏆",
+    tint: "gold",
+    minutes: 5,
+    href: "/quiz/world-cup/",
+    questions: worldCupQuiz.questions.length,
+    stamp: "HISTORY MODE",
+  },
+  {
+    id: "anime",
+    group: "Anime",
+    title: "Anime: Opening Credits",
+    description: "Naruto, One Piece, Demon Slayer. How much made it past the intro?",
+    icon: "✦",
+    tint: "violet",
+    minutes: 4,
+    href: "/quiz/anime/",
+    questions: animeQuiz.questions.length,
+    stamp: "14 QUESTION POOL",
+  },
+  {
+    id: "personality",
+    group: "Personality",
+    title: "Find Your Team Superpower",
+    description: "A playful little mirror for the strength you bring to a group.",
+    icon: "✺",
+    tint: "mint",
+    minutes: 3,
+    href: "/quiz/personality/",
+    questions: personalityQuiz.questions.length,
+    stamp: "NO WRONG ANSWERS",
+  },
+];
 
 const categories = [
   {
+    name: "Football",
     number: "01",
-    title: "Football",
-    description: "Players, clubs, and unforgettable moments from the game.",
-    image: "/football.jpg",
-    color: "football",
-    quizzes: `${footballQuizzes.length} QUIZZES · ${footballQuestionCount} QUESTIONS`,
-    href: "/quiz/football/",
+    mark: "⚽",
+    description: "Club loyalties, impossible finals, and details for the group chat.",
+    count: 2,
+    questions: footballQuiz.questions.length + worldCupQuiz.questions.length,
+    tone: "category-football",
   },
   {
+    name: "Anime",
     number: "02",
-    title: "Anime",
-    description: "Put your anime knowledge to the test across iconic series.",
-    image: "/anime.png",
-    color: "anime",
-    quizzes: `1 QUIZ · ${animeQuiz.questions.length} QUESTIONS`,
-    href: "/quiz/anime/",
+    mark: "✦",
+    description: "Jump between beloved worlds and see what your memory kept.",
+    count: 1,
+    questions: animeQuiz.questions.length,
+    tone: "category-anime",
   },
   {
+    name: "Personality",
     number: "03",
-    title: "Personality",
-    description: "Discover something new about yourself.",
-    icon: "P",
-    color: "personality",
-    quizzes: `1 QUIZ · ${personalityQuiz.questions.length} QUESTIONS`,
-    href: "/quiz/personality/",
+    mark: "✺",
+    description: "Low-stakes self-discovery. Trust your first instinct.",
+    count: 1,
+    questions: personalityQuiz.questions.length,
+    tone: "category-personality",
   },
 ];
 
-
-
-const featured = [
-  {
-    category: "FOOTBALL",
-    title: "Football Trivia Challenge",
-    description: "Put your knowledge of players, clubs, and legendary moments to the test.",
-    icon: "⚽",
-    color: "featured-football",
-    time: "5 MIN",
-    href: "/quiz/football/",
-  },
-  {
-    category: "FOOTBALL HISTORY",
-    title: "World Cup Legends",
-    description: "Test your knowledge of legendary players, historic finals, and World Cup records.",
-    icon: "🏆",
-    color: "featured-football",
-    time: "5 MIN",
-    href: "/quiz/world-cup/",
-  },
-  {
-    category: "ANIME",
-    title: "Anime Trivia Challenge",
-    description: "Ten questions from Naruto, One Piece, and Demon Slayer.",
-    icon: "🌀",
-    color: "featured-anime",
-    time: "3 MIN",
-    href: "/quiz/anime/",
-  },
-  {
-    category: "PERSONALITY",
-    title: "What's Your True Strength?",
-    description: "Discover what makes you stand out.",
-    icon: "✨",
-    color: "featured-personality",
-    time: "2 MIN",
-    href: "/quiz/personality/",
-  },
-];
-
+const questionCount = quizzes.reduce((total, quiz) => total + quiz.questions, 0);
+const dailyOptions = quizzes.map(({ id, group, title, icon, tint, minutes, href, questions }) => ({
+  id, group, title, icon, tint, minutes, href, questions,
+}));
 ---
 
 <!doctype html>
@@ -90,1122 +99,590 @@ const featured = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="PlayMind is your home for fun football quizzes, anime challenges, and personality tests."
-    />
-    <meta name="theme-color" content="#101014" />
+    <meta name="description" content="A little curiosity break: play quick football and anime trivia, or find your team superpower with PlayMind." />
+    <meta name="theme-color" content="#111217" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <title>PlayMind — Play. Think. Discover.</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>PlayMind — A little curiosity break</title>
   </head>
-
-  <body>
-    <header class="header">
-      <a class="logo" href="/" aria-label="PlayMind home">
-        <span class="logo-icon">P</span>
-        <span>Play<span class="logo-light">Mind</span></span>
+  <body id="top">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="PlayMind home">
+        <span class="brand-mark">p<span>!</span></span>
+        <span class="brand-name">playmind<span class="brand-dot">.</span></span>
       </a>
-
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#categories">Categories</a>
-        <a href="#popular">Popular quizzes</a>
-        <a href="#about">About</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#worlds">Worlds</a>
+        <a href="#quests">Quizzes</a>
+        <a href="#play-log">Your play log</a>
       </nav>
-
-      <TranslateControl />
-      <a class="header-button" href="#popular">Start playing</a>
+      <div class="header-tools">
+        <TranslateControl />
+        <ThemeToggle />
+        <a class="header-cta" href="#quests">Find a quiz <span aria-hidden="true">↗</span></a>
+      </div>
     </header>
 
     <main>
-      <section class="hero">
-        <div class="hero-content">
-          <div class="eyebrow">
-            <span class="live-dot"></span>
-            YOUR NEXT CHALLENGE STARTS HERE
-          </div>
-
-          <h1>Play more.<br />Know <span class="accent-text">more.</span></h1>
-
-          <p class="hero-description">
-            Football debates, anime challenges, and personality tests.
-            Find your thing, test your knowledge, and challenge yourself.
-          </p>
-
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-star">✳</span> A SMALL DETOUR FOR A CURIOUS BRAIN</p>
+          <h1>Your brain called.<br />It wants a <span>side quest.</span></h1>
+          <p class="hero-lede">A few minutes, a fresh little challenge, maybe one fact to bring up later. Pick a world and see where your curiosity takes you.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#popular">Explore quizzes</a>
-            <a class="button button-secondary" href="#categories">Browse categories</a>
+            <a class="button button-primary" href="#daily">Take today's side quest <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#worlds">Or wander around <span aria-hidden="true">↓</span></a>
           </div>
-
-          <div class="hero-stats">
-            <div><strong>3</strong><span>MAIN CATEGORIES</span></div>
-            <div class="stat-divider"></div>
-            <div><strong>∞</strong><span>WAYS TO PLAY</span></div>
-            <div class="stat-divider"></div>
-            <div><strong>100%</strong><span>FOR THE FUN</span></div>
+          <div class="hero-proof" aria-label="PlayMind quiz library">
+            <div><strong>{quizzes.length}</strong><span>little adventures</span></div>
+            <i></i>
+            <div><strong>{questionCount}</strong><span>questions in the jar</span></div>
+            <i></i>
+            <div><strong>3–5</strong><span>minutes each</span></div>
           </div>
         </div>
 
-        <div class="hero-art" aria-label="PlayMind quiz categories">
-          <div class="art-glow"></div>
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-
-          <div class="floating-card card-top">
-            <span class="mini-icon">⚡</span>
-            <div>
-              <strong>Anime challenge</strong>
-              <small>Test your knowledge</small>
-            </div>
+        <div class="hero-stage" aria-label="A daily quiz awaits">
+          <div class="stage-sun"></div>
+          <span class="orbit orbit-a"></span><span class="orbit orbit-b"></span>
+          <div class="doodle doodle-one">✳</div><div class="doodle doodle-two">✦</div>
+          <div class="stage-ticket">
+            <span class="ticket-topline">A GOOD USE OF 4 MINUTES</span>
+            <div class="ticket-emblem">?<span>!</span></div>
+            <span class="ticket-bottomline">TINY QUIZ, BIG OPINIONS</span>
           </div>
-
-          <div class="central-emblem">
-            <div class="emblem-ring"></div>
-            <div class="emblem-inner">
-              <span class="emblem-symbol">P<span>!</span></span>
-              <span class="emblem-caption">READY TO PLAY?</span>
-            </div>
-          </div>
-
-          <div class="floating-card card-bottom">
-            <span class="mini-icon">⚽</span>
-            <div>
-              <strong>Football quiz</strong>
-              <small>How much do you know?</small>
-            </div>
-          </div>
-
-          <span class="spark spark-one">✦</span>
-          <span class="spark spark-two">✧</span>
+          <div class="floating-note note-left"><span>⚡</span><div><b>Quick to play</b><small>Easy to come back to</small></div></div>
+          <div class="floating-note note-right"><span>◉</span><div><b>Just for fun</b><small>No account, no pressure</small></div></div>
+          <span class="scribble">you've got this ↗</span>
         </div>
       </section>
 
-      <section class="section" id="categories">
-        <div class="section-heading">
-          <div>
-            <div class="section-label">PICK YOUR PLAYGROUND</div>
-            <h2>What are you <span>into?</span></h2>
+      <section class="daily-wrap wrap" id="daily" aria-labelledby="daily-heading">
+        <div class="daily-card" data-daily-card data-options={JSON.stringify(dailyOptions)}>
+          <div class="daily-copy">
+            <p class="daily-kicker"><span class="pulse"></span> TODAY'S SIDE QUEST <span class="daily-date" data-daily-date></span></p>
+            <h2 id="daily-heading">A new day, a new <em>rabbit hole.</em></h2>
+            <p class="daily-description" data-daily-description>Four quick worlds to choose from. Today's pick is ready when you are.</p>
+            <a class="daily-button" data-daily-link href="/quiz/anime/">Open today's quiz <span aria-hidden="true">→</span></a>
           </div>
-          <p>Three worlds. Endless things to discover.</p>
+          <div class="daily-pick" data-daily-pick>
+            <span class="pick-orbit"></span>
+            <span class="pick-icon" data-daily-icon aria-hidden="true">✦</span>
+            <span class="pick-label" data-daily-group>ANIME</span>
+            <strong data-daily-title>Anime: Opening Credits</strong>
+            <span class="pick-meta"><span data-daily-questions>14</span> questions in the pool <i>·</i> <span data-daily-minutes>4</span> min</span>
+          </div>
+          <div class="daily-index" aria-hidden="true"><span>01</span><i></i><span>04</span></div>
         </div>
-
-
-<div class="category-grid">
-  {categories.map((category) => (
-    <a class={`category-card ${category.color}`} href={category.href}>
-      <div class="category-number">{category.number} / 03</div>
-
-      {category.image ? (
-        <img
-          class="category-image"
-          src={category.image}
-          alt={`${category.title} quiz category cover`}
-          loading="lazy"
-        />
-      ) : (
-        <div class="category-icon">{category.icon}</div>
-      )}
-
-      <h3>{category.title}</h3>
-      <p>{category.description}</p>
-      <div class="category-bottom">
-        <span>{category.quizzes}</span>
-        <span class="category-go">Explore</span>
-      </div>
-    </a>
-  ))}
-</div>
-
       </section>
 
-      <section class="section popular" id="popular">
-        <div class="section-heading">
-          <div>
-            <div class="section-label">FIND YOUR NEXT OBSESSION</div>
-            <h2>Popular <span>quizzes.</span></h2>
-          </div>
-          <span class="coming-soon">{featured.filter((quiz) => quiz.href).length} QUIZZES READY TO PLAY</span>
+      <section class="section wrap" id="worlds">
+        <div class="section-head">
+          <div><p class="eyebrow">THREE DOORS. NO WRONG ONE.</p><h2>Choose your <span>world.</span></h2></div>
+          <p>Pick whatever is taking up space in your head today.</p>
         </div>
-
-        <div class="quiz-grid">
-          {featured.map((quiz) => (
-            <article class="quiz-card">
-              <div class={`quiz-art ${quiz.color}`}>
-                <span class="quiz-art-icon" aria-hidden="true">{quiz.icon}</span>
-                <span class="quiz-time">{quiz.time}</span>
-              </div>
-
-              <div class="quiz-info">
-                <span class="quiz-category">{quiz.category}</span>
-                <h3>{quiz.title}</h3>
-                <p>{quiz.description}</p>
-
-                {quiz.href ? (
-                  <a class="quiz-button quiz-button-active" href={quiz.href}>
-                    Play quiz
-                  </a>
-                ) : (
-                  <button class="quiz-button" disabled>
-                    Coming soon
-                  </button>
-                )}
-              </div>
-            </article>
+        <div class="world-grid">
+          {categories.map((category) => (
+            <a class={`world-card ${category.tone}`} href="#quests" data-world-filter={category.name}>
+              <div class="world-top"><span class="world-number">{category.number} / 03</span><span class="world-arrow" aria-hidden="true">↗</span></div>
+              <span class="world-symbol" aria-hidden="true">{category.mark}</span>
+              <h3>{category.name}<span>.</span></h3>
+              <p>{category.description}</p>
+              <div class="world-footer"><span>{category.count} {category.count === 1 ? "quiz" : "quizzes"} · {category.questions} questions</span><span class="world-go">Take a look <b>→</b></span></div>
+            </a>
           ))}
         </div>
       </section>
 
-      <section class="about" id="about">
-        <div class="about-mark">P<span>!</span></div>
-        <div class="about-content">
-          <div class="section-label">WELCOME TO PLAYMIND</div>
-          <h2>Curiosity looks good on you.</h2>
-          <p>
-            A place to challenge what you know, discover what you love,
-            and learn something unexpected along the way.
-          </p>
+      <section class="quests-section" id="quests">
+        <div class="wrap">
+          <div class="section-head quest-head">
+            <div><p class="eyebrow">OPEN A LITTLE TAB IN YOUR BRAIN</p><h2>Pick a <span>side quest.</span></h2></div>
+            <p>Play now. Brag responsibly.</p>
+          </div>
+          <div class="quest-controls">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="quiz-search" placeholder="Search a topic..." autocomplete="off" aria-label="Search quizzes" /><kbd>/</kbd></label>
+            <div class="filter-list" role="group" aria-label="Filter quizzes">
+              <button type="button" class="filter-chip is-active" data-filter="All" aria-pressed="true">All quests</button>
+              <button type="button" class="filter-chip" data-filter="Football" aria-pressed="false">⚽ Football</button>
+              <button type="button" class="filter-chip" data-filter="Anime" aria-pressed="false">✦ Anime</button>
+              <button type="button" class="filter-chip" data-filter="Personality" aria-pressed="false">✺ Personality</button>
+            </div>
+          </div>
+          <p class="filter-status" aria-live="polite"><span data-visible-count>{quizzes.length}</span> small adventures, all playable.</p>
+          <div class="quest-grid" id="quest-grid">
+            {quizzes.map((quiz, index) => (
+              <article class={`quest-card quest-${quiz.tint}`} data-quiz-card data-category={quiz.group} data-search={`${quiz.title} ${quiz.group} ${quiz.description}`.toLowerCase()}>
+                <a class="quest-hit-area" href={quiz.href} aria-label={`Play ${quiz.title}`}></a>
+                <div class="quest-art">
+                  <span class="quest-number">SIDE QUEST {String(index + 1).padStart(2, "0")}</span>
+                  <span class="quest-art-mark" aria-hidden="true">{quiz.icon}</span>
+                  <span class="quest-stamp">{quiz.stamp}</span>
+                  <span class="quest-spark" aria-hidden="true">✳</span>
+                </div>
+                <div class="quest-content">
+                  <div class="quest-meta"><span>{quiz.group}</span><span>{quiz.minutes} min</span></div>
+                  <h3>{quiz.title}</h3>
+                  <p>{quiz.description}</p>
+                  <div class="quest-bottom"><span>{quiz.questions} questions in the pool</span><span class="quest-play">Play <b aria-hidden="true">↗</b></span></div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div class="empty-state" data-empty-state hidden><span>🧭</span><strong>No quest on that planet yet.</strong><p>Try another word or choose a different world.</p><button type="button" data-reset-filters>Show me everything</button></div>
         </div>
-        <a class="about-link" href="#categories">Find your category</a>
+      </section>
+
+      <section class="play-log-section wrap" id="play-log">
+        <div class="play-log-card">
+          <div class="log-intro">
+            <p class="eyebrow">YOUR TINY TROPHY SHELF</p>
+            <h2>Little wins<br /><span>add up.</span></h2>
+            <p>Your play log stays on this device. No account needed, and no one is keeping score but you.</p>
+            <a class="log-link" href="#quests">Make a new memory <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="log-stats">
+            <div class="log-stat stat-streak"><span class="stat-icon">🔥</span><span class="stat-caption">CURRENT STREAK</span><strong data-streak>0 <small>days</small></strong><p data-streak-note>Your first day starts with one quiz.</p></div>
+            <div class="log-stat"><span class="stat-icon">✦</span><span class="stat-caption">QUIZZES PLAYED</span><strong data-games-played>0</strong><p>Every finish counts as a little win.</p></div>
+            <div class="log-stat"><span class="stat-icon">◎</span><span class="stat-caption">BEST TRIVIA SCORE</span><strong data-best-score>—<small>%</small></strong><p data-best-note>Your next correct answer could set the bar.</p></div>
+            <a class="last-played" data-last-played href="/quiz/football/" hidden><span>LAST OPENED</span><strong data-last-title>Pick up where you left off</strong><b aria-hidden="true">→</b></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="play-notes wrap" aria-label="How PlayMind works">
+        <div class="note-heading"><span class="eyebrow">THE PLAYMIND PROMISE</span><h2>Small break.<br />Good brain feeling.</h2></div>
+        <div class="note-step"><span>01</span><div><h3>Pick what you love</h3><p>Football lore, anime worlds, or a gentle personality detour.</p></div></div>
+        <div class="note-step"><span>02</span><div><h3>Trust your first thought</h3><p>Fast rounds keep it light. Your best guess is part of the fun.</p></div></div>
+        <div class="note-step"><span>03</span><div><h3>Leave with a new fact</h3><p>Trivia answers come with a little context and a source to explore.</p></div></div>
       </section>
     </main>
 
-    <footer class="footer">
-      <a class="logo footer-logo" href="/">
-        <span class="logo-icon">P</span>
-        <span>Play<span class="logo-light">Mind</span></span>
-      </a>
-      <p>Play. Think. Discover.</p>
-      <span>© 2026 PlayMind</span>
+    <footer class="site-footer">
+      <a class="brand" href="/" aria-label="PlayMind home"><span class="brand-mark">p<span>!</span></span><span class="brand-name">playmind<span class="brand-dot">.</span></span></a>
+      <p>A little curiosity break, whenever you need one.</p>
+      <a href="#top" class="back-top">Back to the top ↑</a>
+      <span class="footer-copy">© 2026 PlayMind</span>
     </footer>
   </body>
 </html>
 
+<script>
+  type DailyOption = {
+    id: string; group: string; title: string; icon: string; tint: string;
+    minutes: number; href: string; questions: number;
+  };
+  type PlayProgress = {
+    gamesPlayed?: number; streak?: number; lastPlayed?: string;
+    bestScore?: number; lastQuiz?: string; lastQuizHref?: string;
+  };
+
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-quiz-card]"));
+  const searchInput = document.querySelector<HTMLInputElement>("#quiz-search");
+  const emptyState = document.querySelector<HTMLElement>("[data-empty-state]");
+  const visibleCount = document.querySelector<HTMLElement>("[data-visible-count]");
+  let selectedFilter = "All";
+
+  function filterQuizzes() {
+    const query = searchInput?.value.trim().toLowerCase() ?? "";
+    let shown = 0;
+    cards.forEach((card) => {
+      const matchesFilter = selectedFilter === "All" || card.dataset.category === selectedFilter;
+      const matchesSearch = !query || (card.dataset.search ?? "").includes(query);
+      const visible = matchesFilter && matchesSearch;
+      card.hidden = !visible;
+      if (visible) shown += 1;
+    });
+    if (visibleCount) visibleCount.textContent = String(shown);
+    if (emptyState) emptyState.hidden = shown !== 0;
+  }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedFilter = button.dataset.filter ?? "All";
+      filterButtons.forEach((other) => {
+        const active = other === button;
+        other.classList.toggle("is-active", active);
+        other.setAttribute("aria-pressed", String(active));
+      });
+      filterQuizzes();
+    });
+  });
+  searchInput?.addEventListener("input", filterQuizzes);
+  document.querySelector<HTMLButtonElement>("[data-reset-filters]")?.addEventListener("click", () => {
+    selectedFilter = "All";
+    if (searchInput) searchInput.value = "";
+    filterButtons.forEach((button) => {
+      const active = button.dataset.filter === "All";
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    filterQuizzes();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && !/INPUT|TEXTAREA/.test((event.target as HTMLElement).tagName)) {
+      event.preventDefault();
+      searchInput?.focus();
+    }
+    if (event.key === "Escape" && document.activeElement === searchInput) {
+      if (searchInput) searchInput.value = "";
+      filterQuizzes();
+      searchInput?.blur();
+    }
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>("[data-world-filter]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const category = link.dataset.worldFilter ?? "All";
+      const matchingButton = filterButtons.find((button) => button.dataset.filter === category);
+      if (matchingButton) {
+        selectedFilter = category;
+        filterButtons.forEach((button) => {
+          const active = button === matchingButton;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        filterQuizzes();
+      }
+    });
+  });
+
+  const dailyCard = document.querySelector<HTMLElement>("[data-daily-card]");
+  if (dailyCard) {
+    try {
+      const options = JSON.parse(dailyCard.dataset.options ?? "[]") as DailyOption[];
+      const now = new Date();
+      const localDay = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86_400_000);
+      const picked = options[((localDay % options.length) + options.length) % options.length];
+      if (picked) {
+        const setText = (selector: string, value: string) => {
+          const element = dailyCard.querySelector<HTMLElement>(selector);
+          if (element) element.textContent = value;
+        };
+        setText("[data-daily-group]", picked.group.toUpperCase());
+        setText("[data-daily-title]", picked.title);
+        setText("[data-daily-questions]", String(picked.questions));
+        setText("[data-daily-minutes]", String(picked.minutes));
+        setText("[data-daily-icon]", picked.icon);
+        setText("[data-daily-date]", now.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }).toUpperCase());
+        const link = dailyCard.querySelector<HTMLAnchorElement>("[data-daily-link]");
+        if (link) link.href = picked.href;
+        setText("[data-daily-description]", `${picked.questions} questions in the pool. Your round picks ten at random, so there is always room for a rematch.`);
+        dailyCard.classList.add(`daily-${picked.tint}`);
+        const dailyIndex = dailyCard.querySelector<HTMLElement>(".daily-index span:first-child");
+        if (dailyIndex) dailyIndex.textContent = String(options.indexOf(picked) + 1).padStart(2, "0");
+      }
+    } catch {
+      // Keep the built-in daily pick visible if browser parsing is unavailable.
+    }
+  }
+
+  const streakElement = document.querySelector<HTMLElement>("[data-streak]");
+  const gamesElement = document.querySelector<HTMLElement>("[data-games-played]");
+  const bestElement = document.querySelector<HTMLElement>("[data-best-score]");
+  const lastPlayed = document.querySelector<HTMLAnchorElement>("[data-last-played]");
+
+  function refreshPlayLog() {
+    let progress: PlayProgress = {};
+    try {
+      progress = JSON.parse(localStorage.getItem("playmind-progress") ?? "{}") as PlayProgress;
+    } catch {
+      progress = {};
+    }
+
+    const today = new Date().toLocaleDateString("sv-SE");
+    const yesterdayDate = new Date();
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+    const yesterday = yesterdayDate.toLocaleDateString("sv-SE");
+    const currentStreak = progress.lastPlayed === today || progress.lastPlayed === yesterday ? progress.streak ?? 0 : 0;
+    if (streakElement) streakElement.innerHTML = `${currentStreak} <small>${currentStreak === 1 ? "day" : "days"}</small>`;
+    if (gamesElement) gamesElement.textContent = String(progress.gamesPlayed ?? 0);
+    if (bestElement) bestElement.innerHTML = progress.bestScore === undefined ? "—<small>%</small>" : `${progress.bestScore}<small>%</small>`;
+
+    const streakNote = document.querySelector<HTMLElement>("[data-streak-note]");
+    if (streakNote) streakNote.textContent = currentStreak > 1 ? `A ${currentStreak}-day curiosity streak. Keep the chain alive.` : currentStreak === 1 ? "You showed up today. Nice little win." : "Your first day starts with one quiz.";
+    const bestNote = document.querySelector<HTMLElement>("[data-best-note]");
+    if (bestNote && progress.bestScore !== undefined) bestNote.textContent = "Your personal best. Try another topic to top it.";
+
+    if (lastPlayed && progress.lastQuiz && progress.lastQuizHref) {
+      lastPlayed.hidden = false;
+      lastPlayed.href = progress.lastQuizHref;
+      const title = lastPlayed.querySelector<HTMLElement>("[data-last-title]");
+      if (title) title.textContent = progress.lastQuiz;
+    }
+  }
+
+  refreshPlayLog();
+  window.addEventListener("storage", refreshPlayLog);
+  window.addEventListener("playmind:progress", refreshPlayLog);
+</script>
+
 <style>
-  :global(*) {
-    box-sizing: border-box;
+  :global(*) { box-sizing: border-box; }
+  :global(html) { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  :global(body) { margin: 0; background: var(--canvas); color: var(--text); font-family: "DM Sans", sans-serif; font-size: 15px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  :global(a) { color: inherit; text-decoration: none; }
+  :global(button), :global(input) { font: inherit; }
+  :global(a:focus-visible), :global(button:focus-visible), :global(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
+  :global(::selection) { background: #ff965577; color: var(--text); }
+
+  .wrap { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+  .site-header { position: sticky; z-index: 20; top: 0; display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 24px; padding: 12px max(32px, calc((100% - 1320px) / 2)); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--canvas) 92%, transparent); backdrop-filter: blur(18px); }
+  .brand { display: inline-flex; flex-shrink: 0; align-items: center; gap: 10px; }
+  .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px 13px 13px 4px; background: var(--accent); color: var(--accent-ink); font: 700 24px/1 "Space Grotesk", sans-serif; letter-spacing: -3px; transform: rotate(-5deg); }
+  .brand-mark span { color: var(--text); font-size: 17px; }
+  .brand-name { font: 700 22px/1 "Space Grotesk", sans-serif; letter-spacing: -1.1px; }
+  .brand-dot { color: var(--accent); }
+  .main-nav, .header-tools { display: flex; align-items: center; }
+  .main-nav { gap: 28px; color: var(--muted); font-size: 13px; font-weight: 650; }
+  .main-nav a { transition: color .16s ease; }
+  .main-nav a:hover { color: var(--accent); }
+  .header-tools { gap: 9px; }
+  .header-cta { display: inline-flex; min-height: 42px; align-items: center; gap: 9px; padding: 0 15px; border-radius: 999px; background: var(--text); color: var(--canvas); font-size: 12px; font-weight: 800; white-space: nowrap; transition: transform .16s ease, background .16s ease; }
+  .header-cta:hover { background: var(--accent); color: var(--accent-ink); transform: translateY(-1px); }
+
+  .hero { display: grid; min-height: 575px; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 36px; padding-block: 64px 58px; }
+  .hero-copy { position: relative; z-index: 2; padding: 18px 0; }
+  .eyebrow { margin: 0; color: var(--accent-strong); font-size: 10px; font-weight: 800; letter-spacing: 1.45px; line-height: 1.6; }
+  .eyebrow-star { margin-right: 5px; color: var(--accent); font-size: 14px; }
+  h1, h2, h3, p { text-wrap: pretty; }
+  .hero h1 { max-width: 660px; margin: 20px 0 17px; font: 700 clamp(48px, 6.3vw, 78px)/1.02 "Space Grotesk", sans-serif; letter-spacing: -5.4px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-lede { max-width: 495px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 23px; margin-top: 28px; }
+  .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 13px; padding: 0 18px; border: 1px solid transparent; border-radius: 10px; font-size: 13px; font-weight: 800; transition: transform .16s ease, background .16s ease, border-color .16s ease; }
+  .button-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 9px 26px #ff965526; }
+  .button-primary:hover { background: var(--accent-strong); transform: translateY(-2px); }
+  .text-link { color: var(--muted); font-size: 13px; font-weight: 700; }
+  .text-link:hover { color: var(--accent); }
+  .hero-proof { display: flex; align-items: center; gap: 20px; margin-top: 47px; }
+  .hero-proof div { display: flex; flex-direction: column; gap: 5px; }
+  .hero-proof strong { font: 700 22px/1 "Space Grotesk", sans-serif; letter-spacing: -.6px; }
+  .hero-proof div span { color: var(--muted); font-size: 10px; font-weight: 600; }
+  .hero-proof i { width: 1px; height: 30px; background: var(--line); }
+  .hero-stage { position: relative; display: grid; min-height: 395px; place-items: center; overflow: hidden; }
+  .stage-sun { position: absolute; width: 270px; height: 270px; border-radius: 50%; background: radial-gradient(circle, #ff96552b 0, #ff96550c 56%, transparent 72%); filter: blur(9px); }
+  .orbit { position: absolute; width: 300px; height: 300px; border: 1px dashed color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 50%; transform: rotate(-21deg) scaleY(.78); }
+  .orbit-b { width: 230px; height: 230px; border-style: solid; opacity: .44; transform: rotate(28deg) scaleY(.75); }
+  .stage-ticket { position: relative; z-index: 1; display: flex; width: 205px; height: 245px; flex-direction: column; align-items: center; justify-content: space-between; padding: 22px 17px; border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--line)); border-radius: 21px; background: linear-gradient(150deg, var(--surface-strong), var(--surface)); box-shadow: var(--shadow); transform: rotate(-7deg); }
+  .ticket-topline, .ticket-bottomline { color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: 1px; text-align: center; }
+  .ticket-emblem { display: grid; width: 112px; height: 112px; place-items: center; border: 1px solid #ff965567; border-radius: 34px 34px 34px 11px; background: linear-gradient(140deg, #ff96552a, #ff96550a); color: var(--accent); font: 700 84px/1 "Space Grotesk", sans-serif; letter-spacing: -8px; }
+  .ticket-emblem span { color: var(--text); font-size: 52px; }
+  .floating-note { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+  .floating-note > span { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 9px; background: var(--surface-soft); color: var(--accent); font-size: 17px; }
+  .floating-note div { display: flex; flex-direction: column; gap: 4px; }
+  .floating-note b { font-size: 10px; }
+  .floating-note small { color: var(--muted); font-size: 9px; }
+  .note-left { top: 54px; left: 0; transform: rotate(-3deg); }
+  .note-right { right: 0; bottom: 53px; transform: rotate(3deg); }
+  .doodle { position: absolute; color: var(--accent); }
+  .doodle-one { top: 34px; right: 24%; font-size: 23px; }
+  .doodle-two { bottom: 52px; left: 16%; color: var(--text); font-size: 22px; }
+  .scribble { position: absolute; top: 88px; right: 7%; color: var(--muted); font: italic 12px "Space Grotesk", sans-serif; transform: rotate(8deg); }
+
+  .daily-wrap { padding-bottom: 35px; }
+  .daily-card { position: relative; display: grid; min-height: 275px; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 26px; overflow: hidden; padding: 37px 48px; border: 1px solid var(--line); border-radius: 23px; background: var(--surface); box-shadow: var(--shadow); }
+  .daily-card::before { position: absolute; top: -170px; right: 14%; width: 370px; height: 370px; border-radius: 50%; background: radial-gradient(circle, #ff96551c, transparent 68%); content: ""; }
+  .daily-copy, .daily-pick { position: relative; z-index: 1; }
+  .daily-kicker { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--accent-strong); font-size: 9px; font-weight: 850; letter-spacing: 1.3px; }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px #ff96551f; }
+  .daily-date { margin-left: auto; color: var(--muted); }
+  .daily-copy h2 { margin: 14px 0 9px; font: 700 clamp(24px, 3vw, 34px)/1.13 "Space Grotesk", sans-serif; letter-spacing: -1.4px; }
+  .daily-copy h2 em { color: var(--accent); font-style: normal; }
+  .daily-description { max-width: 410px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+  .daily-button { display: inline-flex; min-height: 43px; align-items: center; gap: 12px; margin-top: 19px; padding: 0 15px; border-radius: 9px; background: var(--text); color: var(--canvas); font-size: 12px; font-weight: 800; }
+  .daily-button:hover { background: var(--accent); color: var(--accent-ink); }
+  .daily-pick { display: flex; min-height: 190px; flex-direction: column; align-items: center; justify-content: center; padding: 15px 24px; text-align: center; }
+  .pick-orbit { position: absolute; width: 182px; height: 182px; border: 1px dashed color-mix(in srgb, var(--accent) 38%, transparent); border-radius: 50%; }
+  .pick-icon { display: grid; width: 63px; height: 63px; place-items: center; border-radius: 19px; background: var(--accent); color: var(--accent-ink); font-size: 34px; transform: rotate(-7deg); box-shadow: 0 9px 25px #ff965522; }
+  .pick-label { margin-top: 13px; color: var(--accent-strong); font-size: 9px; font-weight: 850; letter-spacing: 1.4px; }
+  .daily-pick strong { max-width: 290px; margin-top: 5px; font: 700 19px/1.25 "Space Grotesk", sans-serif; letter-spacing: -.5px; }
+  .pick-meta { margin-top: 7px; color: var(--muted); font-size: 10px; }
+  .pick-meta i { margin: 0 4px; font-style: normal; }
+  .daily-index { position: absolute; right: 25px; bottom: 20px; display: flex; align-items: center; gap: 7px; color: var(--muted); font: 700 9px "Space Grotesk", sans-serif; }
+  .daily-index span:first-child { color: var(--accent); }
+  .daily-index i { width: 26px; height: 1px; background: var(--line); }
+  .daily-football .pick-icon, .daily-gold .pick-icon { background: #ffc76e; color: #36250c; }
+  .daily-violet .pick-icon { background: #b69aff; color: #211936; }
+  .daily-mint .pick-icon { background: #8fe3c3; color: #10271f; }
+
+  .section { padding-block: 87px 75px; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+  .section-head h2 { margin: 10px 0 0; font: 700 clamp(31px, 4vw, 45px)/1.08 "Space Grotesk", sans-serif; letter-spacing: -2.2px; }
+  .section-head h2 span { color: var(--accent); }
+  .section-head > p { max-width: 250px; margin: 0 0 3px; color: var(--muted); font-size: 12px; line-height: 1.7; text-align: right; }
+  .world-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+  .world-card { position: relative; display: flex; min-height: 285px; flex-direction: column; overflow: hidden; padding: 21px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .world-card::after { position: absolute; top: 28px; right: -31px; width: 140px; height: 140px; border: 1px solid color-mix(in srgb, var(--world-tone) 35%, transparent); border-radius: 50%; box-shadow: 0 0 0 18px color-mix(in srgb, var(--world-tone) 6%, transparent), 0 0 0 38px color-mix(in srgb, var(--world-tone) 4%, transparent); content: ""; }
+  .world-card:hover { border-color: var(--world-tone); box-shadow: var(--shadow); transform: translateY(-5px); }
+  .category-football { --world-tone: #67c18a; }
+  .category-anime { --world-tone: #b69aff; }
+  .category-personality { --world-tone: #ff9655; }
+  .world-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 9px; font-weight: 750; letter-spacing: .85px; }
+  .world-arrow { color: var(--world-tone); font-size: 17px; }
+  .world-symbol { position: relative; z-index: 1; display: grid; width: 54px; height: 54px; margin-top: 20px; place-items: center; border: 1px solid color-mix(in srgb, var(--world-tone) 35%, var(--line)); border-radius: 16px; background: color-mix(in srgb, var(--world-tone) 15%, var(--surface)); color: var(--world-tone); font-size: 29px; }
+  .world-card h3 { position: relative; z-index: 1; margin: 14px 0 6px; font: 700 22px/1.1 "Space Grotesk", sans-serif; letter-spacing: -.7px; }
+  .world-card h3 span { color: var(--world-tone); }
+  .world-card > p { position: relative; z-index: 1; max-width: 300px; margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+  .world-footer { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+  .world-go { color: var(--text); font-weight: 750; }
+  .world-go b { margin-left: 4px; color: var(--world-tone); }
+
+  .quests-section { padding-block: 76px 81px; border-block: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 44%, var(--canvas)); }
+  .quest-head { margin-bottom: 25px; }
+  .quest-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; }
+  .search-box { display: flex; min-width: 230px; min-height: 44px; align-items: center; gap: 9px; padding: 0 11px 0 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--muted); }
+  .search-box > span { font-size: 22px; line-height: 1; }
+  .search-box input { width: 100%; min-width: 0; border: 0; outline: 0 !important; background: transparent; color: var(--text); font-size: 12px; }
+  .search-box input::placeholder { color: var(--muted); }
+  .search-box:focus-within { border-color: var(--accent); outline: 2px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+  .search-box kbd { display: grid; width: 22px; height: 22px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 5px; font-size: 10px; }
+  .filter-list { display: flex; flex-wrap: wrap; gap: 7px; }
+  .filter-chip { min-height: 36px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 10px; font-weight: 750; cursor: pointer; transition: all .15s ease; }
+  .filter-chip:hover, .filter-chip.is-active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--surface)); color: var(--text); }
+  .filter-status { margin: 13px 0 14px; color: var(--muted); font-size: 10px; }
+  .quest-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+  .quest-card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+  .quest-card[hidden] { display: none; }
+  .quest-card:hover { border-color: color-mix(in srgb, var(--card-tone) 64%, var(--line)); box-shadow: var(--shadow); transform: translateY(-4px); }
+  .quest-hit-area { position: absolute; z-index: 4; inset: 0; border-radius: inherit; }
+  .quest-football { --card-tone: #67c18a; --card-tint: #173426; }
+  .quest-gold { --card-tone: #ffc76e; --card-tint: #392b16; }
+  .quest-violet { --card-tone: #b69aff; --card-tint: #292044; }
+  .quest-mint { --card-tone: #8fe3c3; --card-tint: #17382e; }
+  html[data-theme="light"] .quest-football { --card-tint: #e1f1e4; }
+  html[data-theme="light"] .quest-gold { --card-tint: #fff0ce; }
+  html[data-theme="light"] .quest-violet { --card-tint: #eee7ff; }
+  html[data-theme="light"] .quest-mint { --card-tint: #e0f4eb; }
+  .quest-art { position: relative; display: grid; min-height: 144px; overflow: hidden; place-items: center; background: radial-gradient(ellipse at 50% 130%, color-mix(in srgb, var(--card-tone) 28%, transparent), transparent 70%), var(--card-tint); }
+  .quest-art::before, .quest-art::after { position: absolute; width: 120px; height: 120px; border: 1px solid color-mix(in srgb, var(--card-tone) 33%, transparent); border-radius: 50%; content: ""; transform: scaleY(.67) rotate(25deg); }
+  .quest-art::after { width: 86px; height: 86px; border-style: dashed; transform: scaleY(.75) rotate(-12deg); }
+  .quest-number, .quest-stamp { position: absolute; z-index: 1; color: var(--text); font-size: 8px; font-weight: 850; letter-spacing: 1px; }
+  .quest-number { top: 13px; left: 13px; opacity: .75; }
+  .quest-stamp { right: 11px; bottom: 11px; padding: 5px 7px; border: 1px solid color-mix(in srgb, var(--card-tone) 42%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--surface) 68%, transparent); color: var(--card-tone); font-size: 7px; }
+  .quest-art-mark { position: relative; z-index: 1; display: grid; width: 69px; height: 69px; place-items: center; border: 1px solid color-mix(in srgb, var(--card-tone) 54%, transparent); border-radius: 23px 23px 23px 7px; background: color-mix(in srgb, var(--surface) 52%, transparent); color: var(--card-tone); font: 700 42px/1 "Space Grotesk", sans-serif; box-shadow: 0 7px 30px #0002; transform: rotate(-7deg); transition: transform .2s ease; }
+  .quest-card:hover .quest-art-mark { transform: rotate(4deg) scale(1.06); }
+  .quest-spark { position: absolute; top: 31px; right: 23%; color: var(--card-tone); font-size: 18px; }
+  .quest-content { padding: 15px; }
+  .quest-meta { display: flex; justify-content: space-between; color: var(--card-tone); font-size: 9px; font-weight: 800; letter-spacing: .65px; text-transform: uppercase; }
+  .quest-content h3 { margin: 11px 0 7px; font: 700 17px/1.2 "Space Grotesk", sans-serif; letter-spacing: -.45px; }
+  .quest-content > p { min-height: 56px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+  .quest-bottom { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-top: 14px; padding-top: 11px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; }
+  .quest-play { color: var(--text); font-size: 10px; font-weight: 800; }
+  .quest-play b { color: var(--card-tone); }
+  .empty-state { padding: 35px 15px; text-align: center; }
+  .empty-state[hidden] { display: none; }
+  .empty-state > span { display: block; margin-bottom: 8px; font-size: 30px; }
+  .empty-state strong { font: 700 20px "Space Grotesk", sans-serif; }
+  .empty-state p { color: var(--muted); font-size: 12px; }
+  .empty-state button { min-height: 38px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 11px; font-weight: 750; cursor: pointer; }
+
+  .play-log-section { padding-block: 82px; }
+  .play-log-card { display: grid; grid-template-columns: .8fr 1.2fr; gap: 45px; padding: 35px 39px; border: 1px solid var(--line); border-radius: 21px; background: var(--surface); box-shadow: var(--shadow); }
+  .log-intro h2 { margin: 12px 0; font: 700 37px/.99 "Space Grotesk", sans-serif; letter-spacing: -2px; }
+  .log-intro h2 span { color: var(--accent); }
+  .log-intro > p:not(.eyebrow) { max-width: 260px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+  .log-link { display: inline-flex; gap: 7px; margin-top: 21px; color: var(--accent-strong); font-size: 11px; font-weight: 800; }
+  .log-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .log-stat { min-height: 150px; padding: 15px 13px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--canvas) 56%, var(--surface)); }
+  .stat-icon { display: block; margin-bottom: 12px; color: var(--accent); font-size: 17px; }
+  .stat-caption { display: block; color: var(--muted); font-size: 8px; font-weight: 850; letter-spacing: .8px; }
+  .log-stat strong { display: block; margin-top: 6px; font: 700 28px/1 "Space Grotesk", sans-serif; letter-spacing: -1px; }
+  .log-stat strong small { margin-left: 4px; font: 600 10px "DM Sans", sans-serif; letter-spacing: 0; }
+  .log-stat p { margin: 8px 0 0; color: var(--muted); font-size: 9px; line-height: 1.55; }
+  .last-played { grid-column: 1 / -1; display: flex; min-height: 47px; align-items: center; gap: 12px; padding: 0 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-strong); }
+  .last-played[hidden] { display: none; }
+  .last-played span { color: var(--muted); font-size: 8px; font-weight: 850; letter-spacing: .8px; }
+  .last-played strong { flex: 1; font: 700 11px "Space Grotesk", sans-serif; }
+  .last-played b { color: var(--accent); }
+  .play-notes { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); gap: 25px; padding-block: 0 89px; }
+  .note-heading h2 { margin: 10px 0 0; font: 700 25px/1.12 "Space Grotesk", sans-serif; letter-spacing: -1px; }
+  .note-step { display: flex; gap: 12px; padding-top: 5px; }
+  .note-step > span { display: grid; width: 27px; height: 27px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 8px; color: var(--accent); font-size: 9px; font-weight: 800; }
+  .note-step h3 { margin: 3px 0 7px; font: 700 12px "Space Grotesk", sans-serif; }
+  .note-step p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+  .site-footer { display: flex; min-height: 94px; align-items: center; gap: 23px; padding: 18px max(32px, calc((100% - 1320px) / 2)); border-top: 1px solid var(--line); }
+  .site-footer .brand-mark { width: 32px; height: 32px; border-radius: 10px 10px 10px 4px; font-size: 20px; }
+  .site-footer .brand-name { font-size: 19px; }
+  .site-footer > p { margin: 0; color: var(--muted); font-size: 10px; }
+  .back-top { margin-left: auto; color: var(--muted); font-size: 10px; font-weight: 700; }
+  .back-top:hover { color: var(--accent); }
+  .footer-copy { color: var(--muted); font-size: 9px; }
+
+  @media (max-width: 1000px) {
+    .site-header { gap: 15px; padding-inline: 24px; }
+    .main-nav { gap: 17px; }
+    .hero { grid-template-columns: 1.1fr .9fr; gap: 0; }
+    .hero h1 { font-size: clamp(49px, 6.8vw, 68px); letter-spacing: -4px; }
+    .wrap { width: min(100% - 48px, 900px); }
+    .quest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quest-art { min-height: 160px; }
+  }
+  @media (max-width: 720px) {
+    .site-header { min-height: 68px; flex-wrap: wrap; padding: 10px 20px; }
+    .brand-name { font-size: 19px; }
+    .main-nav { display: none; }
+    .header-tools { margin-left: auto; gap: 7px; }
+    .header-cta { min-height: 39px; padding-inline: 11px; font-size: 10px; }
+    .wrap { width: min(100% - 36px, 560px); }
+    .hero { min-height: auto; grid-template-columns: 1fr; gap: 6px; padding-block: 55px 22px; }
+    .hero-copy { padding: 0; }
+    .hero h1 { max-width: 540px; font-size: clamp(48px, 10vw, 70px); letter-spacing: -3.7px; }
+    .hero-lede { font-size: 14px; }
+    .hero-proof { gap: 13px; margin-top: 32px; }
+    .hero-proof strong { font-size: 19px; }
+    .hero-proof div span { font-size: 9px; }
+    .hero-stage { min-height: 330px; }
+    .stage-ticket { width: 175px; height: 209px; }
+    .ticket-emblem { width: 92px; height: 92px; font-size: 67px; }
+    .floating-note { padding: 9px; }
+    .note-left { top: 37px; }
+    .note-right { bottom: 31px; }
+    .daily-card { grid-template-columns: 1fr; gap: 5px; padding: 27px 22px 35px; }
+    .daily-pick { min-height: 195px; }
+    .daily-index { right: 16px; bottom: 12px; }
+    .section { padding-block: 65px 57px; }
+    .section-head { align-items: start; flex-direction: column; gap: 10px; margin-bottom: 19px; }
+    .section-head > p { max-width: none; text-align: left; }
+    .world-grid { grid-template-columns: 1fr; gap: 10px; }
+    .world-card { min-height: 230px; }
+    .world-card::after { right: -5px; }
+    .quests-section { padding-block: 60px; }
+    .quest-controls { align-items: stretch; flex-direction: column; }
+    .search-box { width: 100%; }
+    .filter-list { gap: 6px; }
+    .filter-chip { min-height: 34px; padding-inline: 9px; font-size: 9px; }
+    .quest-grid { grid-template-columns: 1fr; }
+    .quest-art { min-height: 172px; }
+    .quest-content > p { min-height: 0; }
+    .play-log-section { padding-block: 58px; }
+    .play-log-card { grid-template-columns: 1fr; gap: 25px; padding: 26px 20px; }
+    .log-intro h2 { font-size: 33px; }
+    .log-stats { gap: 7px; }
+    .log-stat { min-height: 141px; padding: 12px 9px; }
+    .stat-caption { min-height: 20px; font-size: 7px; letter-spacing: .5px; }
+    .log-stat strong { font-size: 24px; }
+    .log-stat p { font-size: 8px; }
+    .play-notes { grid-template-columns: 1fr; gap: 19px; padding-bottom: 60px; }
+    .note-heading { margin-bottom: 3px; }
+    .site-footer { flex-wrap: wrap; gap: 12px; padding: 19px; }
+    .site-footer > p { flex: 1; }
+    .back-top { margin-left: 0; }
+    .footer-copy { margin-left: auto; }
+  }
+  @media (max-width: 380px) {
+    .brand { gap: 7px; }
+    .brand-name { font-size: 17px; }
+    .header-cta { gap: 5px; padding-inline: 8px; }
+    .hero-proof { gap: 9px; }
+    .hero-proof div span { max-width: 78px; }
+    .daily-kicker { font-size: 8px; letter-spacing: .8px; }
   }
-
-  :global(html) {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-  }
-
-  :global(body) {
-    margin: 0;
-    background: #101014;
-    color: #f5f5f7;
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 15px;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  :global(a) {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  :global(button) {
-    font: inherit;
-  }
-
-  :global(a:focus-visible),
-  :global(button:focus-visible) {
-    outline: 3px solid #ffb16f;
-    outline-offset: 4px;
-  }
-
-  .header {
-    min-height: 76px;
-    padding: 12px 7.2%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    border-bottom: 1px solid #26262d;
-    background: #101014;
-  }
-
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.8px;
-  }
-
-  .logo-icon {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: #ff8a35;
-    color: #17130f;
-    font-size: 22px;
-    font-weight: 900;
-  }
-
-  .logo-light {
-    color: #ff8a35;
-  }
-
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    color: #c1c1ca;
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  .nav a,
-  .about-link {
-    transition: color 160ms ease;
-  }
-
-  .nav a:hover,
-  .about-link:hover {
-    color: #ff8a35;
-  }
-
-  .header-button {
-    display: inline-flex;
-    min-height: 46px;
-    align-items: center;
-    justify-content: center;
-    padding: 0 18px;
-    border: 1px solid #45454e;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: border-color 160ms ease, background 160ms ease;
-  }
-
-  .header-button:hover {
-    border-color: #ff8a35;
-    background: #1c1c22;
-  }
-
-  .hero {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: center;
-    gap: 20px;
-    min-height: 510px;
-    padding: 65px 9% 55px;
-    overflow: hidden;
-    border-bottom: 1px solid #26262d;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-  }
-
-  .eyebrow,
-  .section-label {
-    color: #ff9a50;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    line-height: 1.6;
-  }
-
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-
-  .live-dot {
-    width: 8px;
-    height: 8px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #ff8a35;
-  }
-
-  .hero h1 {
-    margin: 24px 0 18px;
-    font-size: clamp(52px, 6.2vw, 82px);
-    line-height: 1.04;
-    letter-spacing: -4px;
-    font-weight: 900;
-  }
-
-  .accent-text,
-  .section-heading h2 span {
-    color: #ff8a35;
-  }
-
-  .hero-description {
-    max-width: 460px;
-    color: #b6b6c0;
-    font-size: 15px;
-    line-height: 1.8;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 28px;
-  }
-
-  .button {
-    display: inline-flex;
-    min-height: 48px;
-    align-items: center;
-    justify-content: center;
-    padding: 0 20px;
-    border: 1px solid transparent;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 700;
-    text-align: center;
-    transition: background 160ms ease, border-color 160ms ease;
-  }
-
-  .button-primary {
-    background: #ff8a35;
-    color: #17130f;
-  }
-
-  .button-primary:hover {
-    background: #ffa15b;
-  }
-
-  .button-secondary {
-    border-color: #45454e;
-    color: #ededf1;
-  }
-
-  .button-secondary:hover {
-    border-color: #ff8a35;
-    background: #1c1c22;
-  }
-
-  .hero-stats {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-top: 42px;
-  }
-
-  .hero-stats div:not(.stat-divider) {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .hero-stats strong {
-    font-size: 21px;
-    letter-spacing: -0.5px;
-  }
-
-  .hero-stats div span {
-    color: #a1a1ac;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.7px;
-  }
-
-  .stat-divider {
-    width: 1px;
-    height: 32px;
-    background: #34343b;
-  }
-
-  .hero-art {
-    position: relative;
-    display: grid;
-    min-height: 365px;
-    place-items: center;
-  }
-
-  .art-glow {
-    position: absolute;
-    width: 280px;
-    height: 280px;
-    border-radius: 50%;
-    background: #ff8a3512;
-    filter: blur(55px);
-  }
-
-  .orbit {
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    border: 1px solid #ff8a3525;
-    border-radius: 50%;
-  }
-
-  .orbit-two {
-    width: 230px;
-    height: 230px;
-    border-color: #ffffff20;
-  }
-
-  .central-emblem {
-    position: relative;
-    display: grid;
-    width: 180px;
-    height: 180px;
-    place-items: center;
-    border: 1px solid #ff8a3560;
-    border-radius: 32px;
-    background: linear-gradient(145deg, #2a211b, #18181f 65%);
-    box-shadow: 0 0 65px #ff8a3510;
-    transform: rotate(-6deg);
-  }
-
-  .emblem-ring {
-    position: absolute;
-    inset: 12px;
-    border: 1px dashed #ff8a3555;
-    border-radius: 24px;
-  }
-
-  .emblem-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    transform: rotate(6deg);
-  }
-
-  .emblem-symbol {
-    font-size: 70px;
-    line-height: 1;
-    font-weight: 900;
-    letter-spacing: -7px;
-    color: #ff8a35;
-  }
-
-  .emblem-symbol span,
-  .about-mark span {
-    color: #fff;
-  }
-
-  .emblem-caption {
-    color: #c3c3cc;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.3px;
-  }
-
-  .floating-card {
-    position: absolute;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px;
-    border: 1px solid #393942;
-    border-radius: 12px;
-    background: #1c1c23;
-    box-shadow: 0 14px 45px #0005;
-  }
-
-  .card-top {
-    top: 45px;
-    right: -2px;
-  }
-
-  .card-bottom {
-    bottom: 42px;
-    left: -5px;
-  }
-
-  .mini-icon {
-    display: grid;
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-    place-items: center;
-    border-radius: 9px;
-    background: #ff8a3518;
-    font-size: 20px;
-  }
-
-  .floating-card div {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .floating-card strong {
-    font-size: 12px;
-  }
-
-  .floating-card small {
-    color: #b0b0ba;
-    font-size: 11px;
-  }
-
-  .spark {
-    position: absolute;
-    color: #ff8a35;
-  }
-
-  .spark-one {
-    top: 55px;
-    left: 23%;
-    font-size: 24px;
-  }
-
-  .spark-two {
-    right: 9%;
-    bottom: 65px;
-    color: #fff;
-    font-size: 28px;
-  }
-
-  .section {
-    padding: 72px 9%;
-  }
-
-  .section-heading {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 28px;
-  }
-
-  .section-heading h2,
-  .about h2 {
-    margin: 12px 0 0;
-    font-size: clamp(28px, 3.2vw, 38px);
-    font-weight: 800;
-    letter-spacing: -1.3px;
-    line-height: 1.2;
-  }
-
-  .section-heading > p {
-    margin: 0 0 4px;
-    color: #b0b0ba;
-    font-size: 14px;
-  }
-
-  .category-grid,
-  .quiz-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .quiz-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .category-card {
-    display: flex;
-    min-height: 235px;
-    flex-direction: column;
-    padding: 22px;
-    border: 1px solid #35353e;
-    border-radius: 14px;
-    background: #19191f;
-    transition: border-color 160ms ease, background 160ms ease;
-  }
-
-  .category-card:hover {
-    border-color: #777780;
-    background: #1d1d24;
-    transform: translateY(-4px);
-  }
-
-  .category-card {
-    transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
-  }
-
-  .category-number {
-    color: #a5a5af;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-  }
-
-  .category-icon {
-    display: grid;
-    width: 50px;
-    height: 50px;
-    margin-top: 20px;
-    place-items: center;
-    border-radius: 12px;
-    background: #ff8a3518;
-    font-size: 26px;
-  }
-
-
-.category-image {
-  display: block;
-  width: 100%;
-  height: 150px;
-  margin-top: 20px;
-  border-radius: 10px;
-  object-fit: cover;
-  object-position: center 25%;
-  transition: transform 300ms ease;
-}
-
-.category-card:hover .category-image {
-  transform: scale(1.035);
-}
-
-
-.category-card {
-  overflow: hidden;
-}
-
-@media (max-width: 650px) {
-  .category-image {
-    height: 180px;
-  }
-}
-
-
-  .anime .category-icon {
-    background: #ffffff12;
-  }
-
-  .personality .category-icon {
-    background: #ff8a3525;
-  }
-
-  .category-card h3 {
-    margin: 15px 0 8px;
-    font-size: 20px;
-    letter-spacing: -0.4px;
-  }
-
-  .category-card p {
-    margin: 0 0 22px;
-    color: #b6b6c0;
-    font-size: 14px;
-    line-height: 1.65;
-  }
-
-  .category-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px solid #35353e;
-  }
-
-  .category-bottom > span:first-child {
-    color: #a5a5af;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-  }
-
-  .category-go {
-    color: #ff9a50;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .popular {
-    padding-top: 45px;
-    border-top: 1px solid #26262d;
-  }
-
-  .coming-soon {
-    margin-bottom: 5px;
-    padding: 10px 12px;
-    border: 1px solid #41414a;
-    border-radius: 7px;
-    color: #c0c0c9;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-  }
-
-  .quiz-card {
-    overflow: hidden;
-    border: 1px solid #35353e;
-    border-radius: 14px;
-    background: #19191f;
-    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
-  }
-
-  .quiz-card:hover {
-    transform: translateY(-4px);
-    border-color: #55555f;
-    box-shadow: 0 18px 40px #0003;
-  }
-
-  .quiz-art {
-    position: relative;
-    display: grid;
-    min-height: 155px;
-    place-items: center;
-    overflow: hidden;
-  }
-
-  .featured-football {
-    background: radial-gradient(ellipse at 50% 120%, #ff8a3540, transparent 65%), #26211d;
-  }
-
-  .featured-anime {
-    background: radial-gradient(ellipse at 50% 120%, #ffffff20, transparent 65%), #24242b;
-  }
-
-  .featured-personality {
-    background: radial-gradient(ellipse at 50% 120%, #ff8a3540, transparent 65%), #30221c;
-  }
-
-  .quiz-art-icon {
-    font-size: 61px;
-    filter: drop-shadow(0 8px 14px #0005);
-  }
-
-  .quiz-time {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    padding: 7px 9px;
-    border: 1px solid #ffffff25;
-    border-radius: 6px;
-    background: #101014a8;
-    font-size: 10px;
-    font-weight: 700;
-  }
-
-  .quiz-info {
-    padding: 20px;
-  }
-
-  .quiz-category {
-    color: #ff9a50;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-  }
-
-  .quiz-info h3 {
-    margin: 11px 0 9px;
-    font-size: 18px;
-    line-height: 1.4;
-    letter-spacing: -0.3px;
-  }
-
-  .quiz-info p {
-    min-height: 46px;
-    margin: 0;
-    color: #b6b6c0;
-    font-size: 14px;
-    line-height: 1.65;
-  }
-
-  .quiz-button {
-    display: flex;
-    width: 100%;
-    min-height: 48px;
-    align-items: center;
-    justify-content: center;
-    margin-top: 20px;
-    padding: 12px 16px;
-    border: 1px solid #41414a;
-    border-radius: 9px;
-    background: #222229;
-    color: #b6b6c0;
-    font-size: 14px;
-    font-weight: 700;
-    text-align: center;
-    cursor: not-allowed;
-  }
-
-  .quiz-button-active {
-    border-color: #ff8a35;
-    background: #ff8a35;
-    color: #17130f;
-    cursor: pointer;
-    transition: background 160ms ease;
-  }
-
-  .quiz-button-active:hover {
-    background: #ffa15b;
-  }
-
-  .about {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    margin: 0 9% 65px;
-    padding: 30px;
-    border: 1px solid #35353e;
-    border-radius: 15px;
-    background: linear-gradient(110deg, #282019, #19191f 65%);
-  }
-
-  .about-mark {
-    display: grid;
-    width: 64px;
-    height: 64px;
-    flex-shrink: 0;
-    place-items: center;
-    border: 1px solid #ff8a3555;
-    border-radius: 16px;
-    color: #ff8a35;
-    font-size: 36px;
-    font-weight: 900;
-    letter-spacing: -4px;
-  }
-
-  .about-content {
-    min-width: 0;
-  }
-
-  .about h2 {
-    margin-top: 8px;
-    font-size: 24px;
-  }
-
-  .about p {
-    max-width: 520px;
-    margin: 9px 0 0;
-    color: #b6b6c0;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  .about-link {
-    flex-shrink: 0;
-    margin-left: auto;
-    color: #ff9a50;
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 25px 7.2%;
-    border-top: 1px solid #26262d;
-  }
-
-  .footer-logo {
-    font-size: 19px;
-  }
-
-  .footer-logo .logo-icon {
-    width: 30px;
-    height: 30px;
-    font-size: 18px;
-  }
-
-  .footer p,
-  .footer > span {
-    color: #a5a5af;
-    font-size: 12px;
-  }
-
-  @media (min-width: 1500px) {
-    .hero,
-    .section {
-      padding-right: max(9%, calc((100% - 1250px) / 2));
-      padding-left: max(9%, calc((100% - 1250px) / 2));
-    }
-  }
-
-  @media (max-width: 900px) {
-    .header {
-      padding-right: 5%;
-      padding-left: 5%;
-    }
-
-    .hero,
-    .section {
-      padding-right: 5%;
-      padding-left: 5%;
-    }
-
-    .hero h1 {
-      font-size: 60px;
-      letter-spacing: -3px;
-    }
-
-    .hero-art {
-      transform: scale(0.9);
-    }
-
-    .category-grid,
-    .quiz-grid {
-      gap: 12px;
-    }
-
-    .quiz-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .category-card,
-    .quiz-info {
-      padding: 16px;
-    }
-
-    .about {
-      margin-right: 5%;
-      margin-left: 5%;
-    }
-  }
-
-  @media (max-width: 650px) {
-    .header {
-      display: grid;
-      min-height: 68px;
-      grid-template-columns: 1fr auto;
-    }
-
-    .logo {
-      font-size: 20px;
-    }
-
-    .nav {
-      display: none;
-    }
-
-    :global(.header .translate-control) {
-      grid-column: 1 / -1;
-      grid-row: 2;
-      justify-self: start;
-    }
-
-    .header-button {
-      grid-column: 2;
-      grid-row: 1;
-      min-height: 44px;
-      padding: 0 13px;
-      font-size: 13px;
-    }
-
-    .hero {
-      grid-template-columns: 1fr;
-      padding-top: 48px;
-      padding-bottom: 25px;
-    }
-
-    .hero h1 {
-      font-size: clamp(52px, 13vw, 72px);
-    }
-
-    .hero-description {
-      font-size: 15px;
-    }
-
-    .hero-stats {
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    .hero-stats strong {
-      font-size: 19px;
-    }
-
-    .hero-stats div span {
-      font-size: 9px;
-      letter-spacing: 0.2px;
-    }
-
-    .hero-art {
-      min-height: 290px;
-      margin-top: 5px;
-      transform: scale(0.88);
-    }
-
-    .card-top {
-      right: 0;
-    }
-
-    .card-bottom {
-      left: 0;
-    }
-
-    .section {
-      padding-top: 48px;
-      padding-bottom: 48px;
-    }
-
-    .section-heading {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 13px;
-    }
-
-    .section-heading h2 {
-      font-size: 31px;
-    }
-
-    .category-grid,
-    .quiz-grid {
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .category-card {
-      min-height: 220px;
-      padding: 20px;
-    }
-
-    .quiz-art {
-      min-height: 160px;
-    }
-
-    .quiz-info {
-      padding: 20px;
-    }
-
-    .coming-soon {
-      margin: 0;
-    }
-
-    .about {
-      align-items: flex-start;
-      flex-direction: column;
-      margin: 0 5% 40px;
-      padding: 22px;
-    }
-
-    .about-link {
-      margin-left: 0;
-    }
-
-    .footer {
-      flex-wrap: wrap;
-      padding: 23px 5%;
-    }
-
-    .footer p {
-      order: 3;
-      width: 100%;
-      margin: 0;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    :global(html) {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      transition-duration: 0.01ms !important;
-      transform: none !important;
-    }
+    :global(html) { scroll-behavior: auto; }
+    :global(*), :global(*::before), :global(*::after) { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   }
 </style>

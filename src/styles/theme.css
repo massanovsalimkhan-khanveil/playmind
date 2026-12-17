@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+  --canvas: #111217;
+  --surface: #191b22;
+  --surface-strong: #23252e;
+  --surface-soft: #202129;
+  --text: #f4f2ed;
+  --muted: #a6a8b2;
+  --line: #30323c;
+  --accent: #ff9655;
+  --accent-strong: #ffad70;
+  --accent-ink: #21150f;
+  --shadow: 0 20px 60px #05060955;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #f6f3ed;
+  --surface: #fffdf8;
+  --surface-strong: #fff7ed;
+  --surface-soft: #f1eee7;
+  --text: #222229;
+  --muted: #686872;
+  --line: #dfdcd4;
+  --accent: #d9682b;
+  --accent-strong: #a94c1c;
+  --accent-ink: #fffaf5;
+  --shadow: 0 20px 60px #50433016;
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--text);
+}
+
+html[data-theme="light"] body {
+  background: var(--canvas);
+  color: var(--text);
+}
+
+html[data-theme="light"] header {
+  border-color: var(--line) !important;
+  background: var(--canvas) !important;
+}
+
+html[data-theme="light"] .back-link {
+  border-color: var(--line) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+html[data-theme="light"] .page-heading > p:last-child,
+html[data-theme="light"] .page-note {
+  color: var(--muted) !important;
+}
+
+html[data-theme="light"] footer {
+  border-color: var(--line) !important;
+  color: var(--muted) !important;
+}
