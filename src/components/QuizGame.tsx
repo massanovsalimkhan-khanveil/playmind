@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import Icon from "./Icon";
 import type {
   PersonalityResult,
   QuizCategory,
@@ -180,7 +181,7 @@ export default function QuizGame({ category }: QuizGameProps) {
           {isPersonality ? (
             <>
               <span className="result-mark" aria-hidden="true">
-                {personalityResult?.icon ?? "✦"}
+                <Icon name={personalityResult?.icon ?? "sparkles"} size={30} />
               </span>
               <p className="eyebrow">YOUR PLAYMIND PROFILE</p>
               <h2>{personalityResult?.title ?? "A one-of-a-kind mix"}</h2>
@@ -202,7 +203,7 @@ export default function QuizGame({ category }: QuizGameProps) {
           ) : (
             <>
               <span className="result-mark" aria-hidden="true">
-                {score === questions.length ? "✦" : "✓"}
+                <Icon name={score === questions.length ? "trophy" : "check"} size={29} />
               </span>
               <p className="eyebrow">ROUND COMPLETE</p>
               <h2>
@@ -302,17 +303,13 @@ export default function QuizGame({ category }: QuizGameProps) {
                   {!isPersonality &&
                     selected !== null &&
                     option === question.answer && (
-                    <span className="answer-mark" aria-label="Correct answer">
-                      ✓
-                    </span>
+                    <span className="answer-mark" aria-label="Correct answer"><Icon name="check" size={18} /></span>
                   )}
 
                   {!isPersonality &&
                     selected === option &&
                     !isCorrect && (
-                    <span className="answer-mark" aria-label="Incorrect answer">
-                      ×
-                    </span>
+                    <span className="answer-mark" aria-label="Incorrect answer"><Icon name="x" size={17} /></span>
                   )}
                 </button>
               );
@@ -349,7 +346,7 @@ export default function QuizGame({ category }: QuizGameProps) {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      Official source ↗
+                      Official source <Icon name="arrow-up-right" size={13} />
                     </a>
                   )}
                 </>
@@ -386,11 +383,10 @@ export default function QuizGame({ category }: QuizGameProps) {
           max-width: 720px;
           margin: 0 auto;
           padding: 30px;
-          border: 1px solid #35353d;
-          border-radius: 20px;
-          background: linear-gradient(145deg, #1c1c23, #16161c 76%);
-          box-shadow: 0 24px 70px #0004;
-          color: #f5f5f7;
+          border: 1px solid var(--line);
+          border-radius: 10px;
+          background: var(--surface);
+          color: var(--text);
           font-family: Inter, "Segoe UI", Arial, sans-serif;
           font-size: 15px;
           -webkit-font-smoothing: antialiased;
@@ -422,21 +418,21 @@ export default function QuizGame({ category }: QuizGameProps) {
           letter-spacing: 0.6px;
         }
 
-        .quiz-label, .question-label { color: #ff9a50; }
-        .question-count, .score-label { color: #b6b6c0; }
+        .quiz-label, .question-label { color: var(--accent-strong); }
+        .question-count, .score-label { color: var(--muted); }
 
         .progress-track {
-          height: 8px;
+          height: 6px;
           margin-top: 18px;
           overflow: hidden;
           border-radius: 6px;
-          background: #303039;
+          background: var(--line);
         }
 
         .progress-fill {
           height: 100%;
           border-radius: 6px;
-          background: linear-gradient(90deg, #ff8a35, #ffc078);
+          background: var(--accent);
           transition: width 180ms ease;
         }
 
@@ -444,20 +440,18 @@ export default function QuizGame({ category }: QuizGameProps) {
 
         .question {
           margin: 0;
-          font-size: clamp(24px, 4vw, 32px);
-          line-height: 1.35;
-          letter-spacing: -0.7px;
-          font-weight: 800;
+          font: 500 clamp(25px, 4vw, 32px)/1.28 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+          letter-spacing: -0.45px;
         }
 
         .instruction {
           margin: 12px 0 22px;
-          color: #b6b6c0;
+          color: var(--muted);
           font-size: 15px;
           line-height: 1.6;
         }
 
-        .options { display: grid; gap: 12px; }
+        .options { display: grid; gap: 9px; }
 
         .option {
           display: flex;
@@ -466,21 +460,20 @@ export default function QuizGame({ category }: QuizGameProps) {
           align-items: center;
           gap: 14px;
           padding: 12px 16px;
-          border: 1px solid #41414a;
-          border-radius: 10px;
-          background: #202027;
-          color: #f5f5f7;
+          border: 1px solid var(--line);
+          border-radius: 6px;
+          background: var(--surface-soft);
+          color: var(--text);
           text-align: left;
-          font-size: 15px !important;
+          font-size: 14px !important;
           line-height: 1.5;
           cursor: pointer;
-          transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+          transition: border-color 150ms ease, background 150ms ease;
         }
 
         .option:hover:not(:disabled) {
-          border-color: #ff8a35;
-          background: #29241f;
-          transform: translateY(-1px);
+          border-color: var(--accent-strong);
+          background: var(--surface-strong);
         }
 
         .option:disabled { cursor: default; }
@@ -491,9 +484,9 @@ export default function QuizGame({ category }: QuizGameProps) {
           height: 32px;
           flex-shrink: 0;
           place-items: center;
-          border: 1px solid #50505a;
-          border-radius: 8px;
-          color: #d0d0d8;
+          border: 1px solid var(--line);
+          border-radius: 4px;
+          color: var(--muted);
           font-size: 13px;
           font-weight: 700;
         }
@@ -539,7 +532,7 @@ export default function QuizGame({ category }: QuizGameProps) {
         .feedback {
           margin-top: 18px;
           padding: 16px;
-          border-radius: 10px;
+          border-radius: 6px;
           font-size: 14px;
           line-height: 1.7;
         }
@@ -550,13 +543,13 @@ export default function QuizGame({ category }: QuizGameProps) {
 
         .feedback p {
           margin: 6px 0 0;
-          color: #e3e3e8;
+          color: var(--text);
         }
 
         .source-link {
           display: inline-flex;
           margin-top: 10px;
-          color: #ffc078;
+          color: var(--accent-strong);
           font-size: 12px;
           font-weight: 700;
           text-decoration: underline;
@@ -568,12 +561,12 @@ export default function QuizGame({ category }: QuizGameProps) {
         .quiz-bottom {
           margin-top: 26px;
           padding-top: 20px;
-          border-top: 1px solid #35353d;
+          border-top: 1px solid var(--line);
         }
 
         .score-label strong {
           margin-left: 7px;
-          color: #fff;
+          color: var(--text);
           font-size: 17px;
         }
 
@@ -584,9 +577,9 @@ export default function QuizGame({ category }: QuizGameProps) {
           justify-content: center;
           padding: 12px 22px;
           border: 0;
-          border-radius: 9px;
-          background: #ff8a35;
-          color: #17130f;
+          border-radius: 6px;
+          background: var(--accent);
+          color: var(--accent-ink);
           font-size: 14px !important;
           font-weight: 800;
           text-align: center;
@@ -594,7 +587,7 @@ export default function QuizGame({ category }: QuizGameProps) {
           transition: background 150ms ease;
         }
 
-        .primary-button:hover:not(:disabled) { background: #ffa15b; }
+        .primary-button:hover:not(:disabled) { background: var(--accent-strong); }
 
         .primary-button:disabled {
           opacity: 0.5;
@@ -616,17 +609,16 @@ export default function QuizGame({ category }: QuizGameProps) {
           height: 62px;
           margin-bottom: 18px;
           place-items: center;
-          border: 1px solid #ff8a3560;
-          border-radius: 20px;
-          background: #ff8a3518;
-          color: #ff9a50;
+          border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+          border-radius: 50%;
+          background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+          color: var(--accent-strong);
           font-size: 30px;
-          box-shadow: 0 10px 30px #ff8a3510;
         }
 
         .eyebrow {
           margin: 0;
-          color: #ff9a50;
+          color: var(--accent-strong);
           font-size: 12px;
           font-weight: 800;
           letter-spacing: 1.3px;
@@ -634,30 +626,28 @@ export default function QuizGame({ category }: QuizGameProps) {
 
         .result h2 {
           margin: 12px 0;
-          font-size: 30px;
-          letter-spacing: -0.7px;
+          font: 500 29px/1.2 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+          letter-spacing: -0.4px;
         }
 
         .score {
           margin: 4px 0;
-          color: #ff8a35;
-          font-size: 56px;
-          font-weight: 900;
-          letter-spacing: -2px;
+          color: var(--accent-strong);
+          font: 500 50px/1 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
         }
 
-        .score span { color: #a5a5af; font-size: 24px; }
+        .score span { color: var(--muted); font-size: 22px; }
 
         .result-text {
           margin: 8px 0 25px;
-          color: #b6b6c0;
+          color: var(--muted);
           font-size: 15px;
           line-height: 1.6;
         }
 
         .strengths-label {
           margin: 0 0 10px;
-          color: #ff9a50;
+          color: var(--accent-strong);
           font-size: 11px;
           font-weight: 800;
           letter-spacing: 1px;
@@ -675,10 +665,10 @@ export default function QuizGame({ category }: QuizGameProps) {
 
         .strengths-list li {
           padding: 8px 11px;
-          border: 1px solid #44414a;
-          border-radius: 999px;
-          background: #222128;
-          color: #e8e5eb;
+          border: 1px solid var(--line);
+          border-radius: 5px;
+          background: var(--surface-soft);
+          color: var(--text);
           font-size: 12px;
         }
 
@@ -698,8 +688,7 @@ export default function QuizGame({ category }: QuizGameProps) {
 
         html[data-theme="light"] .quiz {
           border-color: #e2ddd4;
-          background: linear-gradient(145deg, #fffdf8, #f3f0e9 85%);
-          box-shadow: 0 24px 70px #766a541c;
+          background: var(--surface);
           color: #222229;
         }
 

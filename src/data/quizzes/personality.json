@@ -6,28 +6,28 @@
   "results": [
     {
       "id": "pathfinder",
-      "icon": "🧭",
+      "icon": "compass",
       "title": "The Pathfinder",
       "description": "You are energized by possibilities. When things change, you find a new route and help others move forward with you.",
       "strengths": ["Curiosity", "Adaptability", "Taking initiative"]
     },
     {
       "id": "strategist",
-      "icon": "♟️",
+      "icon": "target",
       "title": "The Strategist",
       "description": "You bring clarity to complicated situations. You notice patterns, weigh options, and turn big goals into useful next steps.",
       "strengths": ["Seeing patterns", "Planning ahead", "Calm decisions"]
     },
     {
       "id": "connector",
-      "icon": "💛",
+      "icon": "heart",
       "title": "The Connector",
       "description": "You make people feel included and understood. Your empathy helps a group build trust and do its best work together.",
       "strengths": ["Empathy", "Building trust", "Bringing people together"]
     },
     {
       "id": "creator",
-      "icon": "✨",
+      "icon": "sparkles",
       "title": "The Creator",
       "description": "You spot possibilities others might miss. You like making, reimagining, and finding an original way through a challenge.",
       "strengths": ["Original thinking", "Creative expression", "Imagining what could be"]

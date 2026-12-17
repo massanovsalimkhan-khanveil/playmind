@@ -5,6 +5,7 @@ import animeQuiz from "../data/quizzes/anime.json";
 import personalityQuiz from "../data/quizzes/personality.json";
 import TranslateControl from "../components/TranslateControl.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
+import Icon from "../components/Icon";
 import "../styles/theme.css";
 
 const quizzes = [
@@ -12,85 +13,78 @@ const quizzes = [
     id: "football",
     group: "Football",
     title: "The Football Brain Check",
-    description: "Players, clubs, and the little details behind the big moments.",
-    icon: "⚽",
+    description: "Players, clubs, and the details fans remember.",
+    icon: "football",
     tint: "football",
     minutes: 5,
     href: "/quiz/football/",
     questions: footballQuiz.questions.length,
-    stamp: "FAN FAVOURITE",
   },
   {
     id: "world-cup",
     group: "Football",
     title: "World Cup: Final Whistle",
-    description: "Historic finals, legendary names, and tournament lore.",
-    icon: "🏆",
+    description: "Historic finals and the people who made them matter.",
+    icon: "trophy",
     tint: "gold",
     minutes: 5,
     href: "/quiz/world-cup/",
     questions: worldCupQuiz.questions.length,
-    stamp: "HISTORY MODE",
   },
   {
     id: "anime",
     group: "Anime",
     title: "Anime: Opening Credits",
-    description: "Naruto, One Piece, Demon Slayer. How much made it past the intro?",
-    icon: "✦",
-    tint: "violet",
+    description: "Naruto, One Piece, and Demon Slayer. See what you remember.",
+    icon: "sparkles",
+    tint: "anime",
     minutes: 4,
     href: "/quiz/anime/",
     questions: animeQuiz.questions.length,
-    stamp: "14 QUESTION POOL",
   },
   {
     id: "personality",
     group: "Personality",
     title: "Find Your Team Superpower",
-    description: "A playful little mirror for the strength you bring to a group.",
-    icon: "✺",
-    tint: "mint",
+    description: "A few thoughtful choices reveal your natural way of helping.",
+    icon: "heart",
+    tint: "personality",
     minutes: 3,
     href: "/quiz/personality/",
     questions: personalityQuiz.questions.length,
-    stamp: "NO WRONG ANSWERS",
   },
-];
+] as const;
 
 const categories = [
   {
     name: "Football",
-    number: "01",
-    mark: "⚽",
-    description: "Club loyalties, impossible finals, and details for the group chat.",
+    icon: "football",
+    description: "Big tournaments, club history, and names you know by heart.",
     count: 2,
     questions: footballQuiz.questions.length + worldCupQuiz.questions.length,
     tone: "category-football",
   },
   {
     name: "Anime",
-    number: "02",
-    mark: "✦",
-    description: "Jump between beloved worlds and see what your memory kept.",
+    icon: "sparkles",
+    description: "Revisit a few favourite series and the details between episodes.",
     count: 1,
     questions: animeQuiz.questions.length,
     tone: "category-anime",
   },
   {
     name: "Personality",
-    number: "03",
-    mark: "✺",
-    description: "Low-stakes self-discovery. Trust your first instinct.",
+    icon: "heart",
+    description: "An easygoing look at the strengths you bring to a team.",
     count: 1,
     questions: personalityQuiz.questions.length,
     tone: "category-personality",
   },
-];
+] as const;
 
 const questionCount = quizzes.reduce((total, quiz) => total + quiz.questions, 0);
-const dailyOptions = quizzes.map(({ id, group, title, icon, tint, minutes, href, questions }) => ({
-  id, group, title, icon, tint, minutes, href, questions,
+const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, questions, description }) => ({
+  id, group, title, icon, minutes, href, questions, description,
 }));
 ---
 
@@ -99,183 +93,168 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, tint, minutes, href,
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="A little curiosity break: play quick football and anime trivia, or find your team superpower with PlayMind." />
+    <meta name="description" content="Quick quizzes for football and anime fans, plus a light personality quiz for a different kind of break." />
     <meta name="theme-color" content="#111217" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <title>PlayMind — A little curiosity break</title>
+    <title>PlayMind — Quizzes for your kind of curious</title>
   </head>
   <body id="top">
     <header class="site-header">
       <a class="brand" href="/" aria-label="PlayMind home">
-        <span class="brand-mark">p<span>!</span></span>
-        <span class="brand-name">playmind<span class="brand-dot">.</span></span>
+        <span class="brand-name">PlayMind<span>.</span></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#worlds">Worlds</a>
-        <a href="#quests">Quizzes</a>
-        <a href="#play-log">Your play log</a>
+        <a href="#topics">Topics</a>
+        <a href="#quizzes">All quizzes</a>
+        <a href="#activity">Your activity</a>
       </nav>
       <div class="header-tools">
         <TranslateControl />
         <ThemeToggle />
-        <a class="header-cta" href="#quests">Find a quiz <span aria-hidden="true">↗</span></a>
+        <a class="header-link" href="#quizzes">Browse quizzes <Icon name="arrow-up-right" size={16} /></a>
       </div>
     </header>
 
     <main>
       <section class="hero wrap">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-star">✳</span> A SMALL DETOUR FOR A CURIOUS BRAIN</p>
-          <h1>Your brain called.<br />It wants a <span>side quest.</span></h1>
-          <p class="hero-lede">A few minutes, a fresh little challenge, maybe one fact to bring up later. Pick a world and see where your curiosity takes you.</p>
+          <p class="eyebrow">QUIZZES FOR YOUR KIND OF CURIOUS</p>
+          <h1>Good questions<br />make a good <em>break.</em></h1>
+          <p class="hero-description">Pick a topic you already love or try something new. Each quiz takes a few minutes, with a little something to learn along the way.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#daily">Take today's side quest <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#worlds">Or wander around <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="#quizzes">Browse all quizzes <Icon name="arrow-right" size={17} /></a>
+            <a class="quiet-link" href="#today">See today's pick <Icon name="arrow-down" size={16} /></a>
           </div>
-          <div class="hero-proof" aria-label="PlayMind quiz library">
-            <div><strong>{quizzes.length}</strong><span>little adventures</span></div>
-            <i></i>
-            <div><strong>{questionCount}</strong><span>questions in the jar</span></div>
-            <i></i>
-            <div><strong>3–5</strong><span>minutes each</span></div>
-          </div>
+          <p class="library-note"><strong>{quizzes.length} quizzes</strong><span aria-hidden="true">·</span><strong>{questionCount} questions</strong><span aria-hidden="true">·</span>about 3–5 minutes each</p>
         </div>
 
-        <div class="hero-stage" aria-label="A daily quiz awaits">
-          <div class="stage-sun"></div>
-          <span class="orbit orbit-a"></span><span class="orbit orbit-b"></span>
-          <div class="doodle doodle-one">✳</div><div class="doodle doodle-two">✦</div>
-          <div class="stage-ticket">
-            <span class="ticket-topline">A GOOD USE OF 4 MINUTES</span>
-            <div class="ticket-emblem">?<span>!</span></div>
-            <span class="ticket-bottomline">TINY QUIZ, BIG OPINIONS</span>
+        <aside class="daily-card" id="today" data-daily-card data-options={JSON.stringify(dailyOptions)} aria-labelledby="daily-title">
+          <a class="daily-cover" data-daily-link href="/quiz/football/" aria-label="Open today's quiz">
+            <span class="cover-kicker">PLAYMIND <span>/</span> TODAY</span>
+            <span class="cover-symbol" data-cover-icon="football"><Icon name="football" size={48} strokeWidth={1.35} /></span>
+            <span class="cover-symbol" data-cover-icon="world-cup" hidden><Icon name="trophy" size={48} strokeWidth={1.35} /></span>
+            <span class="cover-symbol" data-cover-icon="anime" hidden><Icon name="sparkles" size={48} strokeWidth={1.35} /></span>
+            <span class="cover-symbol" data-cover-icon="personality" hidden><Icon name="heart" size={48} strokeWidth={1.35} /></span>
+            <span class="cover-bottom"><Icon name="calendar" size={15} /> A quiz for your break</span>
+          </a>
+          <div class="daily-info">
+            <p class="daily-kicker"><span data-daily-date></span><span class="daily-divider">/</span><span data-daily-group>FOOTBALL</span></p>
+            <h2 id="daily-title" data-daily-title>The Football Brain Check</h2>
+            <p data-daily-description>Players, clubs, and the details fans remember.</p>
+            <div class="daily-bottom"><span><Icon name="clock" size={15} /><span data-daily-minutes>5</span> min</span><a data-daily-action href="/quiz/football/">Take the quiz <Icon name="arrow-right" size={16} /></a></div>
           </div>
-          <div class="floating-note note-left"><span>⚡</span><div><b>Quick to play</b><small>Easy to come back to</small></div></div>
-          <div class="floating-note note-right"><span>◉</span><div><b>Just for fun</b><small>No account, no pressure</small></div></div>
-          <span class="scribble">you've got this ↗</span>
-        </div>
+        </aside>
       </section>
 
-      <section class="daily-wrap wrap" id="daily" aria-labelledby="daily-heading">
-        <div class="daily-card" data-daily-card data-options={JSON.stringify(dailyOptions)}>
-          <div class="daily-copy">
-            <p class="daily-kicker"><span class="pulse"></span> TODAY'S SIDE QUEST <span class="daily-date" data-daily-date></span></p>
-            <h2 id="daily-heading">A new day, a new <em>rabbit hole.</em></h2>
-            <p class="daily-description" data-daily-description>Four quick worlds to choose from. Today's pick is ready when you are.</p>
-            <a class="daily-button" data-daily-link href="/quiz/anime/">Open today's quiz <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="daily-pick" data-daily-pick>
-            <span class="pick-orbit"></span>
-            <span class="pick-icon" data-daily-icon aria-hidden="true">✦</span>
-            <span class="pick-label" data-daily-group>ANIME</span>
-            <strong data-daily-title>Anime: Opening Credits</strong>
-            <span class="pick-meta"><span data-daily-questions>14</span> questions in the pool <i>·</i> <span data-daily-minutes>4</span> min</span>
-          </div>
-          <div class="daily-index" aria-hidden="true"><span>01</span><i></i><span>04</span></div>
+      <section class="topics-section wrap" id="topics">
+        <div class="section-heading">
+          <div><p class="eyebrow">START WITH WHAT YOU LIKE</p><h2>Choose a topic</h2></div>
+          <p>There is no wrong place to start.</p>
         </div>
-      </section>
-
-      <section class="section wrap" id="worlds">
-        <div class="section-head">
-          <div><p class="eyebrow">THREE DOORS. NO WRONG ONE.</p><h2>Choose your <span>world.</span></h2></div>
-          <p>Pick whatever is taking up space in your head today.</p>
-        </div>
-        <div class="world-grid">
+        <div class="topic-grid">
           {categories.map((category) => (
-            <a class={`world-card ${category.tone}`} href="#quests" data-world-filter={category.name}>
-              <div class="world-top"><span class="world-number">{category.number} / 03</span><span class="world-arrow" aria-hidden="true">↗</span></div>
-              <span class="world-symbol" aria-hidden="true">{category.mark}</span>
-              <h3>{category.name}<span>.</span></h3>
-              <p>{category.description}</p>
-              <div class="world-footer"><span>{category.count} {category.count === 1 ? "quiz" : "quizzes"} · {category.questions} questions</span><span class="world-go">Take a look <b>→</b></span></div>
+            <a class={`topic-card ${category.tone}`} href="#quizzes" data-world-filter={category.name}>
+              <span class="topic-icon"><Icon name={category.icon} size={23} strokeWidth={1.7} /></span>
+              <span class="topic-text"><strong>{category.name}</strong><small>{category.description}</small><span class="topic-count">{category.count} {category.count === 1 ? "quiz" : "quizzes"} · {category.questions} questions</span></span>
+              <Icon className="topic-arrow" name="arrow-up-right" size={18} />
             </a>
           ))}
         </div>
       </section>
 
-      <section class="quests-section" id="quests">
+      <section class="quiz-section" id="quizzes">
         <div class="wrap">
-          <div class="section-head quest-head">
-            <div><p class="eyebrow">OPEN A LITTLE TAB IN YOUR BRAIN</p><h2>Pick a <span>side quest.</span></h2></div>
-            <p>Play now. Brag responsibly.</p>
+          <div class="section-heading quiz-heading">
+            <div><p class="eyebrow">TAKE YOUR PICK</p><h2>All quizzes</h2></div>
+            <p>Short rounds, new questions every time.</p>
           </div>
-          <div class="quest-controls">
-            <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="quiz-search" placeholder="Search a topic..." autocomplete="off" aria-label="Search quizzes" /><kbd>/</kbd></label>
+          <div class="quiz-tools">
+            <label class="search-box"><Icon name="search" size={18} /><input type="search" id="quiz-search" placeholder="Search quizzes" autocomplete="off" aria-label="Search quizzes" /></label>
             <div class="filter-list" role="group" aria-label="Filter quizzes">
-              <button type="button" class="filter-chip is-active" data-filter="All" aria-pressed="true">All quests</button>
-              <button type="button" class="filter-chip" data-filter="Football" aria-pressed="false">⚽ Football</button>
-              <button type="button" class="filter-chip" data-filter="Anime" aria-pressed="false">✦ Anime</button>
-              <button type="button" class="filter-chip" data-filter="Personality" aria-pressed="false">✺ Personality</button>
+              <button type="button" class="filter-chip is-active" data-filter="All" aria-pressed="true">All</button>
+              <button type="button" class="filter-chip" data-filter="Football" aria-pressed="false"><Icon name="football" size={15} /> Football</button>
+              <button type="button" class="filter-chip" data-filter="Anime" aria-pressed="false"><Icon name="sparkles" size={15} /> Anime</button>
+              <button type="button" class="filter-chip" data-filter="Personality" aria-pressed="false"><Icon name="heart" size={15} /> Personality</button>
             </div>
           </div>
-          <p class="filter-status" aria-live="polite"><span data-visible-count>{quizzes.length}</span> small adventures, all playable.</p>
-          <div class="quest-grid" id="quest-grid">
-            {quizzes.map((quiz, index) => (
-              <article class={`quest-card quest-${quiz.tint}`} data-quiz-card data-category={quiz.group} data-search={`${quiz.title} ${quiz.group} ${quiz.description}`.toLowerCase()}>
-                <a class="quest-hit-area" href={quiz.href} aria-label={`Play ${quiz.title}`}></a>
-                <div class="quest-art">
-                  <span class="quest-number">SIDE QUEST {String(index + 1).padStart(2, "0")}</span>
-                  <span class="quest-art-mark" aria-hidden="true">{quiz.icon}</span>
-                  <span class="quest-stamp">{quiz.stamp}</span>
-                  <span class="quest-spark" aria-hidden="true">✳</span>
-                </div>
-                <div class="quest-content">
-                  <div class="quest-meta"><span>{quiz.group}</span><span>{quiz.minutes} min</span></div>
-                  <h3>{quiz.title}</h3>
+          <p class="filter-status" aria-live="polite"><span data-visible-count>{quizzes.length}</span> quizzes</p>
+          <div class="quiz-grid">
+            {quizzes.map((quiz) => (
+              <article class={`quiz-card quiz-${quiz.tint}`} data-quiz-card data-category={quiz.group} data-search={`${quiz.title} ${quiz.group} ${quiz.description}`.toLowerCase()}>
+                <a class={`quiz-cover cover-${quiz.tint}`} href={quiz.href} aria-label={`Play ${quiz.title}`}>
+                  <span class="quiz-cover-label">{quiz.group}</span>
+                  <Icon name={quiz.icon} size={40} strokeWidth={1.45} />
+                  <span class="quiz-cover-count">{quiz.questions} questions</span>
+                </a>
+                <div class="quiz-card-content">
+                  <div class="quiz-meta"><span>{quiz.group}</span><span><Icon name="clock" size={14} />{quiz.minutes} min</span></div>
+                  <h3><a href={quiz.href}>{quiz.title}</a></h3>
                   <p>{quiz.description}</p>
-                  <div class="quest-bottom"><span>{quiz.questions} questions in the pool</span><span class="quest-play">Play <b aria-hidden="true">↗</b></span></div>
+                  <div class="quiz-card-bottom"><span>{quiz.questions} questions in the pool</span><a href={quiz.href}>Start quiz <Icon name="arrow-right" size={16} /></a></div>
                 </div>
               </article>
             ))}
           </div>
-          <div class="empty-state" data-empty-state hidden><span>🧭</span><strong>No quest on that planet yet.</strong><p>Try another word or choose a different world.</p><button type="button" data-reset-filters>Show me everything</button></div>
-        </div>
-      </section>
-
-      <section class="play-log-section wrap" id="play-log">
-        <div class="play-log-card">
-          <div class="log-intro">
-            <p class="eyebrow">YOUR TINY TROPHY SHELF</p>
-            <h2>Little wins<br /><span>add up.</span></h2>
-            <p>Your play log stays on this device. No account needed, and no one is keeping score but you.</p>
-            <a class="log-link" href="#quests">Make a new memory <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="log-stats">
-            <div class="log-stat stat-streak"><span class="stat-icon">🔥</span><span class="stat-caption">CURRENT STREAK</span><strong data-streak>0 <small>days</small></strong><p data-streak-note>Your first day starts with one quiz.</p></div>
-            <div class="log-stat"><span class="stat-icon">✦</span><span class="stat-caption">QUIZZES PLAYED</span><strong data-games-played>0</strong><p>Every finish counts as a little win.</p></div>
-            <div class="log-stat"><span class="stat-icon">◎</span><span class="stat-caption">BEST TRIVIA SCORE</span><strong data-best-score>—<small>%</small></strong><p data-best-note>Your next correct answer could set the bar.</p></div>
-            <a class="last-played" data-last-played href="/quiz/football/" hidden><span>LAST OPENED</span><strong data-last-title>Pick up where you left off</strong><b aria-hidden="true">→</b></a>
+          <div class="empty-state" data-empty-state hidden>
+            <Icon name="search" size={24} />
+            <strong>No quizzes match that search.</strong>
+            <p>Try another word, or clear the filters.</p>
+            <button type="button" data-reset-filters>Show all quizzes</button>
           </div>
         </div>
       </section>
 
-      <section class="play-notes wrap" aria-label="How PlayMind works">
-        <div class="note-heading"><span class="eyebrow">THE PLAYMIND PROMISE</span><h2>Small break.<br />Good brain feeling.</h2></div>
-        <div class="note-step"><span>01</span><div><h3>Pick what you love</h3><p>Football lore, anime worlds, or a gentle personality detour.</p></div></div>
-        <div class="note-step"><span>02</span><div><h3>Trust your first thought</h3><p>Fast rounds keep it light. Your best guess is part of the fun.</p></div></div>
-        <div class="note-step"><span>03</span><div><h3>Leave with a new fact</h3><p>Trivia answers come with a little context and a source to explore.</p></div></div>
+      <section class="activity-section wrap" id="activity">
+        <div class="activity-heading">
+          <p class="eyebrow">SAVED ON THIS DEVICE</p>
+          <h2>Your activity</h2>
+          <p>Your quiz history stays here in this browser. No account needed.</p>
+        </div>
+        <div class="activity-content">
+          <div class="activity-stats">
+            <div class="activity-stat"><span><Icon name="chart" size={18} /></span><div><small>Quizzes completed</small><strong data-games-played>0</strong></div></div>
+            <div class="activity-stat"><span><Icon name="trophy" size={18} /></span><div><small>Best trivia score</small><strong data-best-score>—<small>%</small></strong></div></div>
+            <div class="activity-stat"><span><Icon name="calendar" size={18} /></span><div><small>Days in a row</small><strong data-streak>0</strong></div></div>
+          </div>
+          <div class="recent-quiz" data-recent-quiz>
+            <span class="recent-label">RECENT QUIZ</span>
+            <span class="recent-empty" data-recent-empty>Your first result will show up here.</span>
+            <a data-last-played href="/quiz/football/" hidden><span data-last-title>Pick up where you left off</span><Icon name="arrow-right" size={17} /></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-strip wrap">
+        <p><strong>About PlayMind.</strong> A small quiz corner for football fans, anime watchers, and people with five minutes to spare.</p>
+        <a href="#top">Back to top <Icon name="arrow-up-right" size={15} /></a>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand" href="/" aria-label="PlayMind home"><span class="brand-mark">p<span>!</span></span><span class="brand-name">playmind<span class="brand-dot">.</span></span></a>
-      <p>A little curiosity break, whenever you need one.</p>
-      <a href="#top" class="back-top">Back to the top ↑</a>
-      <span class="footer-copy">© 2026 PlayMind</span>
+      <a class="brand" href="/" aria-label="PlayMind home"><span class="brand-name">PlayMind<span>.</span></span></a>
+      <span>Play a little. Learn a little.</span>
+      <span>© 2026 PlayMind</span>
     </footer>
   </body>
 </html>
 
 <script>
   type DailyOption = {
-    id: string; group: string; title: string; icon: string; tint: string;
-    minutes: number; href: string; questions: number;
+    id: string;
+    group: string;
+    title: string;
+    icon: string;
+    minutes: number;
+    href: string;
+    questions: number;
+    description: string;
   };
   type PlayProgress = {
-    gamesPlayed?: number; streak?: number; lastPlayed?: string;
-    bestScore?: number; lastQuiz?: string; lastQuizHref?: string;
+    gamesPlayed?: number;
+    streak?: number;
+    lastPlayed?: string;
+    bestScore?: number;
+    lastQuiz?: string;
+    lastQuizHref?: string;
   };
 
   const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
@@ -289,9 +268,9 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, tint, minutes, href,
     const query = searchInput?.value.trim().toLowerCase() ?? "";
     let shown = 0;
     cards.forEach((card) => {
-      const matchesFilter = selectedFilter === "All" || card.dataset.category === selectedFilter;
-      const matchesSearch = !query || (card.dataset.search ?? "").includes(query);
-      const visible = matchesFilter && matchesSearch;
+      const visible =
+        (selectedFilter === "All" || card.dataset.category === selectedFilter) &&
+        (!query || (card.dataset.search ?? "").includes(query));
       card.hidden = !visible;
       if (visible) shown += 1;
     });
@@ -299,55 +278,27 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, tint, minutes, href,
     if (emptyState) emptyState.hidden = shown !== 0;
   }
 
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      selectedFilter = button.dataset.filter ?? "All";
-      filterButtons.forEach((other) => {
-        const active = other === button;
-        other.classList.toggle("is-active", active);
-        other.setAttribute("aria-pressed", String(active));
-      });
-      filterQuizzes();
-    });
-  });
-  searchInput?.addEventListener("input", filterQuizzes);
-  document.querySelector<HTMLButtonElement>("[data-reset-filters]")?.addEventListener("click", () => {
-    selectedFilter = "All";
-    if (searchInput) searchInput.value = "";
+  function selectFilter(category: string) {
+    selectedFilter = category;
     filterButtons.forEach((button) => {
-      const active = button.dataset.filter === "All";
+      const active = button.dataset.filter === category;
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     });
     filterQuizzes();
-  });
+  }
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "/" && !/INPUT|TEXTAREA/.test((event.target as HTMLElement).tagName)) {
-      event.preventDefault();
-      searchInput?.focus();
-    }
-    if (event.key === "Escape" && document.activeElement === searchInput) {
-      if (searchInput) searchInput.value = "";
-      filterQuizzes();
-      searchInput?.blur();
-    }
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => selectFilter(button.dataset.filter ?? "All"));
+  });
+  searchInput?.addEventListener("input", filterQuizzes);
+  document.querySelector<HTMLButtonElement>("[data-reset-filters]")?.addEventListener("click", () => {
+    if (searchInput) searchInput.value = "";
+    selectFilter("All");
   });
 
   document.querySelectorAll<HTMLAnchorElement>("[data-world-filter]").forEach((link) => {
-    link.addEventListener("click", () => {
-      const category = link.dataset.worldFilter ?? "All";
-      const matchingButton = filterButtons.find((button) => button.dataset.filter === category);
-      if (matchingButton) {
-        selectedFilter = category;
-        filterButtons.forEach((button) => {
-          const active = button === matchingButton;
-          button.classList.toggle("is-active", active);
-          button.setAttribute("aria-pressed", String(active));
-        });
-        filterQuizzes();
-      }
-    });
+    link.addEventListener("click", () => selectFilter(link.dataset.worldFilter ?? "All"));
   });
 
   const dailyCard = document.querySelector<HTMLElement>("[data-daily-card]");
@@ -358,32 +309,34 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, tint, minutes, href,
       const localDay = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86_400_000);
       const picked = options[((localDay % options.length) + options.length) % options.length];
       if (picked) {
-        const setText = (selector: string, value: string) => {
+        const text = (selector: string, value: string) => {
           const element = dailyCard.querySelector<HTMLElement>(selector);
           if (element) element.textContent = value;
         };
-        setText("[data-daily-group]", picked.group.toUpperCase());
-        setText("[data-daily-title]", picked.title);
-        setText("[data-daily-questions]", String(picked.questions));
-        setText("[data-daily-minutes]", String(picked.minutes));
-        setText("[data-daily-icon]", picked.icon);
-        setText("[data-daily-date]", now.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }).toUpperCase());
+        text("[data-daily-title]", picked.title);
+        text("[data-daily-description]", picked.description);
+        text("[data-daily-group]", picked.group.toUpperCase());
+        text("[data-daily-minutes]", String(picked.minutes));
+        text("[data-daily-date]", now.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }));
         const link = dailyCard.querySelector<HTMLAnchorElement>("[data-daily-link]");
+        const action = dailyCard.querySelector<HTMLAnchorElement>("[data-daily-action]");
         if (link) link.href = picked.href;
-        setText("[data-daily-description]", `${picked.questions} questions in the pool. Your round picks ten at random, so there is always room for a rematch.`);
-        dailyCard.classList.add(`daily-${picked.tint}`);
-        const dailyIndex = dailyCard.querySelector<HTMLElement>(".daily-index span:first-child");
-        if (dailyIndex) dailyIndex.textContent = String(options.indexOf(picked) + 1).padStart(2, "0");
+        if (action) action.href = picked.href;
+        dailyCard.querySelectorAll<HTMLElement>("[data-cover-icon]").forEach((icon) => {
+          icon.hidden = icon.dataset.coverIcon !== picked.id;
+        });
+        dailyCard.dataset.category = picked.id;
       }
     } catch {
-      // Keep the built-in daily pick visible if browser parsing is unavailable.
+      // Keep the server-rendered daily pick visible if storage or parsing fails.
     }
   }
 
-  const streakElement = document.querySelector<HTMLElement>("[data-streak]");
   const gamesElement = document.querySelector<HTMLElement>("[data-games-played]");
   const bestElement = document.querySelector<HTMLElement>("[data-best-score]");
+  const streakElement = document.querySelector<HTMLElement>("[data-streak]");
   const lastPlayed = document.querySelector<HTMLAnchorElement>("[data-last-played]");
+  const recentEmpty = document.querySelector<HTMLElement>("[data-recent-empty]");
 
   function refreshPlayLog() {
     let progress: PlayProgress = {};
@@ -397,21 +350,17 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, tint, minutes, href,
     const yesterdayDate = new Date();
     yesterdayDate.setDate(yesterdayDate.getDate() - 1);
     const yesterday = yesterdayDate.toLocaleDateString("sv-SE");
-    const currentStreak = progress.lastPlayed === today || progress.lastPlayed === yesterday ? progress.streak ?? 0 : 0;
-    if (streakElement) streakElement.innerHTML = `${currentStreak} <small>${currentStreak === 1 ? "day" : "days"}</small>`;
+    const streak = progress.lastPlayed === today || progress.lastPlayed === yesterday ? progress.streak ?? 0 : 0;
     if (gamesElement) gamesElement.textContent = String(progress.gamesPlayed ?? 0);
+    if (streakElement) streakElement.textContent = String(streak);
     if (bestElement) bestElement.innerHTML = progress.bestScore === undefined ? "—<small>%</small>" : `${progress.bestScore}<small>%</small>`;
-
-    const streakNote = document.querySelector<HTMLElement>("[data-streak-note]");
-    if (streakNote) streakNote.textContent = currentStreak > 1 ? `A ${currentStreak}-day curiosity streak. Keep the chain alive.` : currentStreak === 1 ? "You showed up today. Nice little win." : "Your first day starts with one quiz.";
-    const bestNote = document.querySelector<HTMLElement>("[data-best-note]");
-    if (bestNote && progress.bestScore !== undefined) bestNote.textContent = "Your personal best. Try another topic to top it.";
 
     if (lastPlayed && progress.lastQuiz && progress.lastQuizHref) {
       lastPlayed.hidden = false;
       lastPlayed.href = progress.lastQuizHref;
       const title = lastPlayed.querySelector<HTMLElement>("[data-last-title]");
       if (title) title.textContent = progress.lastQuiz;
+      if (recentEmpty) recentEmpty.hidden = true;
     }
   }
 
@@ -422,267 +371,217 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, tint, minutes, href,
 
 <style>
   :global(*) { box-sizing: border-box; }
-  :global(html) { scroll-behavior: smooth; scroll-padding-top: 90px; }
-  :global(body) { margin: 0; background: var(--canvas); color: var(--text); font-family: "DM Sans", sans-serif; font-size: 15px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  :global(html) { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  :global(body) { margin: 0; background: var(--canvas); color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   :global(a) { color: inherit; text-decoration: none; }
   :global(button), :global(input) { font: inherit; }
-  :global(a:focus-visible), :global(button:focus-visible), :global(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
-  :global(::selection) { background: #ff965577; color: var(--text); }
+  :global(a:focus-visible), :global(button:focus-visible), :global(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-  .wrap { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
-  .site-header { position: sticky; z-index: 20; top: 0; display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 24px; padding: 12px max(32px, calc((100% - 1320px) / 2)); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--canvas) 92%, transparent); backdrop-filter: blur(18px); }
-  .brand { display: inline-flex; flex-shrink: 0; align-items: center; gap: 10px; }
-  .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px 13px 13px 4px; background: var(--accent); color: var(--accent-ink); font: 700 24px/1 "Space Grotesk", sans-serif; letter-spacing: -3px; transform: rotate(-5deg); }
-  .brand-mark span { color: var(--text); font-size: 17px; }
-  .brand-name { font: 700 22px/1 "Space Grotesk", sans-serif; letter-spacing: -1.1px; }
-  .brand-dot { color: var(--accent); }
+  .wrap { width: min(1100px, calc(100% - 56px)); margin-inline: auto; }
+  .site-header { position: sticky; z-index: 20; top: 0; display: flex; min-height: 70px; align-items: center; justify-content: space-between; gap: 25px; padding: 10px max(28px, calc((100% - 1250px) / 2)); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--canvas) 95%, transparent); backdrop-filter: blur(12px); }
+  .brand { display: inline-flex; flex-shrink: 0; align-items: center; }
+  .brand-name { font: 750 21px/1 Inter, sans-serif; letter-spacing: -1px; }
+  .brand-name > span { color: var(--accent); }
   .main-nav, .header-tools { display: flex; align-items: center; }
-  .main-nav { gap: 28px; color: var(--muted); font-size: 13px; font-weight: 650; }
-  .main-nav a { transition: color .16s ease; }
-  .main-nav a:hover { color: var(--accent); }
+  .main-nav { gap: 25px; color: var(--muted); font-size: 13px; }
+  .main-nav a, .quiet-link, .about-strip a { transition: color .15s ease; }
+  .main-nav a:hover, .quiet-link:hover, .about-strip a:hover { color: var(--accent-strong); }
   .header-tools { gap: 9px; }
-  .header-cta { display: inline-flex; min-height: 42px; align-items: center; gap: 9px; padding: 0 15px; border-radius: 999px; background: var(--text); color: var(--canvas); font-size: 12px; font-weight: 800; white-space: nowrap; transition: transform .16s ease, background .16s ease; }
-  .header-cta:hover { background: var(--accent); color: var(--accent-ink); transform: translateY(-1px); }
+  .header-link { display: inline-flex; min-height: 40px; align-items: center; gap: 7px; padding: 0 12px; color: var(--text); font-size: 12px; font-weight: 650; white-space: nowrap; }
+  .header-link:hover { color: var(--accent-strong); }
 
-  .hero { display: grid; min-height: 575px; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 36px; padding-block: 64px 58px; }
-  .hero-copy { position: relative; z-index: 2; padding: 18px 0; }
-  .eyebrow { margin: 0; color: var(--accent-strong); font-size: 10px; font-weight: 800; letter-spacing: 1.45px; line-height: 1.6; }
-  .eyebrow-star { margin-right: 5px; color: var(--accent); font-size: 14px; }
-  h1, h2, h3, p { text-wrap: pretty; }
-  .hero h1 { max-width: 660px; margin: 20px 0 17px; font: 700 clamp(48px, 6.3vw, 78px)/1.02 "Space Grotesk", sans-serif; letter-spacing: -5.4px; }
-  .hero h1 span { color: var(--accent); }
-  .hero-lede { max-width: 495px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
-  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 23px; margin-top: 28px; }
-  .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 13px; padding: 0 18px; border: 1px solid transparent; border-radius: 10px; font-size: 13px; font-weight: 800; transition: transform .16s ease, background .16s ease, border-color .16s ease; }
-  .button-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 9px 26px #ff965526; }
-  .button-primary:hover { background: var(--accent-strong); transform: translateY(-2px); }
-  .text-link { color: var(--muted); font-size: 13px; font-weight: 700; }
-  .text-link:hover { color: var(--accent); }
-  .hero-proof { display: flex; align-items: center; gap: 20px; margin-top: 47px; }
-  .hero-proof div { display: flex; flex-direction: column; gap: 5px; }
-  .hero-proof strong { font: 700 22px/1 "Space Grotesk", sans-serif; letter-spacing: -.6px; }
-  .hero-proof div span { color: var(--muted); font-size: 10px; font-weight: 600; }
-  .hero-proof i { width: 1px; height: 30px; background: var(--line); }
-  .hero-stage { position: relative; display: grid; min-height: 395px; place-items: center; overflow: hidden; }
-  .stage-sun { position: absolute; width: 270px; height: 270px; border-radius: 50%; background: radial-gradient(circle, #ff96552b 0, #ff96550c 56%, transparent 72%); filter: blur(9px); }
-  .orbit { position: absolute; width: 300px; height: 300px; border: 1px dashed color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 50%; transform: rotate(-21deg) scaleY(.78); }
-  .orbit-b { width: 230px; height: 230px; border-style: solid; opacity: .44; transform: rotate(28deg) scaleY(.75); }
-  .stage-ticket { position: relative; z-index: 1; display: flex; width: 205px; height: 245px; flex-direction: column; align-items: center; justify-content: space-between; padding: 22px 17px; border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--line)); border-radius: 21px; background: linear-gradient(150deg, var(--surface-strong), var(--surface)); box-shadow: var(--shadow); transform: rotate(-7deg); }
-  .ticket-topline, .ticket-bottomline { color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: 1px; text-align: center; }
-  .ticket-emblem { display: grid; width: 112px; height: 112px; place-items: center; border: 1px solid #ff965567; border-radius: 34px 34px 34px 11px; background: linear-gradient(140deg, #ff96552a, #ff96550a); color: var(--accent); font: 700 84px/1 "Space Grotesk", sans-serif; letter-spacing: -8px; }
-  .ticket-emblem span { color: var(--text); font-size: 52px; }
-  .floating-note { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
-  .floating-note > span { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 9px; background: var(--surface-soft); color: var(--accent); font-size: 17px; }
-  .floating-note div { display: flex; flex-direction: column; gap: 4px; }
-  .floating-note b { font-size: 10px; }
-  .floating-note small { color: var(--muted); font-size: 9px; }
-  .note-left { top: 54px; left: 0; transform: rotate(-3deg); }
-  .note-right { right: 0; bottom: 53px; transform: rotate(3deg); }
-  .doodle { position: absolute; color: var(--accent); }
-  .doodle-one { top: 34px; right: 24%; font-size: 23px; }
-  .doodle-two { bottom: 52px; left: 16%; color: var(--text); font-size: 22px; }
-  .scribble { position: absolute; top: 88px; right: 7%; color: var(--muted); font: italic 12px "Space Grotesk", sans-serif; transform: rotate(8deg); }
+  .hero { display: grid; grid-template-columns: 1fr .82fr; align-items: center; gap: 66px; padding-block: 60px 58px; }
+  .hero-copy { max-width: 610px; }
+  .eyebrow { margin: 0; color: var(--accent-strong); font-size: 10px; font-weight: 750; letter-spacing: 1.05px; line-height: 1.6; }
+  .hero h1 { margin: 20px 0 17px; font: 500 clamp(42px, 5vw, 65px)/1.08 Georgia, "Iowan Old Style", "Palatino Linotype", serif; letter-spacing: -1.8px; }
+  .hero h1 em { color: var(--accent-strong); font-weight: 500; }
+  .hero-description { max-width: 475px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 21px; margin-top: 26px; }
+  .button { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; gap: 10px; padding: 0 15px; border: 1px solid transparent; border-radius: 6px; font-size: 12px; font-weight: 700; transition: background .15s ease, border-color .15s ease; }
+  .button-primary { background: var(--accent); color: var(--accent-ink); }
+  .button-primary:hover { background: var(--accent-strong); }
+  .quiet-link { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .library-note { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 30px 0 0; color: var(--muted); font-size: 11px; }
+  .library-note strong { color: var(--text); font-weight: 650; }
 
-  .daily-wrap { padding-bottom: 35px; }
-  .daily-card { position: relative; display: grid; min-height: 275px; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 26px; overflow: hidden; padding: 37px 48px; border: 1px solid var(--line); border-radius: 23px; background: var(--surface); box-shadow: var(--shadow); }
-  .daily-card::before { position: absolute; top: -170px; right: 14%; width: 370px; height: 370px; border-radius: 50%; background: radial-gradient(circle, #ff96551c, transparent 68%); content: ""; }
-  .daily-copy, .daily-pick { position: relative; z-index: 1; }
-  .daily-kicker { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--accent-strong); font-size: 9px; font-weight: 850; letter-spacing: 1.3px; }
-  .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px #ff96551f; }
-  .daily-date { margin-left: auto; color: var(--muted); }
-  .daily-copy h2 { margin: 14px 0 9px; font: 700 clamp(24px, 3vw, 34px)/1.13 "Space Grotesk", sans-serif; letter-spacing: -1.4px; }
-  .daily-copy h2 em { color: var(--accent); font-style: normal; }
-  .daily-description { max-width: 410px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
-  .daily-button { display: inline-flex; min-height: 43px; align-items: center; gap: 12px; margin-top: 19px; padding: 0 15px; border-radius: 9px; background: var(--text); color: var(--canvas); font-size: 12px; font-weight: 800; }
-  .daily-button:hover { background: var(--accent); color: var(--accent-ink); }
-  .daily-pick { display: flex; min-height: 190px; flex-direction: column; align-items: center; justify-content: center; padding: 15px 24px; text-align: center; }
-  .pick-orbit { position: absolute; width: 182px; height: 182px; border: 1px dashed color-mix(in srgb, var(--accent) 38%, transparent); border-radius: 50%; }
-  .pick-icon { display: grid; width: 63px; height: 63px; place-items: center; border-radius: 19px; background: var(--accent); color: var(--accent-ink); font-size: 34px; transform: rotate(-7deg); box-shadow: 0 9px 25px #ff965522; }
-  .pick-label { margin-top: 13px; color: var(--accent-strong); font-size: 9px; font-weight: 850; letter-spacing: 1.4px; }
-  .daily-pick strong { max-width: 290px; margin-top: 5px; font: 700 19px/1.25 "Space Grotesk", sans-serif; letter-spacing: -.5px; }
-  .pick-meta { margin-top: 7px; color: var(--muted); font-size: 10px; }
-  .pick-meta i { margin: 0 4px; font-style: normal; }
-  .daily-index { position: absolute; right: 25px; bottom: 20px; display: flex; align-items: center; gap: 7px; color: var(--muted); font: 700 9px "Space Grotesk", sans-serif; }
-  .daily-index span:first-child { color: var(--accent); }
-  .daily-index i { width: 26px; height: 1px; background: var(--line); }
-  .daily-football .pick-icon, .daily-gold .pick-icon { background: #ffc76e; color: #36250c; }
-  .daily-violet .pick-icon { background: #b69aff; color: #211936; }
-  .daily-mint .pick-icon { background: #8fe3c3; color: #10271f; }
+  .daily-card { overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+  .daily-cover { position: relative; display: flex; height: 211px; flex-direction: column; align-items: flex-start; justify-content: space-between; overflow: hidden; padding: 16px 18px; border-bottom: 1px solid var(--line); background: #26332d; color: #a8c6b2; transition: background .15s ease; }
+  .daily-cover:hover { background: #2d3c35; }
+  .daily-card[data-category="world-cup"] .daily-cover { background: #362f22; color: #e3c98b; }
+  .daily-card[data-category="anime"] .daily-cover { background: #302a3d; color: #c4b2e8; }
+  .daily-card[data-category="personality"] .daily-cover { background: #3a2c24; color: #e7a77f; }
+  html[data-theme="light"] .daily-cover { background: #e4eee5; color: #427254; }
+  html[data-theme="light"] .daily-card[data-category="world-cup"] .daily-cover { background: #f3ecd9; color: #775e27; }
+  html[data-theme="light"] .daily-card[data-category="anime"] .daily-cover { background: #eee9f6; color: #68558c; }
+  html[data-theme="light"] .daily-card[data-category="personality"] .daily-cover { background: #f5e8df; color: #8e4a26; }
+  .cover-kicker, .cover-bottom { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: .75px; }
+  .cover-kicker span { opacity: .65; }
+  .cover-symbol { display: grid; width: 68px; height: 68px; place-items: center; border: 1px solid currentColor; border-radius: 50%; opacity: .9; }
+  .cover-symbol[hidden] { display: none; }
+  .cover-bottom { gap: 7px; font-size: 10px; font-weight: 550; letter-spacing: 0; }
+  .daily-info { padding: 17px 18px 15px; }
+  .daily-kicker { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+  .daily-divider { color: var(--line); }
+  .daily-kicker [data-daily-group] { color: var(--accent-strong); }
+  .daily-info h2 { margin: 10px 0 5px; font: 600 21px/1.23 Georgia, "Iowan Old Style", "Palatino Linotype", serif; letter-spacing: -.2px; }
+  .daily-info > p:not(.daily-kicker) { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .daily-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .daily-bottom > span, .daily-bottom a { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; }
+  .daily-bottom > span { color: var(--muted); }
+  .daily-bottom a { color: var(--text); font-weight: 700; }
+  .daily-bottom a:hover { color: var(--accent-strong); }
 
-  .section { padding-block: 87px 75px; }
-  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
-  .section-head h2 { margin: 10px 0 0; font: 700 clamp(31px, 4vw, 45px)/1.08 "Space Grotesk", sans-serif; letter-spacing: -2.2px; }
-  .section-head h2 span { color: var(--accent); }
-  .section-head > p { max-width: 250px; margin: 0 0 3px; color: var(--muted); font-size: 12px; line-height: 1.7; text-align: right; }
-  .world-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
-  .world-card { position: relative; display: flex; min-height: 285px; flex-direction: column; overflow: hidden; padding: 21px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
-  .world-card::after { position: absolute; top: 28px; right: -31px; width: 140px; height: 140px; border: 1px solid color-mix(in srgb, var(--world-tone) 35%, transparent); border-radius: 50%; box-shadow: 0 0 0 18px color-mix(in srgb, var(--world-tone) 6%, transparent), 0 0 0 38px color-mix(in srgb, var(--world-tone) 4%, transparent); content: ""; }
-  .world-card:hover { border-color: var(--world-tone); box-shadow: var(--shadow); transform: translateY(-5px); }
-  .category-football { --world-tone: #67c18a; }
-  .category-anime { --world-tone: #b69aff; }
-  .category-personality { --world-tone: #ff9655; }
-  .world-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 9px; font-weight: 750; letter-spacing: .85px; }
-  .world-arrow { color: var(--world-tone); font-size: 17px; }
-  .world-symbol { position: relative; z-index: 1; display: grid; width: 54px; height: 54px; margin-top: 20px; place-items: center; border: 1px solid color-mix(in srgb, var(--world-tone) 35%, var(--line)); border-radius: 16px; background: color-mix(in srgb, var(--world-tone) 15%, var(--surface)); color: var(--world-tone); font-size: 29px; }
-  .world-card h3 { position: relative; z-index: 1; margin: 14px 0 6px; font: 700 22px/1.1 "Space Grotesk", sans-serif; letter-spacing: -.7px; }
-  .world-card h3 span { color: var(--world-tone); }
-  .world-card > p { position: relative; z-index: 1; max-width: 300px; margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.65; }
-  .world-footer { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
-  .world-go { color: var(--text); font-weight: 750; }
-  .world-go b { margin-left: 4px; color: var(--world-tone); }
+  .topics-section { padding-block: 46px 70px; border-top: 1px solid var(--line); }
+  .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 19px; }
+  .section-heading h2, .activity-heading h2 { margin: 7px 0 0; font: 500 31px/1.15 Georgia, "Iowan Old Style", "Palatino Linotype", serif; letter-spacing: -.7px; }
+  .section-heading > p { margin: 0 0 3px; color: var(--muted); font-size: 12px; }
+  .topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  .topic-card { display: grid; min-height: 125px; grid-template-columns: 43px 1fr 18px; align-items: start; gap: 13px; padding: 17px; }
+  .topic-card + .topic-card { border-left: 1px solid var(--line); }
+  .topic-icon { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid color-mix(in srgb, var(--topic-tone) 45%, var(--line)); border-radius: 6px; background: color-mix(in srgb, var(--topic-tone) 13%, var(--surface)); color: var(--topic-tone); }
+  .category-football { --topic-tone: #75bd91; }
+  .category-anime { --topic-tone: #a894dd; }
+  .category-personality { --topic-tone: var(--accent-strong); }
+  .topic-text { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
+  .topic-text > strong { font: 650 16px/1.2 Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
+  .topic-text > small { min-height: 34px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+  .topic-count { color: var(--muted); font-size: 10px; }
+  .topic-arrow { color: var(--muted); transition: color .15s ease; }
+  .topic-card:hover .topic-arrow { color: var(--accent-strong); }
 
-  .quests-section { padding-block: 76px 81px; border-block: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 44%, var(--canvas)); }
-  .quest-head { margin-bottom: 25px; }
-  .quest-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; }
-  .search-box { display: flex; min-width: 230px; min-height: 44px; align-items: center; gap: 9px; padding: 0 11px 0 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--muted); }
-  .search-box > span { font-size: 22px; line-height: 1; }
-  .search-box input { width: 100%; min-width: 0; border: 0; outline: 0 !important; background: transparent; color: var(--text); font-size: 12px; }
+  .quiz-section { padding-block: 57px 67px; border-block: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 28%, var(--canvas)); }
+  .quiz-heading { margin-bottom: 17px; }
+  .quiz-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .search-box { display: flex; width: min(320px, 100%); min-height: 39px; align-items: center; gap: 9px; padding: 0 11px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--muted); }
+  .search-box:focus-within { border-color: var(--accent-strong); }
+  .search-box input { width: 100%; min-width: 0; border: 0; outline: 0 !important; background: transparent; color: var(--text); font-size: 11px; }
   .search-box input::placeholder { color: var(--muted); }
-  .search-box:focus-within { border-color: var(--accent); outline: 2px solid color-mix(in srgb, var(--accent) 25%, transparent); }
-  .search-box kbd { display: grid; width: 22px; height: 22px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 5px; font-size: 10px; }
-  .filter-list { display: flex; flex-wrap: wrap; gap: 7px; }
-  .filter-chip { min-height: 36px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 10px; font-weight: 750; cursor: pointer; transition: all .15s ease; }
-  .filter-chip:hover, .filter-chip.is-active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--surface)); color: var(--text); }
-  .filter-status { margin: 13px 0 14px; color: var(--muted); font-size: 10px; }
-  .quest-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
-  .quest-card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
-  .quest-card[hidden] { display: none; }
-  .quest-card:hover { border-color: color-mix(in srgb, var(--card-tone) 64%, var(--line)); box-shadow: var(--shadow); transform: translateY(-4px); }
-  .quest-hit-area { position: absolute; z-index: 4; inset: 0; border-radius: inherit; }
-  .quest-football { --card-tone: #67c18a; --card-tint: #173426; }
-  .quest-gold { --card-tone: #ffc76e; --card-tint: #392b16; }
-  .quest-violet { --card-tone: #b69aff; --card-tint: #292044; }
-  .quest-mint { --card-tone: #8fe3c3; --card-tint: #17382e; }
-  html[data-theme="light"] .quest-football { --card-tint: #e1f1e4; }
-  html[data-theme="light"] .quest-gold { --card-tint: #fff0ce; }
-  html[data-theme="light"] .quest-violet { --card-tint: #eee7ff; }
-  html[data-theme="light"] .quest-mint { --card-tint: #e0f4eb; }
-  .quest-art { position: relative; display: grid; min-height: 144px; overflow: hidden; place-items: center; background: radial-gradient(ellipse at 50% 130%, color-mix(in srgb, var(--card-tone) 28%, transparent), transparent 70%), var(--card-tint); }
-  .quest-art::before, .quest-art::after { position: absolute; width: 120px; height: 120px; border: 1px solid color-mix(in srgb, var(--card-tone) 33%, transparent); border-radius: 50%; content: ""; transform: scaleY(.67) rotate(25deg); }
-  .quest-art::after { width: 86px; height: 86px; border-style: dashed; transform: scaleY(.75) rotate(-12deg); }
-  .quest-number, .quest-stamp { position: absolute; z-index: 1; color: var(--text); font-size: 8px; font-weight: 850; letter-spacing: 1px; }
-  .quest-number { top: 13px; left: 13px; opacity: .75; }
-  .quest-stamp { right: 11px; bottom: 11px; padding: 5px 7px; border: 1px solid color-mix(in srgb, var(--card-tone) 42%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--surface) 68%, transparent); color: var(--card-tone); font-size: 7px; }
-  .quest-art-mark { position: relative; z-index: 1; display: grid; width: 69px; height: 69px; place-items: center; border: 1px solid color-mix(in srgb, var(--card-tone) 54%, transparent); border-radius: 23px 23px 23px 7px; background: color-mix(in srgb, var(--surface) 52%, transparent); color: var(--card-tone); font: 700 42px/1 "Space Grotesk", sans-serif; box-shadow: 0 7px 30px #0002; transform: rotate(-7deg); transition: transform .2s ease; }
-  .quest-card:hover .quest-art-mark { transform: rotate(4deg) scale(1.06); }
-  .quest-spark { position: absolute; top: 31px; right: 23%; color: var(--card-tone); font-size: 18px; }
-  .quest-content { padding: 15px; }
-  .quest-meta { display: flex; justify-content: space-between; color: var(--card-tone); font-size: 9px; font-weight: 800; letter-spacing: .65px; text-transform: uppercase; }
-  .quest-content h3 { margin: 11px 0 7px; font: 700 17px/1.2 "Space Grotesk", sans-serif; letter-spacing: -.45px; }
-  .quest-content > p { min-height: 56px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
-  .quest-bottom { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-top: 14px; padding-top: 11px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; }
-  .quest-play { color: var(--text); font-size: 10px; font-weight: 800; }
-  .quest-play b { color: var(--card-tone); }
-  .empty-state { padding: 35px 15px; text-align: center; }
+  .filter-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-chip { display: inline-flex; min-height: 34px; align-items: center; gap: 6px; padding: 0 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; transition: color .15s ease, border-color .15s ease, background .15s ease; }
+  .filter-chip:hover, .filter-chip.is-active { border-color: var(--accent-strong); color: var(--text); }
+  .filter-chip.is-active { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+  .filter-status { margin: 13px 0 12px; color: var(--muted); font-size: 11px; }
+  .quiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+  .quiz-card { display: grid; min-height: 187px; grid-template-columns: 145px minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+  .quiz-card[hidden] { display: none; }
+  .quiz-cover { display: flex; min-height: 100%; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 13px; border-right: 1px solid var(--line); background: var(--quiz-tint); color: var(--quiz-tone); }
+  .quiz-cover > svg { align-self: center; }
+  .quiz-football, .cover-football { --quiz-tone: #8fbe9c; --quiz-tint: #1b3025; }
+  .quiz-gold, .cover-gold { --quiz-tone: #e3c274; --quiz-tint: #332a1b; }
+  .quiz-anime, .cover-anime { --quiz-tone: #b5a2dc; --quiz-tint: #28233b; }
+  .quiz-personality, .cover-personality { --quiz-tone: #e8a77d; --quiz-tint: #33241d; }
+  html[data-theme="light"] .quiz-football, html[data-theme="light"] .cover-football { --quiz-tone: #356847; --quiz-tint: #e2efe4; }
+  html[data-theme="light"] .quiz-gold, html[data-theme="light"] .cover-gold { --quiz-tone: #73591e; --quiz-tint: #f4ecd9; }
+  html[data-theme="light"] .quiz-anime, html[data-theme="light"] .cover-anime { --quiz-tone: #604d83; --quiz-tint: #eee9f6; }
+  html[data-theme="light"] .quiz-personality, html[data-theme="light"] .cover-personality { --quiz-tone: #8e4a26; --quiz-tint: #f5e8df; }
+  .quiz-cover-label, .quiz-cover-count { font-size: 8px; font-weight: 700; letter-spacing: .55px; text-transform: uppercase; }
+  .quiz-cover-count { letter-spacing: 0; text-transform: none; opacity: .8; }
+  .quiz-card-content { display: flex; min-width: 0; flex-direction: column; padding: 15px 15px 12px; }
+  .quiz-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10px; }
+  .quiz-meta > span:first-child { color: var(--quiz-tone); font-weight: 700; }
+  .quiz-meta > span:last-child { display: inline-flex; align-items: center; gap: 4px; }
+  .quiz-card h3 { margin: 11px 0 5px; font: 600 18px/1.2 Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
+  .quiz-card h3 a:hover { color: var(--accent-strong); }
+  .quiz-card-content > p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .quiz-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 11px; }
+  .quiz-card-bottom > span { color: var(--muted); font-size: 10px; }
+  .quiz-card-bottom a { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-size: 10px; font-weight: 700; }
+  .quiz-card-bottom a:hover { color: var(--accent-strong); }
+  .empty-state { padding: 34px 15px; color: var(--muted); text-align: center; }
   .empty-state[hidden] { display: none; }
-  .empty-state > span { display: block; margin-bottom: 8px; font-size: 30px; }
-  .empty-state strong { font: 700 20px "Space Grotesk", sans-serif; }
-  .empty-state p { color: var(--muted); font-size: 12px; }
-  .empty-state button { min-height: 38px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 11px; font-weight: 750; cursor: pointer; }
+  .empty-state > svg { display: block; margin: 0 auto 10px; color: var(--accent-strong); }
+  .empty-state strong { color: var(--text); font: 600 20px Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
+  .empty-state p { font-size: 11px; }
+  .empty-state button { min-height: 35px; padding: 0 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--text); font-size: 10px; cursor: pointer; }
 
-  .play-log-section { padding-block: 82px; }
-  .play-log-card { display: grid; grid-template-columns: .8fr 1.2fr; gap: 45px; padding: 35px 39px; border: 1px solid var(--line); border-radius: 21px; background: var(--surface); box-shadow: var(--shadow); }
-  .log-intro h2 { margin: 12px 0; font: 700 37px/.99 "Space Grotesk", sans-serif; letter-spacing: -2px; }
-  .log-intro h2 span { color: var(--accent); }
-  .log-intro > p:not(.eyebrow) { max-width: 260px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
-  .log-link { display: inline-flex; gap: 7px; margin-top: 21px; color: var(--accent-strong); font-size: 11px; font-weight: 800; }
-  .log-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-  .log-stat { min-height: 150px; padding: 15px 13px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--canvas) 56%, var(--surface)); }
-  .stat-icon { display: block; margin-bottom: 12px; color: var(--accent); font-size: 17px; }
-  .stat-caption { display: block; color: var(--muted); font-size: 8px; font-weight: 850; letter-spacing: .8px; }
-  .log-stat strong { display: block; margin-top: 6px; font: 700 28px/1 "Space Grotesk", sans-serif; letter-spacing: -1px; }
-  .log-stat strong small { margin-left: 4px; font: 600 10px "DM Sans", sans-serif; letter-spacing: 0; }
-  .log-stat p { margin: 8px 0 0; color: var(--muted); font-size: 9px; line-height: 1.55; }
-  .last-played { grid-column: 1 / -1; display: flex; min-height: 47px; align-items: center; gap: 12px; padding: 0 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-strong); }
-  .last-played[hidden] { display: none; }
-  .last-played span { color: var(--muted); font-size: 8px; font-weight: 850; letter-spacing: .8px; }
-  .last-played strong { flex: 1; font: 700 11px "Space Grotesk", sans-serif; }
-  .last-played b { color: var(--accent); }
-  .play-notes { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); gap: 25px; padding-block: 0 89px; }
-  .note-heading h2 { margin: 10px 0 0; font: 700 25px/1.12 "Space Grotesk", sans-serif; letter-spacing: -1px; }
-  .note-step { display: flex; gap: 12px; padding-top: 5px; }
-  .note-step > span { display: grid; width: 27px; height: 27px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 8px; color: var(--accent); font-size: 9px; font-weight: 800; }
-  .note-step h3 { margin: 3px 0 7px; font: 700 12px "Space Grotesk", sans-serif; }
-  .note-step p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
-  .site-footer { display: flex; min-height: 94px; align-items: center; gap: 23px; padding: 18px max(32px, calc((100% - 1320px) / 2)); border-top: 1px solid var(--line); }
-  .site-footer .brand-mark { width: 32px; height: 32px; border-radius: 10px 10px 10px 4px; font-size: 20px; }
-  .site-footer .brand-name { font-size: 19px; }
-  .site-footer > p { margin: 0; color: var(--muted); font-size: 10px; }
-  .back-top { margin-left: auto; color: var(--muted); font-size: 10px; font-weight: 700; }
-  .back-top:hover { color: var(--accent); }
-  .footer-copy { color: var(--muted); font-size: 9px; }
+  .activity-section { display: grid; grid-template-columns: .7fr 1.3fr; gap: 45px; padding-block: 62px; }
+  .activity-heading h2 { font-size: 28px; }
+  .activity-heading > p:last-child { max-width: 270px; margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+  .activity-content { display: flex; flex-direction: column; gap: 12px; }
+  .activity-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+  .activity-stat { display: flex; min-height: 78px; align-items: center; gap: 10px; padding: 12px; }
+  .activity-stat + .activity-stat { border-left: 1px solid var(--line); }
+  .activity-stat > span { color: var(--accent-strong); }
+  .activity-stat > div { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
+  .activity-stat small { color: var(--muted); font-size: 10px; }
+  .activity-stat strong { font: 650 20px/1 Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
+  .activity-stat strong small { font: 500 10px Inter, sans-serif; }
+  .recent-quiz { display: flex; min-height: 43px; align-items: center; gap: 13px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; }
+  .recent-label { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .65px; }
+  .recent-empty { color: var(--muted); font-size: 11px; }
+  .recent-empty[hidden] { display: none; }
+  .recent-quiz a { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 8px; color: var(--text); font-size: 10px; font-weight: 650; }
+  .recent-quiz a[hidden] { display: none; }
+  .recent-quiz a:hover { color: var(--accent-strong); }
+  .about-strip { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding-block: 20px; border-top: 1px solid var(--line); }
+  .about-strip p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .about-strip strong { color: var(--text); font-weight: 650; }
+  .about-strip a { display: inline-flex; flex-shrink: 0; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; }
+  .site-footer { display: flex; min-height: 62px; align-items: center; gap: 20px; padding: 12px max(28px, calc((100% - 1250px) / 2)); border-top: 1px solid var(--line); }
+  .site-footer .brand-name { font-size: 17px; }
+  .site-footer > span { color: var(--muted); font-size: 10px; }
+  .site-footer > span:last-child { margin-left: auto; }
 
-  @media (max-width: 1000px) {
-    .site-header { gap: 15px; padding-inline: 24px; }
-    .main-nav { gap: 17px; }
-    .hero { grid-template-columns: 1.1fr .9fr; gap: 0; }
-    .hero h1 { font-size: clamp(49px, 6.8vw, 68px); letter-spacing: -4px; }
-    .wrap { width: min(100% - 48px, 900px); }
-    .quest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .quest-art { min-height: 160px; }
+  @media (max-width: 970px) {
+    .site-header { padding-inline: 22px; }
+    .main-nav { gap: 16px; }
+    .hero { grid-template-columns: 1fr .9fr; gap: 36px; }
+    .quiz-card { grid-template-columns: 122px minmax(0, 1fr); }
+    .quiz-card-content { padding: 12px; }
+    .quiz-card h3 { font-size: 16px; }
+    .activity-section { gap: 25px; }
   }
-  @media (max-width: 720px) {
-    .site-header { min-height: 68px; flex-wrap: wrap; padding: 10px 20px; }
-    .brand-name { font-size: 19px; }
+  @media (max-width: 740px) {
+    .site-header { min-height: 64px; gap: 10px; padding-inline: 18px; }
     .main-nav { display: none; }
-    .header-tools { margin-left: auto; gap: 7px; }
-    .header-cta { min-height: 39px; padding-inline: 11px; font-size: 10px; }
+    .header-tools { margin-left: auto; gap: 6px; }
+    .header-link { padding-inline: 5px; font-size: 10px; }
+    .brand-name { font-size: 19px; }
     .wrap { width: min(100% - 36px, 560px); }
-    .hero { min-height: auto; grid-template-columns: 1fr; gap: 6px; padding-block: 55px 22px; }
-    .hero-copy { padding: 0; }
-    .hero h1 { max-width: 540px; font-size: clamp(48px, 10vw, 70px); letter-spacing: -3.7px; }
-    .hero-lede { font-size: 14px; }
-    .hero-proof { gap: 13px; margin-top: 32px; }
-    .hero-proof strong { font-size: 19px; }
-    .hero-proof div span { font-size: 9px; }
-    .hero-stage { min-height: 330px; }
-    .stage-ticket { width: 175px; height: 209px; }
-    .ticket-emblem { width: 92px; height: 92px; font-size: 67px; }
-    .floating-note { padding: 9px; }
-    .note-left { top: 37px; }
-    .note-right { bottom: 31px; }
-    .daily-card { grid-template-columns: 1fr; gap: 5px; padding: 27px 22px 35px; }
-    .daily-pick { min-height: 195px; }
-    .daily-index { right: 16px; bottom: 12px; }
-    .section { padding-block: 65px 57px; }
-    .section-head { align-items: start; flex-direction: column; gap: 10px; margin-bottom: 19px; }
-    .section-head > p { max-width: none; text-align: left; }
-    .world-grid { grid-template-columns: 1fr; gap: 10px; }
-    .world-card { min-height: 230px; }
-    .world-card::after { right: -5px; }
-    .quests-section { padding-block: 60px; }
-    .quest-controls { align-items: stretch; flex-direction: column; }
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 43px 42px; }
+    .hero h1 { font-size: clamp(42px, 10vw, 58px); }
+    .daily-card { max-width: 500px; }
+    .daily-cover { height: 190px; }
+    .topics-section { padding-block: 36px 49px; }
+    .section-heading { align-items: start; flex-direction: column; gap: 6px; }
+    .section-heading > p { text-align: left; }
+    .section-heading h2 { font-size: 28px; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .topic-card { min-height: 105px; }
+    .topic-card + .topic-card { border-top: 1px solid var(--line); border-left: 0; }
+    .topic-text > small { min-height: 0; }
+    .quiz-section { padding-block: 44px 48px; }
+    .quiz-tools { align-items: stretch; flex-direction: column; }
     .search-box { width: 100%; }
-    .filter-list { gap: 6px; }
-    .filter-chip { min-height: 34px; padding-inline: 9px; font-size: 9px; }
-    .quest-grid { grid-template-columns: 1fr; }
-    .quest-art { min-height: 172px; }
-    .quest-content > p { min-height: 0; }
-    .play-log-section { padding-block: 58px; }
-    .play-log-card { grid-template-columns: 1fr; gap: 25px; padding: 26px 20px; }
-    .log-intro h2 { font-size: 33px; }
-    .log-stats { gap: 7px; }
-    .log-stat { min-height: 141px; padding: 12px 9px; }
-    .stat-caption { min-height: 20px; font-size: 7px; letter-spacing: .5px; }
-    .log-stat strong { font-size: 24px; }
-    .log-stat p { font-size: 8px; }
-    .play-notes { grid-template-columns: 1fr; gap: 19px; padding-bottom: 60px; }
-    .note-heading { margin-bottom: 3px; }
-    .site-footer { flex-wrap: wrap; gap: 12px; padding: 19px; }
-    .site-footer > p { flex: 1; }
-    .back-top { margin-left: 0; }
-    .footer-copy { margin-left: auto; }
+    .filter-list { gap: 5px; }
+    .filter-chip { padding-inline: 8px; font-size: 10px; }
+    .quiz-grid { grid-template-columns: 1fr; }
+    .quiz-card { grid-template-columns: 128px minmax(0, 1fr); }
+    .activity-section { grid-template-columns: 1fr; gap: 20px; padding-block: 45px; }
+    .activity-heading > p:last-child { max-width: 400px; }
+    .about-strip { align-items: start; flex-direction: column; gap: 9px; }
+    .site-footer { gap: 11px; padding-inline: 18px; }
+    .site-footer > span:nth-child(2) { flex: 1; }
   }
-  @media (max-width: 380px) {
-    .brand { gap: 7px; }
-    .brand-name { font-size: 17px; }
-    .header-cta { gap: 5px; padding-inline: 8px; }
-    .hero-proof { gap: 9px; }
-    .hero-proof div span { max-width: 78px; }
-    .daily-kicker { font-size: 8px; letter-spacing: .8px; }
+  @media (max-width: 420px) {
+    .header-link { display: none; }
+    .wrap { width: calc(100% - 30px); }
+    .hero h1 { font-size: 42px; }
+    .library-note { gap: 7px; font-size: 9px; }
+    .quiz-card { grid-template-columns: 97px minmax(0, 1fr); min-height: 180px; }
+    .quiz-cover { min-height: 180px; }
+    .quiz-card-content { padding: 10px; }
+    .quiz-card h3 { font-size: 15px; }
+    .quiz-card-content > p { font-size: 10px; }
+    .quiz-card-bottom > span { font-size: 8px; }
+    .quiz-card-bottom a { gap: 3px; font-size: 9px; }
+    .activity-stats { grid-template-columns: 1fr; }
+    .activity-stat { min-height: 58px; }
+    .activity-stat + .activity-stat { border-top: 1px solid var(--line); border-left: 0; }
+    .site-footer > span:nth-child(2) { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     :global(html) { scroll-behavior: auto; }
-    :global(*), :global(*::before), :global(*::after) { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    :global(*), :global(*::before), :global(*::after) { transition-duration: .01ms !important; }
   }
 </style>

@@ -5,7 +5,7 @@
   --surface-strong: #23252e;
   --surface-soft: #202129;
   --text: #f4f2ed;
-  --muted: #a6a8b2;
+  --muted: #b6b8c1;
   --line: #30323c;
   --accent: #ff9655;
   --accent-strong: #ffad70;
@@ -20,11 +20,11 @@ html[data-theme="light"] {
   --surface-strong: #fff7ed;
   --surface-soft: #f1eee7;
   --text: #222229;
-  --muted: #686872;
+  --muted: #55565e;
   --line: #dfdcd4;
-  --accent: #d9682b;
-  --accent-strong: #a94c1c;
-  --accent-ink: #fffaf5;
+  --accent: #b94b17;
+  --accent-strong: #8e370f;
+  --accent-ink: #fffdf9;
   --shadow: 0 20px 60px #50433016;
 }
 
@@ -53,6 +53,19 @@ html[data-theme="light"] .back-link {
 html[data-theme="light"] .page-heading > p:last-child,
 html[data-theme="light"] .page-note {
   color: var(--muted) !important;
+}
+
+html[data-theme="light"] .eyebrow,
+html[data-theme="light"] h1 span,
+html[data-theme="light"] .logo-light {
+  color: var(--accent-strong) !important;
+}
+
+html[data-theme="light"] .quiz .quiz-label,
+html[data-theme="light"] .quiz .question-label,
+html[data-theme="light"] .quiz .strengths-label,
+html[data-theme="light"] .quiz .result-mark {
+  color: var(--accent-strong) !important;
 }
 
 html[data-theme="light"] footer {

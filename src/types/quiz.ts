@@ -1,4 +1,6 @@
 
+import type { IconName } from "../components/Icon";
+
 export type QuizQuestion = {
   id: string;
   clue: string;
@@ -11,7 +13,7 @@ export type QuizQuestion = {
 
 export type PersonalityResult = {
   id: string;
-  icon: string;
+  icon: IconName;
   title: string;
   description: string;
   strengths: string[];
@@ -25,3 +27,4 @@ export type QuizCategory = {
   questions: QuizQuestion[];
   results?: PersonalityResult[];
 };
+

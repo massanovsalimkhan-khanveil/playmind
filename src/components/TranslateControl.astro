@@ -1,5 +1,9 @@
+---
+import Icon from "./Icon";
+---
+
 <div class="translate-control" data-translate-skip>
-  <span class="translate-icon" aria-hidden="true">◎</span>
+  <span class="translate-icon" aria-hidden="true"><Icon name="globe" size={16} /></span>
   <label class="visually-hidden" for="playmind-language">Translate this page</label>
   <select id="playmind-language" aria-label="Translate this page">
     <option value="en">English</option>
@@ -146,7 +150,7 @@
 
       if (!response.ok) {
         if (response.status === 503 || response.status === 404) {
-          throw new Error("Translator is not configured yet.");
+          throw new Error("Translation isn't ready yet.");
         }
         throw new Error("Translation is temporarily unavailable.");
       }
@@ -324,8 +328,9 @@
   }
 
   .translate-icon {
+    display: inline-flex;
+    align-items: center;
     color: #ff9a50;
-    font-size: 18px;
   }
 
   select {
@@ -363,6 +368,10 @@
 
   :global(html[data-theme="light"]) .translate-status {
     color: var(--muted);
+  }
+
+  :global(html[data-theme="light"]) .translate-icon {
+    color: var(--accent-strong);
   }
 
   .visually-hidden {

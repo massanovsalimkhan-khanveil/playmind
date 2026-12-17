@@ -1,3 +1,7 @@
+---
+import Icon from "./Icon";
+---
+
 <button
   class="theme-toggle"
   type="button"
@@ -5,7 +9,8 @@
   aria-label="Switch to light theme"
   title="Switch to light theme"
 >
-  <span class="theme-icon" aria-hidden="true">☼</span>
+  <span class="theme-icon theme-icon-light" aria-hidden="true"><Icon name="sun" size={17} /></span>
+  <span class="theme-icon theme-icon-dark" aria-hidden="true"><Icon name="moon" size={17} /></span>
   <span class="theme-toggle-label">Light mode</span>
 </button>
 
@@ -28,8 +33,6 @@
       toggle.title = `Switch to ${label.toLowerCase()}`;
       const labelElement = toggle.querySelector<HTMLElement>(".theme-toggle-label");
       if (labelElement) labelElement.textContent = label;
-      const icon = toggle.querySelector<HTMLElement>(".theme-icon");
-      if (icon) icon.textContent = nextTheme === "light" ? "☼" : "☾";
     });
   }
 
@@ -81,9 +84,20 @@
   }
 
   .theme-icon {
+    display: inline-flex;
     color: var(--accent);
-    font-size: 18px;
-    line-height: 1;
+  }
+
+  .theme-icon-dark {
+    display: none;
+  }
+
+  :global(html[data-theme="light"]) .theme-icon-light {
+    display: none;
+  }
+
+  :global(html[data-theme="light"]) .theme-icon-dark {
+    display: inline-flex;
   }
 
   @media (max-width: 540px) {
