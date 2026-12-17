@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark;
+  --font-body: Inter, "Segoe UI", Arial, sans-serif;
   --font-display: "Pixelify Sans", "Courier New", monospace;
   --canvas: #111217;
   --surface: #191b22;
@@ -16,6 +17,7 @@
 
 html[data-theme="light"] {
   color-scheme: light;
+  --font-body: Inter, "Segoe UI", Arial, sans-serif;
   --font-display: "Pixelify Sans", "Courier New", monospace;
   --canvas: #f6f3ed;
   --surface: #fffdf8;

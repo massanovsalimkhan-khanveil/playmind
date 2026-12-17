@@ -394,7 +394,7 @@ export default function QuizGame({ category }: QuizGameProps) {
           border-radius: 10px;
           background: var(--surface);
           color: var(--text);
-          font-family: Inter, "Segoe UI", Arial, sans-serif;
+          font-family: var(--font-body);
           font-size: 15px;
           -webkit-font-smoothing: antialiased;
         }
@@ -426,7 +426,8 @@ export default function QuizGame({ category }: QuizGameProps) {
         }
 
         .quiz-label, .question-label { color: var(--accent-strong); }
-        .question-count, .score-label { color: var(--muted); }
+        .question-count { color: var(--muted); font-family: var(--font-display); }
+        .score-label { color: var(--muted); }
 
         .progress-track {
           height: 6px;
@@ -447,8 +448,9 @@ export default function QuizGame({ category }: QuizGameProps) {
 
         .question {
           margin: 0;
-          font: 600 clamp(24px, 4vw, 31px)/1.3 var(--font-display);
-          letter-spacing: 0;
+          color: var(--text);
+          font: 650 clamp(22px, 3vw, 27px)/1.5 var(--font-body);
+          letter-spacing: -0.015em;
         }
 
         .instruction {
@@ -471,9 +473,10 @@ export default function QuizGame({ category }: QuizGameProps) {
           border-radius: 6px;
           background: var(--surface-soft);
           color: var(--text);
+          font-family: var(--font-body);
           text-align: left;
-          font-size: 14px !important;
-          line-height: 1.5;
+          font-size: 16px !important;
+          line-height: 1.55;
           cursor: pointer;
           transition: border-color 150ms ease, background 150ms ease;
         }
@@ -494,6 +497,7 @@ export default function QuizGame({ category }: QuizGameProps) {
           border: 1px solid var(--line);
           border-radius: 4px;
           color: var(--muted);
+          font-family: var(--font-body);
           font-size: 13px;
           font-weight: 700;
         }
@@ -574,6 +578,7 @@ export default function QuizGame({ category }: QuizGameProps) {
         .score-label strong {
           margin-left: 7px;
           color: var(--text);
+          font-family: var(--font-display);
           font-size: 17px;
         }
 
@@ -587,7 +592,8 @@ export default function QuizGame({ category }: QuizGameProps) {
           border-radius: 6px;
           background: var(--accent);
           color: var(--accent-ink);
-          font-size: 14px !important;
+          font-family: var(--font-body);
+          font-size: 15px !important;
           font-weight: 800;
           text-align: center;
           cursor: pointer;
@@ -640,7 +646,7 @@ export default function QuizGame({ category }: QuizGameProps) {
         .score {
           margin: 4px 0;
           color: var(--accent-strong);
-          font: 500 50px/1 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+          font: 600 50px/1 var(--font-display);
         }
 
         .score span { color: var(--muted); font-size: 22px; }

@@ -408,7 +408,7 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, quest
 <style>
   :global(*) { box-sizing: border-box; }
   :global(html) { scroll-behavior: smooth; scroll-padding-top: 84px; }
-  :global(body) { margin: 0; background: var(--canvas); color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  :global(body) { margin: 0; background: var(--canvas); color: var(--text); font-family: var(--font-body); font-size: 15px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   :global(a) { color: inherit; text-decoration: none; }
   :global(button), :global(input) { font: inherit; }
   :global(a:focus-visible), :global(button:focus-visible), :global(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -416,7 +416,7 @@ const dailyOptions = quizzes.map(({ id, group, title, icon, minutes, href, quest
   .wrap { width: min(1100px, calc(100% - 56px)); margin-inline: auto; }
   .site-header { position: sticky; z-index: 20; top: 0; display: flex; min-height: 70px; align-items: center; justify-content: space-between; gap: 25px; padding: 10px max(28px, calc((100% - 1250px) / 2)); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--canvas) 95%, transparent); backdrop-filter: blur(12px); }
   .brand { display: inline-flex; flex-shrink: 0; align-items: center; }
-  .brand-name { font: 600 23px/1 var(--font-display); letter-spacing: 0; }
+  .brand-name { font: 700 23px/1 var(--font-body); letter-spacing: -.04em; }
   .brand-name > span { color: var(--accent); }
   .main-nav, .header-tools { display: flex; align-items: center; }
   .main-nav { gap: 19px; color: var(--muted); font-size: 12px; }
