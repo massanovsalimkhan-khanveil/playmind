@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark;
+  --font-display: "Pixelify Sans", "Courier New", monospace;
   --canvas: #111217;
   --surface: #191b22;
   --surface-strong: #23252e;
@@ -15,6 +16,7 @@
 
 html[data-theme="light"] {
   color-scheme: light;
+  --font-display: "Pixelify Sans", "Courier New", monospace;
   --canvas: #f6f3ed;
   --surface: #fffdf8;
   --surface-strong: #fff7ed;

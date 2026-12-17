@@ -440,8 +440,8 @@ export default function QuizGame({ category }: QuizGameProps) {
 
         .question {
           margin: 0;
-          font: 500 clamp(25px, 4vw, 32px)/1.28 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-          letter-spacing: -0.45px;
+          font: 600 clamp(24px, 4vw, 31px)/1.3 var(--font-display);
+          letter-spacing: 0;
         }
 
         .instruction {
@@ -626,8 +626,8 @@ export default function QuizGame({ category }: QuizGameProps) {
 
         .result h2 {
           margin: 12px 0;
-          font: 500 29px/1.2 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-          letter-spacing: -0.4px;
+          font: 600 28px/1.3 var(--font-display);
+          letter-spacing: 0;
         }
 
         .score {
